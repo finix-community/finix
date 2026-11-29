@@ -139,14 +139,14 @@ let
       {
         preferLocalBuild = true;
         allowSubstitutes = false;
-        packages = lib.unique (map toString ([ pkgs.udev ] ++ cfg.packages));
+        packages = lib.unique (map toString ([ cfg.package ] ++ cfg.packages));
       }
       ''
         mkdir -p etc/udev/hwdb.d
         for i in $packages; do
           echo "Adding hwdb files for package $i"
           for j in $i/{etc,lib,var/lib}/udev/hwdb.d/*; do
-            ln -s $j etc/udev/hwdb.d/$(basename $j)
+            cp $j etc/udev/hwdb.d/$(basename $j)
           done
         done
 

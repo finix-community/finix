@@ -6,14 +6,6 @@
 }:
 let
   cfg = config.services.zfs;
-
-  snapshots = [
-    "frequent"
-    "hourly"
-    "daily"
-    "weekly"
-    "monthly"
-  ];
 in
 {
   options.services.zfs.autoSnapshot = {
@@ -98,20 +90,25 @@ in
       default = false;
     };
 
-    # TODO: share this type with options.providers.scheduler.tasks.*.interval
     interval = lib.mkOption {
-      type = lib.types.str;
-      default = "monthly";
+      type = lib.types.enum [
+        "minutely"
+        "5m"
+        "15m"
+        "30m"
+        "hourly"
+        "daily"
+        "weekly"
+        "monthly"
+      ];
       description = ''
-        The interval at which this task should run its specified {option}`command`. Accepts either a
-        standard {manpage}`crontab(5)` expression or one of: `hourly`, `daily`, `weekly`, `monthly`, or `yearly`.
+        The interval at which this task should run.
 
-        If a standard {manpage}`crontab(5)` expression is provided this value will be passed directly
-        to the `scheduler` implementation and execute exactly as specified.
-
-        If one of the special values, `hourly`, `daily`, `monthly`, `weekly`, or `yearly`, is provided then the
-        underlying `scheduler` implementation will use its features to decide when best to run.
+        The underlying {option}`providers.scheduler` implementation uses its scheduling features
+        to choose an appropriate time to run within that interval.
       '';
+
+      default = "monthly";
     };
 
     pools = lib.mkOption {
@@ -126,23 +123,50 @@ in
 
   config = lib.mkMerge [
     (lib.mkIf cfg.autoSnapshot.enable {
-      providers.scheduler.tasks = builtins.listToAttrs (
-        map (name: {
-          name = "zfs-snapshot-${name}";
-          value = {
-            command = "${pkgs.zfstools}/bin/zfs-auto-snapshot ${cfg.autoSnapshot.flags} ${name} ${
-              toString cfg.autoSnapshot.${name}
-            }";
-            interval = if name == "frequent" then "0,15,30,45 * * * *" else name;
-          };
-        }) snapshots
-      );
+      providers.scheduler.tasks = {
+        zfs-snapshot-frequent = {
+          interval = "15m";
+          persistent = true;
+
+          command = "${pkgs.zfstools}/bin/zfs-auto-snapshot ${cfg.autoSnapshot.flags} frequent ${toString cfg.autoSnapshot.frequent}";
+        };
+
+        zfs-snapshot-hourly = {
+          interval = "hourly";
+          persistent = true;
+
+          command = "${pkgs.zfstools}/bin/zfs-auto-snapshot ${cfg.autoSnapshot.flags} hourly ${toString cfg.autoSnapshot.hourly}";
+        };
+
+        zfs-snapshot-daily = {
+          interval = "daily";
+          persistent = true;
+
+          command = "${pkgs.zfstools}/bin/zfs-auto-snapshot ${cfg.autoSnapshot.flags} daily ${toString cfg.autoSnapshot.daily}";
+        };
+
+        zfs-snapshot-weekly = {
+          interval = "weekly";
+          persistent = true;
+
+          command = "${pkgs.zfstools}/bin/zfs-auto-snapshot ${cfg.autoSnapshot.flags} weekly ${toString cfg.autoSnapshot.weekly}";
+        };
+
+        zfs-snapshot-monthly = {
+          interval = "monthly";
+          persistent = true;
+
+          command = "${pkgs.zfstools}/bin/zfs-auto-snapshot ${cfg.autoSnapshot.flags} monthly ${toString cfg.autoSnapshot.monthly}";
+        };
+      };
     })
 
     (lib.mkIf cfg.autoScrub.enable {
       providers.scheduler.tasks = {
         zfs-scrub = {
           inherit (cfg.autoScrub) interval;
+          persistent = true;
+          randomDelay = true;
 
           command = pkgs.writeShellScript "zfs-scrub.sh" ''
             ${pkgs.zfs}/bin/zpool scrub -w ${

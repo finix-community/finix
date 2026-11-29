@@ -7,17 +7,62 @@ This page serves as a high level overview for configuring a finix system. It int
 
 ## General notes
 
-- Most services and programs have a boolean option to enable debug logging, commonly under `programs.*.debug` or `services.*.debug`.
+- Most programs and services have an option to enable debug logging, commonly under `programs.*.debug` or `services.*.debug`.
+- Most programs and services have an option to change the package providing the main binary, commonly under `programs.*.package` or `services.*.package`.
 
 ## Core system components
 
 ### Init system and service manager
 
-TODO
+Finix utilises [Finit](https://github.com/finit-project/finit) as its primary init system and service supervisor. Beyond service and one shot task declarations, Finix exposes an extensive amount of customisation options for Finit that can help users fine tune its performance, set environment variables shared among all services, manage kernel cgroups, and much more. These options are derived from upstream configuration and defaults. This section will go over a limited set of these defaults relevant to *most* use cases. If you're looking for more extensive documentation for all available Finit customisations exposed by Finix, consult the [Finit section](https://finix-community.github.io/finix/options.html#option-finit.package) in the options search.
+
+#### Runlevels
+
+Finit supports runlevels numbered 1 through 9, with runlevel S representing a bootstrap runlevel. Finix adheres to the runlevel specification outlined by [upstream documentation](https://finit-project.github.io/5.x/config/runlevels) as follows:
+
+- `S`: bootstrap
+- `1`: single user mode
+- `2-5`: traditional multi-user mode
+- `6`: reboot
+- `7-9`: multi-user mode (extra)
+- `0`: shutdown
+
+Most services operate in runlevels `234`, but services which manage graphical environments reside in runlevels `34`. This is the runlevel that all greeter services reside.
+
+The default runlevel started after bootstrap that Finix configures is `2`. While this default allows most services to run without modification, greeter services will be prevented from executing even if they are enabled. You can change the default runlevel by adding the following line:
+
+```nix
+finit.runlevel = 3;
+```
+
+#### Cgroups and default CPU weight
+
+Finit supports configuring cgroups both globally and on a per-service basis. Explaining the full breadth of all cgroup options is far beyond the scope of this section - consult [upstream documentation](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html) for a full explanation - but it will go over one notable default set by Finit that may affect system performance for desktop users.
+
+Finit sets the default CPU weight to 9700, which will cause any compilation actions triggered by system rebuilds to deprive any X11 desktop or Wayland compositor and audio stack of most resources, causing severe performance degradation. To set a different weight, you can add the following line to your configuration:
+
+```nix
+finit.cgroups.cpu.system = {
+  "cpu.weight" = 100;
+};
+```
 
 ### Hardware options
 
-TODO
+Finix exposes the `hardware.*` option set for customizing low level aspects of a finix system, such as: 
+
+- [`hardware.firmware`](https://finix-community.github.io/finix/options.html#option-hardware.firmware): configure firmware packages
+- [`hardware.console`](https://finix-community.github.io/finix/options.html#option-hardware.console.binaryKeyMap): configuring TTY consoles
+- [`hardware.cpu`](https://finix-community.github.io/finix/options.html#option-hardware.cpu.amd.microcodePackage): configure CPU microcode packages and enable automatic microcode updates
+- [`hardware.graphics`](https://finix-community.github.io/finix/options.html#option-hardware.graphics.enable): configure support for graphics drivers; required for some GUI programs to function, e.g. Steam
+- [`hardware.i2c`](https://finix-community.github.io/finix/options.html#option-hardware.i2c.enable): configure support for `ic2` disks
+- [`hardware.nvidia`](https://finix-community.github.io/finix/options.html#option-hardware.nvidia.enable): configure support for Nvidia graphics drivers
+- [`hardware.uinput`](https://finix-community.github.io/finix/options.html#option-hardware.uinput.enable): configure support for the kernel's `uinput` feature
+
+This option set is imported by default.
+
+> [!NOTE]
+> Most programs that require `hardware.graphics.enable` to be `true` do so automatically when enabling the module.
 
 ### Bootloaders
 
@@ -105,7 +150,7 @@ programs.limine.settings.wallpaper = [ pkgs.nixos-artwork.wallpapers.simple-dark
 
 If more than one wallpaper is listed, a random one will be chosen during boot.
 
-See the options search for a full list of limine's configuration options.
+See the section on Limine in the [options search](https://finix-community.github.io/finix/options.html#option-programs.limine.enable) for a full list of limine's configuration options.
 
 #### Custom boot script
 
@@ -273,7 +318,40 @@ services.getty.package = pkgs.util-linux // { mainProgram = "agetty"; };
 
 ### Localisation
 
-TODO
+Finix exposes the `i18n.*` option set for configuring libc localisation settings. These settings accept locale codes defined by the `i18n` industry standard for internationalisation. A full list of supported locale codes can be found [here](https://sourceware.org/git/?p=glibc.git;a=blob;f=localedata/SUPPORTED). Generally, they are written in the following format:
+
+```la_CN.CHARSET```
+
+where `la` is a two letter shorthand language code, `CN` is a two letter shorthand country code, and `CHARSET` is a character set.
+
+The default value for `i18n.defaultLocale`, which determines the default language for system messages, date/time formatting, sort order, etc., is `en_US.UTF-8`. To change this value, set the following in your configuration:
+
+```
+i18n.defaultLocale = "nl_NL.UTF-8";
+```
+
+Users may further configure system-wide locale settings other than `LANG` by declaring extra attributes in the `i18n.extraLocaleSettings` attribute set, as seen in the below example:
+
+```
+i18n.extraLocaleSettings = {
+  LC_MESSAGES = "en_US.UTF-8";
+  LC_TIME = "de_DE.UTF-8";
+};
+```
+
+A full list of compatible options can be found in section 5 of the [locale man page](https://www.man7.org/linux/man-pages/man5/locale.5.html).
+
+Additional locales can be installed by adding the corresponding locale code to the `i18n.supportedLocales` list, with new lines separating each entry. For example: 
+
+```
+i18n.supportedLocales = [
+  "en_US.UTF-8/UTF-8"
+  "nl_NL.UTF-8/UTF-8"
+  "nl_NL/ISO-8859-1"
+];
+```
+
+Users may also choose to provide a custom locale codes package with the `i18n.glibcLocales` option.
 
 ### Shells
 
@@ -305,7 +383,7 @@ Any one of these shells listed above may be imported and enabled with the follow
 
 If a user does not have any shell package specified under `user.defaultUserShell`, `pkgs.bashInteractive` will be used as the default login shell for any users created with `isNormalUser = true`.
 
-### Network management
+### Basic network configuration
 
 #### Configuring hostname, hostId, and `/etc/hosts`
 
@@ -363,11 +441,11 @@ programs.ifupdown-ng.iface = {
 > [!CAUTION]
 > Switching device managers will cause the default names for your network interfaces to change, potentially breaking your configuration.
 
-Finix also exposes `settings.*` to allow for custom configuration outside of these predefined options. See [upstream documentation](https://manpages.debian.org/unstable/ifupdown-ng/ifupdown-ng.conf.5) for more details.
+Finix also exposes `settings.*` to allow for custom configuration outside of these predefined options. Any configuration defined in nix will automatically be transpiled to ifupdown-ng's native configuration format. See [upstream documentation](https://manpages.debian.org/unstable/ifupdown-ng/ifupdown-ng.conf.5) for more details.
 
 #### Network daemons
 
-Finix offers three network management daemons:
+Finix offers three automatic network device managers:
 
 - [NetworkManager](https://networkmanager.dev/)
 - [iwd](https://git.kernel.org/pub/scm/network/wireless/iwd.git)
@@ -400,20 +478,62 @@ NetworkManager configuration settings may be added with the `settings` attribute
 
 Iwd configuration settings may be added by with the `settings` attribute. See [upstream documentation](https://man.archlinux.org/man/iwd.config.5) for details.
 
+> [!CAUTION]
+> Iwd has not been updated in some time, and it has unpatched CVEs in its most recent release at the time of writing. It is recommended to choose an alternative wireless manager if you are configuring finix on security critical machines.
+
 **Configuring dhcpcd**
 
 Dhcpcd can be configured with the following options: 
 
 - `debug` - Enable debug logging.
 - `extraArgs` - Additional arguments to pass to dhcpcd.
-- `settings.*` - Dhcpcd configuration settings. Consult the [dhcpcd section](https://finix-community.github.io/finix/options.html#option-services.dhcpcd.enable) in the options search for more details.
+- `settings.*` - Dhcpcd configuration settings. Consult the section on dhcpcd in the [options search](https://finix-community.github.io/finix/options.html#option-services.dhcpcd.enable) in the options search for more details.
 
-#### Firewalls
+### System time
+
+#### Configure timezone
+
+To configure the system time zone, set the `time.timeZone` option to any valid time zone code specified in the standard tz database, like so: 
+
+```
+time.timeZone = "America/Chicago";
+```
+
+See the following resource for a list of valid time zone codes: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+
+#### NTP
+
+Finix ships a configuration module for [chrony](https://chrony-project.org/), a network time protocol daemon. This service is not enabled by default. To enable it, add the following to your configuration: 
+
+```
+{ config, pkgs, modules, ... }:
+{
+  imports = [
+    modules.chrony
+  ];
+
+  services.chrony.enable = true;
+}
+```
+
+Additional configuration can be delcared for chrony under the `services.chrony.*` attribute set. The following options are exposed: 
+
+- `package`: the package to use for chrony
+- `configFile`: a custom configuration file sourced via absolute path; see [upstream documentation](https://chrony-project.org/doc/latest/chrony.conf.html) for details
+- `debug`: whether to enable debug logging
+
+### Nix daemon
+
+TODO
+
+## Network security
+
+### Firewalls
 
 > [!CAUTION]
 > Finix does not enable any firewall service by default -- it is highly recommended to enable one.
 
-**nftables**
+#### nftables
 
 Currently, finix only ships the [nftables](https://netfilter.org/projects/nftables/) firewall implementation. 
 
@@ -435,9 +555,9 @@ Nftables can be configured with the following options:
 - `rejectPackets` - Whether refused packets are rejected rather than dropped.
 - `trustedInterfaces` - Network interfaces to trust unconditionally. All network traffic is accepted on specified interfaces regardless of any ports opened through `providers.firewall`.
 
-Users may also configure custom rule tables with nftables syntax by adding to the `tables` attribute. See the [`nftables.tables` section](https://finix-community.github.io/finix/options.html#option-services.nftables.tables) of the options search for more details.
+Users may also configure custom rule tables with nftables syntax by adding to the `tables` attribute. See the section on nftables in the [options search](https://finix-community.github.io/finix/options.html#option-services.nftables.tables) of the options search for more details.
 
-**`providers.firewall`**
+#### `providers.firewall`
 
 `providers.firewall` is a generic abstraction for firewall implementations shipped by finix that allows module authors (or end users) to open ports on any firewall service without having to directly interface with any of them. If a firewall backend is enabled, rules specified under `providers.firewall` are enabled. Otherwise, they are ignored.
 
@@ -461,19 +581,27 @@ providers.firewall.allowedUDPPortRanges = [
 
 The firewall provider does not allow specifying a list of trusted network interfaces - these need to be configured under each firewall service.
 
-### System time
+### VPNs
 
 TODO
 
-timezone setup, ntp daemon setup
+### IP blocklists
 
-### Nix daemon
+sshguard
+
+TODO
+
+### DNS
 
 TODO
 
-### Specialisations
+### ssh
+
+- dropbear
+- openssh
 
 TODO
+
 
 ## User management
 
@@ -487,7 +615,51 @@ TODO
 
 ### Setting environment variables
 
-`security.pam.environment` method and `environment.variables` method of setting env vars
+#### Using `security.pam.environment`
+
+The `security.pam.environment` option uses `pam`'s `pam_env` module to set environment variables, which are then available to:
+- Interactive and non-interactive shell sessions
+- Privilege escalation/background job runners like `sudo` and `cron`
+- GUI authenticators like [polkit-kde-agent-1](https://github.com/KDE/polkit-kde-agent-1)
+- [Display managers](#login-managers) like [ly](https://codeberg.org/fairyglade/ly), [LightDM](https://github.com/ubuntu/lightdm), and [gdm](https://gitlab.gnome.org/GNOME/gdm)
+- etc.
+
+```nix
+{
+  security.pam.environment = {
+    "FOO".default = "bar";
+    EDITOR = {
+      default = "nvim";
+      override = "nvim";
+    };
+  };
+}
+```
+
+> Each line starts with the variable name, there are then two possible options for each variable DEFAULT and OVERRIDE. DEFAULT allows an administrator to set the value of the variable to some default value, if none is supplied then the empty string is assumed. The OVERRIDE option tells pam_env that it should enter in its value (overriding the default value) if there is one to use. When OVERRIDE is not used, "" is assumed and no override will be done.
+> - Extract from [PAM_ENV.CONF(5)](https://man.archlinux.org/man/pam_env.conf.5)
+
+This option is ideal for setting variables for your graphical environment and non-CLI programs, as they are not typically executed via an interactive login shell and won't get the variables from `environment.variables`. It also *does not require a POSIX compliant login shell* to function.
+
+#### Using `environment.variables`
+
+Variables defined here are set via **POSIX syntax** shell scripts created by the [shells module](https://github.com/finix-community/finix/blob/main/modules/environment/shells/default.nix), which are sourced by login shells like `bash` and `ash`.
+
+>[!NOTE]
+> Some shells **do not source these scripts**, which means variables configured through this method will not be set in:
+> - Non POSIX-compliant shells, like `fish`.
+> - Shells that are configured without/don't have a provided Finix module yet, like `zsh`.
+
+```nix
+{
+  environment.variables = {
+    FOO = "bar";
+    EDITOR = "nvim";
+  };
+}
+```
+
+This method is ideal for setting variables used by CLI programs and anything executed from the terminal, but `security.pam.environment` is still usable for this purpose.
 
 ## Graphical environments
 
@@ -537,28 +709,175 @@ etc.
 
 ### Audio
 
-TODO
+#### PipeWire
 
-`pipewire` mostly
+> [!NOTE]
+> Enabling the [PipeWire](#PipeWire) and [WirePlumber](#WirePlumber) modules **does not** configure them to be started as `finit` services.
+See [Running PipeWire, WirePlumber and `pipewire-pulse`](#Running-pipewire-wireplumber-and-pipewire-pulse).
+
+Finix provides a [PipeWire module](https://github.com/finix-community/finix/blob/main/modules/programs/pipewire/default.nix) which is not imported by default. To enable it, add the following to your configuration:
+
+```nix
+{ config, modules, ... }:
+{
+  imports = [ modules.pipewire ];
+
+  programs.pipewire.enable = true;
+}
+```
+
+The module has a `settings` option to configure PipeWire.
+The following example provides a PipeWire and JACK configuration that may help reduce audio crackling and popping on some systems under high CPU load.
+
+```nix
+{ config, modules, ... }:
+{
+  imports = [ modules.pipewire ];
+  programs.pipewire = {
+    settings = {
+      "10-low-latency" = {
+        "context.properties" = {
+          "default.clock.rate" = 48000;
+          "default.clock.quantum" = 800;
+          "default.clock.min-quantum" = 512;
+          "default.clock.max-quantum" = 1024;
+        };
+      };
+    };
+    jack.settings = {
+      "12-jack-low-latency" = {
+        "jack.properties" = {
+          "node.latency" = "512/48000";
+        };
+      };
+    };
+  };
+}
+```
+
+**Source:** [EndeavourOS Forum: \[Pipewire Guide\] audio crackling/popping and latency](https://forum.endeavouros.com/t/pipewire-guide-audio-crackling-popping-and-latency/69602), [Official PipeWire configuration documentation](https://docs.pipewire.org/page_config.html)
+
+Using [WirePlumber](#Wireplumber) is also advised for session management.
+
+##### WirePlumber
+Finix provides a [WirePlumber module](https://github.com/finix-community/finix/blob/main/modules/programs/wireplumber) which is not imported by default. To enable it, add the following to your configuration:
+
+```nix
+{ config, modules, ... }:
+{
+  imports = [
+    modules.pipewire
+    modules.wireplumber
+  ];
+  programs = {
+    pipewire.enable = true;
+    wireplumber.enable = true;
+  };
+}
+```
+
+##### ALSA, JACK and PulseAudio compatibility
+
+Some programs may not function properly without ALSA, PulseAudio and JACK. The PipeWire package provides options to enable full compatibility for these audio stacks.
+To enable **ALSA** and **JACK** compatibility, add the following to your configuration:
+
+```nix
+{ config, modules, ... }:
+{
+  imports = [ modules.pipewire ];
+
+  programs.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    jack.enable = true;
+  };
+}
+```
+
+To enable **PulseAudio** compatibility, `pipewire-pulse` must be executed after `pipewire`. See [Running PipeWire, WirePlumber and `pipewire-pulse`](#Running-pipewire-wireplumber-and-pipewire-pulse).
+
+##### Running PipeWire, WirePlumber and `pipewire-pulse`
+
+Because `finit` does not yet support user level services, starting `pipewire`, `wireplumber` and `pipewire-pulse` must be done via your graphical environment or PipeWire's configuration.
+
+As an example, here is how to start all three in [Niri](https://github.com/niri-wm/niri):
+
+```kdl
+spawn-sh-at-startup "pipewire & sleep 1 && pipewire-pulse & wireplumber"
+```
+
+> [!TIP]
+> A `sleep` call is added after executing `pipewire` to avoid a race condition where `pipewire` isn't initialized in time for `wireplumber` and `pipewire-pulse` to hook into it. It is preferable to execute both via PipeWire's configuration to avoid this hack.
+
+> [!CAUTION]
+> Running PipeWire as root is highly discouraged due to significant security risks.
+
+Here is how to accomplish the same using PipeWire's configuration:
+
+```nix
+{ config, modules, ... }:
+{
+  imports = [
+    modules.pipewire
+    modules.wireplumber
+  ];
+
+  programs = {
+    pipewire = {
+      enable = true;
+      settings = {
+        "context.exec" = [
+          {
+            path = lib.getExe' config.programs.wireplumber.package "wireplumber";
+          }
+          {
+            path = lib.getExe' config.programs.pipewire.package "pipewire-pulse";
+          }
+        ];
+      };
+    };
+    wireplumber.enable = true;
+  };
+}
+```
+
+#### ALSA-only
+
+> [!WARNING]
+> [PipeWire](#Pipewire) is more widely supported and easier to setup. This setup is only advisable if you need a super minimal audio stack, like on older hardware or low power SOCs.
+
+To create a basic ALSA configuration, add the following to your configuration:
+
+```nix
+{
+  environment.etc."asound.conf".text = ''
+  ctl.!default {
+    type hw
+    card "Generic_1" # Replace Generic_1 with your card name from `aplay -l`
+  }
+
+  pcm.dmixer {
+    type dmix
+    ipc_key 1024
+    ipc_perm 0666
+    slave {
+      pcm "hw:Generic_1,0" # Replace Generic_1 with your card name from `aplay -l`
+      period_size 1024     # Prevent audio cracking on certain cards
+      buffer_size 4096
+    }
+  }
+
+  pcm.!default {
+    type plug
+    slave.pcm "dmixer"
+  }
+  '';
+}
+```
+
+See [upstream documentation](https://www.alsa-project.org/wiki/ALSA_User_Info) for more details.
 
 ## Server software
-
-### IP banning
-
-sshguard
-
-TODO
-
-### DNS
-
-TODO
-
-### ssh
-
-- dropbear
-- openssh
-
-TODO
 
 ### Databases
 
@@ -587,5 +906,13 @@ TODO
 ## Miscellaneous
 
 ### Bluetooth
+
+TODO
+
+### Specialisations
+
+TODO
+
+### Alternative libc
 
 TODO
