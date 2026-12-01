@@ -32,7 +32,7 @@ in
         default =
           (pkgs.libratbag.override (
             lib.optionalAttrs (udevApi != null) {
-              systemd = pkgs.elogind;
+              systemdLibs = pkgs.elogind;
               udev = udevApi;
             }
           )).overrideAttrs
