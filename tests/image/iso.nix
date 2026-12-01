@@ -6,6 +6,9 @@
       isoNode =
         bootMode:
         { config, lib, ... }:
+        let
+          image = config.system.build.images.iso;
+        in
         {
           # build the same image the `iso` variant produces
           imports = [ ../../modules/image/iso.nix ];
@@ -17,7 +20,7 @@
           virtualisation.qemu.bootMode = bootMode;
           virtualisation.qemu.extraArgs = [
             "-drive"
-            "file=${config.system.build.image}/${config.image.filePath},media=cdrom,readonly=on"
+            "file=${image}/${image.passthru.filePath},media=cdrom,readonly=on"
           ]
           ++ lib.optionals (bootMode == "bios") [
             "-boot"

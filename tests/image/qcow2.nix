@@ -1,20 +1,25 @@
 {
   name = "image-qcow2";
 
-  nodes.machine = { config, ... }: {
-    # build the same image the `qcow2` variant produces
-    imports = [ ../../modules/image/qcow2.nix ];
+  nodes.machine =
+    { config, ... }:
+    let
+      image = config.system.build.images.qcow2;
+    in
+    {
+      # build the same image the `qcow2` variant produces
+      imports = [ ../../modules/image/qcow2.nix ];
 
-    services.getty.enable = true;
-    services.mdevd.enable = true;
+      services.getty.enable = true;
+      services.mdevd.enable = true;
 
-    virtualisation.qemu.bootMode = "uefi";
-    virtualisation.qemu.diskImage = "${config.system.build.image}/${config.image.filePath}";
-    virtualisation.qemu.extraArgs = [
-      "-drive"
-      "file=disk.img,format=qcow2"
-    ];
-  };
+      virtualisation.qemu.bootMode = "uefi";
+      virtualisation.qemu.diskImage = "${image}/${image.passthru.filePath}";
+      virtualisation.qemu.extraArgs = [
+        "-drive"
+        "file=disk.img,format=qcow2"
+      ];
+    };
 
   testScript = ''
     machine.start()

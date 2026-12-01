@@ -6,6 +6,9 @@
       rawNode =
         bootMode:
         { config, ... }:
+        let
+          image = config.system.build.images.raw;
+        in
         {
           # build the same image the `raw` variant produces
           imports = [ ../../modules/image/raw.nix ];
@@ -14,7 +17,7 @@
           services.mdevd.enable = true;
 
           virtualisation.qemu.bootMode = bootMode;
-          virtualisation.qemu.diskImage = "${config.system.build.image}/${config.image.filePath}";
+          virtualisation.qemu.diskImage = "${image}/${image.passthru.filePath}";
           virtualisation.qemu.growDiskImage = true;
           virtualisation.qemu.extraArgs = [
             "-drive"
