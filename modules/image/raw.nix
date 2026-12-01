@@ -136,6 +136,12 @@ in
     {
       image.extension = lib.mkDefault "raw";
 
+      boot.initrd.availableKernelModules = [
+        "virtio_pci"
+        "virtio_blk"
+        "virtio_scsi"
+      ];
+
       assertions = [
         {
           assertion = pkgs.stdenv.hostPlatform.isx86_64;
