@@ -795,11 +795,15 @@ in
       apply =
         package:
         let
-          args = lib.intersectAttrs (lib.functionArgs package.override) {
-            plymouthSupport = config.programs.plymouth.enable;
-            plymouth = config.programs.plymouth.package;
-            udevSupport = config.services.keventd.enable;
-          };
+          plymouthEnabled = config.programs.plymouth.enable or false;
+          args =
+            lib.intersectAttrs (lib.functionArgs package.override) {
+              plymouthSupport = plymouthEnabled;
+              udevSupport = config.services.keventd.enable;
+            }
+            // lib.optionalAttrs (plymouthEnabled && config.programs.plymouth ? package) {
+              plymouth = config.programs.plymouth.package;
+            };
         in
         (package.override args).overrideAttrs (o: {
           configureFlags = o.configureFlags or [ ] ++ [

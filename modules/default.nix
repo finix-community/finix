@@ -6,7 +6,6 @@ let
       # required modules - included by default
       "coreutils"
       "modprobe"
-      "plymouth"
       "resolvconf"
       "sh"
       "shadow"
@@ -53,7 +52,7 @@ in
       ./nixpkgs
       ./programs/coreutils
       ./programs/modprobe
-      ./programs/plymouth
+      ./programs/plymouth/default-import-shim.nix
       ./programs/resolvconf
       ./programs/sh
       ./programs/shadow
