@@ -30,21 +30,23 @@ in
       package = lib.mkOption {
         type = lib.types.package;
         default =
-          (pkgs.libratbag.override (
-            lib.optionalAttrs (udevApi != null) {
-              systemdLibs = pkgs.elogind;
+          let
+            # nixpkgs renamed `systemd` to `systemdLibs` (NixOS/nixpkgs#569816)
+            args = lib.intersectAttrs (lib.functionArgs pkgs.libratbag.override) {
+              systemd = config.services.elogind.package or pkgs.elogind;
+              systemdLibs = config.services.elogind.package or pkgs.elogind;
               udev = udevApi;
-            }
-          )).overrideAttrs
-            (
-              o:
-              lib.optionalAttrs (udevApi != null) {
-                mesonFlags = [
-                  "-Dlogind-provider=elogind"
-                  "-Dsystemd=false"
-                ];
-              }
-            );
+            };
+          in
+          if udevApi == null then
+            pkgs.libratbag
+          else
+            (pkgs.libratbag.override args).overrideAttrs (o: {
+              mesonFlags = [
+                "-Dlogind-provider=elogind"
+                "-Dsystemd=false"
+              ];
+            });
         defaultText = lib.literalExpression "pkgs.libratbag";
         description = ''
           The package to use for `libratbag`.
