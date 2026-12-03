@@ -238,8 +238,22 @@ in
         su = mkSetuidRoot "${cfg.package.su}/bin/su";
         sg = mkSetuidRoot "${cfg.package.out}/bin/sg";
         newgrp = mkSetuidRoot "${cfg.package.out}/bin/newgrp";
-        newuidmap = mkSetuidRoot "${cfg.package.out}/bin/newuidmap";
-        newgidmap = mkSetuidRoot "${cfg.package.out}/bin/newgidmap";
+        newuidmap = {
+          owner = config.users.users.root.name;
+          group = config.users.groups.root.name;
+          source = "${cfg.package.out}/bin/newuidmap";
+          setuid = false;
+          setgid = false;
+          capabilities = "cap_setuid+ep";
+        };
+        newgidmap = {
+          owner = config.users.users.root.name;
+          group = config.users.groups.root.name;
+          source = "${cfg.package.out}/bin/newgidmap";
+          setuid = false;
+          setgid = false;
+          capabilities = "cap_setgid+ep";
+        };
       }
       //
         lib.optionalAttrs true # config.users.mutableUsers
