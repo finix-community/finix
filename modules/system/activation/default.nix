@@ -27,6 +27,14 @@ in
     readOnly = true;
   };
 
+  options.system.checks = lib.mkOption {
+    type = with lib.types; listOf package;
+    default = [ ];
+    description = ''
+      Packages that are added as dependencies of the top-level system derivation.
+    '';
+  };
+
   options.system.activation = {
     enable = lib.mkOption {
       type = lib.types.bool;
@@ -157,6 +165,7 @@ in
         name = "finix-system";
         preferLocalBuild = true;
         allowSubstitutes = false;
+        checks = config.system.checks;
         buildCommand =
           let
             inherit (pkgs.buildPackages) coreutils;
