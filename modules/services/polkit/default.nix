@@ -17,6 +17,17 @@ in
       '';
     };
 
+    enablePkexecWrapper = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Whether to install the setuid root `pkexec` wrapper in `security.wrapperDir`.
+
+        Disabling this does not remove the `pkexec` binary from `PATH`, it only stops it
+        from being wrapped with the setuid bit so `pkexec` can then only be used by root.
+      '';
+    };
+
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.polkit;
@@ -147,6 +158,7 @@ in
 
     security.wrappers = {
       pkexec = {
+        enable = cfg.enablePkexecWrapper;
         setuid = true;
         owner = "root";
         group = "root";
