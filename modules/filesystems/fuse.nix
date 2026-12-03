@@ -51,7 +51,6 @@ in
         };
       in
       {
-        fusermount = mkSetuidRoot "${pkgs.fuse}/bin/fusermount";
         fusermount3 = mkSetuidRoot "${pkgs.fuse3}/bin/fusermount3";
       };
 
