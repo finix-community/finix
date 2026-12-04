@@ -6,7 +6,7 @@
 }:
 let
   cfg = config.services.polkit;
-  iniFmt = pkgs.formats.ini { };
+  format = pkgs.formats.ini { };
 in
 {
   options.services.polkit = {
@@ -40,7 +40,7 @@ in
 
     settings = lib.mkOption {
       type = lib.types.submodule {
-        freeformType = iniFmt.type;
+        freeformType = format.type;
         options.Polkitd.ExpirationSeconds = lib.mkOption {
           type = lib.types.ints.positive;
           default = 300; # current polkit upstream default
@@ -50,7 +50,7 @@ in
       default = { };
       description = ''
         Options for `polkitd`, written to `/etc/polkit-1/polkitd.conf`.
-        See `polkitd.conf(5)` for available options.
+        See {manpage}`polkitd.conf(5)` for available options.
       '';
     };
 
@@ -151,7 +151,7 @@ in
       ${cfg.extraConfig}
     ''; # TODO: validation on compilation (at least against typos)
 
-    environment.etc."polkit-1/polkitd.conf".source = iniFmt.generate "polkitd.conf" cfg.settings;
+    environment.etc."polkit-1/polkitd.conf".source = format.generate "polkitd.conf" cfg.settings;
 
     services.dbus.enable = true;
     services.dbus.packages = [ cfg.package.out ];

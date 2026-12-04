@@ -133,29 +133,24 @@ in
         etcTree
       ];
 
-    security.pam.environment = lib.mkMerge [
-      (lib.mapAttrs (_: default: { inherit default; }) {
-        PATH = [
-          "/etc/profiles/per-user/@{PAM_USER}/bin"
-          "/run/current-system/sw/bin"
-        ];
-        XCURSOR_PATH = [
-          "/run/current-system/sw/share/icons"
-          "/run/current-system/sw/share/pixmaps"
-        ];
-        XDG_CONFIG_DIRS = [
-          "/etc/xdg"
-          "/run/current-system/sw/etc/xdg"
-        ];
-        XDG_DATA_DIRS = [
-          "/run/current-system/sw/share"
-          "/etc/profiles/per-user/@{PAM_USER}/share"
-        ];
-      })
-      (lib.mkIf (config.services.nix-daemon.enable or false) {
-        NIX_REMOTE.default = "daemon";
-      })
-    ];
+    security.pam.environment = lib.mapAttrs (_: default: { inherit default; }) {
+      PATH = [
+        "/etc/profiles/per-user/@{PAM_USER}/bin"
+        "/run/current-system/sw/bin"
+      ];
+      XCURSOR_PATH = [
+        "/run/current-system/sw/share/icons"
+        "/run/current-system/sw/share/pixmaps"
+      ];
+      XDG_CONFIG_DIRS = [
+        "/etc/xdg"
+        "/run/current-system/sw/etc/xdg"
+      ];
+      XDG_DATA_DIRS = [
+        "/run/current-system/sw/share"
+        "/etc/profiles/per-user/@{PAM_USER}/share"
+      ];
+    };
 
     security.pam.services.other = {
       text = ''

@@ -242,16 +242,12 @@ in
           owner = config.users.users.root.name;
           group = config.users.groups.root.name;
           source = "${cfg.package.out}/bin/newuidmap";
-          setuid = false;
-          setgid = false;
           capabilities = "cap_setuid+ep";
         };
         newgidmap = {
           owner = config.users.users.root.name;
           group = config.users.groups.root.name;
           source = "${cfg.package.out}/bin/newgidmap";
-          setuid = false;
-          setgid = false;
           capabilities = "cap_setgid+ep";
         };
       }

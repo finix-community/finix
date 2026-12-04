@@ -273,8 +273,8 @@ in
 
     # wrapped programs run with elevated privileges and scripts
     # are too easily subverted through the environment so only ELF is allowed
-    system.checks = lib.singleton (
-      pkgs.runCommandLocal "ensure-wrapper-integrity" { preferLocalBuild = true; } ''
+    system.checks = [
+      (pkgs.runCommandLocal "ensure-wrapper-integrity" { } ''
         mkdir -p $out
 
         echo -n "Checking that all wrapped programs exist and are ELF executables... "
@@ -287,7 +287,13 @@ in
             echo "Please, check the value of \`security.wrappers.\"$name\".source\`."
             exit 1
           fi
-          read -r -n 4 magic < "$path"
+          magic=""
+          if [ -d "$path" ] || ! read -r -n 4 magic < "$path"; then
+            echo "FAIL"
+            echo "The target executable $path is not an ELF! This is a security risk."
+            echo "Script wrappers are commonly susceptible to dangerous env var injections."
+            exit 1
+          fi
           if ! [[ "$magic" = $'\x7fELF' ]]; then
             echo "FAIL"
             echo "The target executable $path is not an ELF! This is a security risk."
@@ -296,8 +302,8 @@ in
           fi
         done
         echo "OK"
-      ''
-    );
+      '')
+    ];
 
     finit.tasks.suid-sgid-wrappers = {
       description = "create suid/sgid wrappers";
