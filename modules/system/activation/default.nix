@@ -31,7 +31,7 @@ in
     type = with lib.types; listOf package;
     default = [ ];
     description = ''
-      Packages that are added as dependencies of the top-level system derivation.
+      Derivations that must build successfully for system.topLevel to build. Their outputs are not part of the system.
     '';
   };
 
