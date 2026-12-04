@@ -801,7 +801,7 @@ in
               inherit plymouthSupport;
               udevSupport = config.services.keventd.enable;
             }
-            // lib.optionalAttrs (plymouthSupport) {
+            // lib.optionalAttrs plymouthSupport {
               plymouth = config.programs.plymouth.package;
             };
         in
