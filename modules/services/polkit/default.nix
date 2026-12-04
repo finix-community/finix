@@ -6,6 +6,7 @@
 }:
 let
   cfg = config.services.polkit;
+  format = pkgs.formats.ini { };
 in
 {
   options.services.polkit = {
@@ -17,12 +18,39 @@ in
       '';
     };
 
+    enablePkexecWrapper = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Whether to install the setuid root `pkexec` wrapper in `security.wrapperDir`.
+
+        Disabling this does not remove the `pkexec` binary from `PATH`, it only stops it
+        from being wrapped with the setuid bit so `pkexec` can then only be used by root.
+      '';
+    };
+
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.polkit;
       defaultText = lib.literalExpression "pkgs.polkit";
       description = ''
         The package to use for `polkit`.
+      '';
+    };
+
+    settings = lib.mkOption {
+      type = lib.types.submodule {
+        freeformType = format.type;
+        options.Polkitd.ExpirationSeconds = lib.mkOption {
+          type = lib.types.ints.positive;
+          default = 300; # current polkit upstream default
+          description = "Expiration timeout of authenticated sessions.";
+        };
+      };
+      default = { };
+      description = ''
+        Options for `polkitd`, written to `/etc/polkit-1/polkitd.conf`.
+        See {manpage}`polkitd.conf(5)` for available options.
       '';
     };
 
@@ -123,6 +151,8 @@ in
       ${cfg.extraConfig}
     ''; # TODO: validation on compilation (at least against typos)
 
+    environment.etc."polkit-1/polkitd.conf".source = format.generate "polkitd.conf" cfg.settings;
+
     services.dbus.enable = true;
     services.dbus.packages = [ cfg.package.out ];
 
@@ -147,6 +177,7 @@ in
 
     security.wrappers = {
       pkexec = {
+        enable = cfg.enablePkexecWrapper;
         setuid = true;
         owner = "root";
         group = "root";
