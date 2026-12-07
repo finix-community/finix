@@ -13,14 +13,6 @@ let
     cfg.package
     pkgs.wpa_supplicant
   ];
-
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
 in
 {
   options.services.networkmanager = {
@@ -35,9 +27,9 @@ in
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.networkmanager.override (
-        lib.optionalAttrs (udevApi != null) {
+        lib.optionalAttrs (config.programs.libudev.package != null) {
           withSystemd = false;
-          udev = udevApi;
+          udev = config.programs.libudev.package;
         }
       );
       defaultText = lib.literalExpression "pkgs.networkmanager";

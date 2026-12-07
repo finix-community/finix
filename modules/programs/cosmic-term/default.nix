@@ -7,13 +7,6 @@
 let
   cfg = config.programs.cosmic-term;
   inherit (lib) types;
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
 in
 {
   options.programs.cosmic-term = {
@@ -27,9 +20,9 @@ in
     package = lib.mkOption {
       type = types.package;
       default = pkgs.cosmic-term.override (
-        lib.optionalAttrs (udevApi != null) {
+        lib.optionalAttrs (config.programs.libudev.package != null) {
           libinput = pkgs.libinput.override {
-            udev = udevApi;
+            udev = config.programs.libudev.package;
             wacomSupport = false;
           };
         }
