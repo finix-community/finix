@@ -1,0 +1,91 @@
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+let
+  cfg = config.services.caddy;
+  inherit (lib)
+  mkEnableOption
+  mkPackageOption
+  mkIf
+  mkOption
+  ;
+
+  configFile =
+      let
+        Caddyfile = pkgs.writeTextDir "Caddyfile" cfg.config;
+
+        Caddyfile-formatted = pkgs.runCommand "Caddyfile-formatted" { } ''
+          mkdir -p $out
+          cp --no-preserve=mode ${Caddyfile}/Caddyfile $out/Caddyfile
+          ${lib.getExe cfg.package} fmt --overwrite $out/Caddyfile
+        '';
+      in
+      "${Caddyfile-formatted}/Caddyfile";
+in
+{
+  options.services.caddy = {
+    enable = mkEnableOption "Caddy web server";
+    package = mkPackageOption pkgs "caddy" { };
+
+    user = mkOption {
+      type = lib.types.str;
+      default = "caddy";
+      description = "User under which Caddy runs.";
+    };
+
+    dataDir = mkOption {
+      type = lib.types.str;
+      default = "caddy";
+      description = "Caddy data directory";
+    };
+
+    config = mkOption {
+      type = lib.types.lines;
+      default = "";
+      description = "Global Caddyfile configuration.";
+    };
+  };
+
+  config = mkIf cfg.enable {
+    users.users.${cfg.user} = {
+      isSystemUser = true;
+      group = "caddy";
+    };
+
+    environment = {
+      etc."caddy/Caddyfile".source = configFile;
+      systemPackages = [ cfg.package ];
+    };
+
+    users.groups.caddy = { };
+
+    finit.services.caddy = {
+      description = "Caddy web server";
+      command = ''
+        ${lib.getExe cfg.package} run \
+          --adapter caddyfile \
+          --config /etc/caddy/Caddyfile \
+      '';
+      reload = ''
+        ${lib.getExe cfg.package} reload \
+          --adapter caddyfile \
+          --config /etc/caddy/Caddyfile \
+      '';
+
+      conditions = [
+        "service/syslogd/ready"
+        "task/tmpfiles-setup/success"
+        "net/route/default"
+       ];
+
+      capabilities = [ "^cap_net_bind_service" ];
+      notify = "systemd";
+      user = cfg.user;
+      group = "caddy";
+      log = { };
+    };
+  };
+}
