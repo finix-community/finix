@@ -23,6 +23,10 @@ let
   });
 in
 {
+  imports = [
+    ./providers.devices.nix
+  ];
+
   options.services.gardendevd = {
     enable = lib.mkOption {
       type = lib.types.bool;
@@ -207,18 +211,17 @@ in
         };
       };
 
-      # minimal set of rules needed for initramfs
-      contents =
-        map
-          (v: {
-            target = "/etc/udev/rules.d/${v}.rules";
-            source = "${cfg.package}/lib/udev/rules.d/${v}.rules";
-          })
-          [
-            "60-block"
-            "60-persistent-storage"
-            "80-drivers"
-          ];
+      contents = [
+        {
+          target = "/etc/udev/rules.d";
+          source = pkgs.runCommand "initrd-udev-rules" { } ''
+            mkdir -p $out
+            find -L ${toString config.providers.devices.initrd.udev.packages} -path '*/udev/rules.d/*.rules' -exec cp -f -t $out {} \;
+          '';
+        }
+      ];
     };
+
+    providers.devices.backend = "gardendevd";
   };
 }

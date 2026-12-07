@@ -118,18 +118,11 @@ let
         fi
       '';
 
-  initrdUdevRules = pkgs.runCommand "initrd-udev-rules" { } ''
-    mkdir -p $out/etc/udev/rules.d
-    for f in 60-cdrom_id 60-persistent-storage 75-net-description 80-drivers; do # 80-net-setup-link; do
-      cp ${pkgs.eudev}/var/lib/udev/rules.d/$f.rules $out/etc/udev/rules.d
-    done
-  '';
-
   udevRulesEarly = udevRulesFor {
     name = "udev-rules";
-    udevPackages = [ initrdUdevRules ];
-    binPackages = [ initrdUdevRules ];
-    udev = pkgs.eudev;
+    udevPackages = config.providers.devices.initrd.udev.packages;
+    binPackages = config.providers.devices.initrd.udev.packages;
+    udev = config.services.udev.package;
 
     inherit udevPath;
   };
@@ -159,6 +152,10 @@ let
       '';
 in
 {
+  imports = [
+    ./providers.devices.nix
+  ];
+
   options.services.udev = {
     enable = lib.mkOption {
       type = lib.types.bool;
@@ -330,8 +327,10 @@ in
           target = "/etc/udev/rules.d";
           source = udevRulesEarly;
         }
-        { source = "${pkgs.eudev}/lib/udev"; }
+        { source = "${config.services.udev.package}/lib/udev"; }
       ];
     };
+
+    providers.devices.backend = "udev";
   };
 }
