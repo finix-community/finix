@@ -6,15 +6,7 @@
 }:
 let
   cfg = config.services.ratbagd;
-
-  # gardendevd needs libudev-garden; mdevd/keventd need libudev-zero
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
+  udev = config.providers.devices.libudev.package;
 in
 {
   options = {
@@ -35,10 +27,10 @@ in
             args = lib.intersectAttrs (lib.functionArgs pkgs.libratbag.override) {
               systemd = config.services.elogind.package or pkgs.elogind;
               systemdLibs = config.services.elogind.package or pkgs.elogind;
-              udev = udevApi;
+              inherit udev;
             };
           in
-          if udevApi == null then
+          if udev == null then
             pkgs.libratbag
           else
             (pkgs.libratbag.override args).overrideAttrs (o: {
