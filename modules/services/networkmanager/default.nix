@@ -13,6 +13,14 @@ let
     cfg.package
     pkgs.wpa_supplicant
   ];
+
+  udevApi =
+    if config.services.gardendevd.enable then
+      pkgs.libudev-garden
+    else if config.services.mdevd.enable || config.services.keventd.enable then
+      pkgs.libudev-zero
+    else
+      null;
 in
 {
   options.services.networkmanager = {
@@ -26,7 +34,12 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.networkmanager;
+      default = pkgs.networkmanager.override (
+        lib.optionalAttrs (udevApi != null) {
+          withSystemd = false;
+          udev = udevApi;
+        }
+      );
       defaultText = lib.literalExpression "pkgs.networkmanager";
       description = ''
         The package to use for `networkmanager`.
@@ -84,7 +97,10 @@ in
 
     finit.services.network-manager = {
       description = "network manager service";
-      conditions = "service/dbus/ready";
+      conditions = [
+        "service/dbus/ready"
+      ]
+      ++ lib.optionals config.services.polkit.enable [ "service/polkit/ready" ];
       command = "${cfg.package}/bin/NetworkManager -n";
 
       reload-triggers = [

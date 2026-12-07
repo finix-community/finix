@@ -71,7 +71,6 @@ The following is a list of default program and service modules that are availabl
 ```
 coreutils
 modprobe
-plymouth
 resolvconf
 sh
 shadow
