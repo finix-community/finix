@@ -5,6 +5,7 @@ let
 
       # required modules - included by default
       "coreutils"
+      "libudev"
       "modprobe"
       "resolvconf"
       "sh"
@@ -51,6 +52,7 @@ in
       ./nixos
       ./nixpkgs
       ./programs/coreutils
+      ./programs/libudev
       ./programs/modprobe
       ./programs/plymouth/default-import-shim.nix
       ./programs/resolvconf
