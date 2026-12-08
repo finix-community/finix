@@ -110,7 +110,7 @@ let
       routeSetup = lib.optionalString interface.allowedIPsAsRoutes (
         lib.concatMapStringsSep "\n" (
           allowedIP:
-          ''${ip} route replace "${allowedIP}" dev "${interfaceName}" table "${interface.table}"''
+          "${ip} route replace ${lib.escapeShellArg allowedIP} dev ${lib.escapeShellArg interfaceName} table ${lib.escapeShellArg interface.table}"
           + lib.optionalString (interface.metric != null) " metric ${toString interface.metric}"
         ) peer.allowedIPs
       );
