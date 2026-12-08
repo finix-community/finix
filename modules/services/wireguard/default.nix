@@ -117,7 +117,7 @@ let
 
       routeDestroy = lib.optionalString interface.allowedIPsAsRoutes (
         lib.concatMapStringsSep "\n" (
-          allowedIP: ''${ip} route delete "${allowedIP}" dev "${interfaceName}" table "${interface.table}"''
+          allowedIP: "${ip} route delete ${lib.escapeShellArg allowedIP} dev ${lib.escapeShellArg interfaceName} table ${lib.escapeShellArg interface.table}"
         ) peer.allowedIPs
       );
 
