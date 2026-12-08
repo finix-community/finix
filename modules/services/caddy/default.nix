@@ -7,8 +7,6 @@
 let
   cfg = config.services.caddy;
   inherit (lib)
-  mkEnableOption
-  mkPackageOption
   mkIf
   mkOption
   ;
@@ -27,8 +25,22 @@ let
 in
 {
   options.services.caddy = {
-    enable = mkEnableOption "Caddy web server";
-    package = mkPackageOption pkgs "caddy" { };
+    enable = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Whether to enable [caddy](${pkgs.caddy.meta.homepage}) as a system service.
+      '';
+    };
+
+    package = lib.mkOption {
+      type = lib.types.package;
+      default = pkgs.caddy;
+      defaultText = lib.literalExpression "pkgs.caddy";
+      description = ''
+        The package to use for `caddy`.
+      '';
+    };
 
     user = mkOption {
       type = lib.types.str;
