@@ -563,9 +563,7 @@ in
           in
           {
             tasks = [
-              (lib.mapAttrs' mkInterfaceTask {
-                ${interfaceName} = interface;
-              })
+              (lib.listToAttrs [ (mkInterfaceTask interfaceName interface) ])
             ]
             ++ map (units: units.tasks) peers;
 
