@@ -96,15 +96,15 @@ let
       refreshEnabled = refreshSeconds != 0;
 
       wgSetup = lib.concatStringsSep " " (
-        [ ''${wg} set "${interfaceName}" peer "${peer.publicKey}"'' ]
-        ++ lib.optional (peer.presharedKeyFile != null) ''preshared-key "${peer.presharedKeyFile}"''
-        ++ lib.optional (peer.endpoint != null) ''endpoint "${peer.endpoint}"''
+        [ "${wg} set ${lib.escapeShellArg interfaceName} peer ${lib.escapeShellArg peer.publicKey}" ]
+        ++ lib.optional (peer.presharedKeyFile != null) "preshared-key ${lib.escapeShellArg peer.presharedKeyFile}"
+        ++ lib.optional (peer.endpoint != null) "endpoint ${lib.escapeShellArg peer.endpoint}"
         ++ lib.optional (
           peer.persistentKeepalive != null
-        ) ''persistent-keepalive "${toString peer.persistentKeepalive}"''
+        ) "persistent-keepalive ${toString peer.persistentKeepalive}"
         ++ lib.optional (
           peer.allowedIPs != [ ]
-        ) ''allowed-ips "${lib.concatStringsSep "," peer.allowedIPs}"''
+        ) "allowed-ips ${lib.escapeShellArg (lib.concatStringsSep "," peer.allowedIPs)}"
       );
 
       routeSetup = lib.optionalString interface.allowedIPsAsRoutes (
