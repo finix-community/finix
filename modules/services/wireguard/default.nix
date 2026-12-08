@@ -54,10 +54,10 @@ let
           ++ map (ip: ''${ipPostMove} address add "${ip}" dev "${name}"'') values.ips
           ++ [
             (lib.concatStringsSep " " (
-              [ ''${wg} set "${name}" private-key "${values.privateKeyFile}"'' ]
-              ++ lib.optional (values.listenPort != null) ''listen-port "${toString values.listenPort}"''
-              ++ lib.optional (values.fwMark != null) ''fwmark "${values.fwMark}"''
-              ++ lib.mapAttrsToList (k: v: ''${lib.toLower k} "${toString v}"'') (
+              [ "${wg} set ${lib.escapeShellArg name} private-key ${lib.escapeShellArg values.privateKeyFile}" ]
+              ++ lib.optional (values.listenPort != null) "listen-port ${toString values.listenPort}"
+              ++ lib.optional (values.fwMark != null) "fwmark ${lib.escapeShellArg values.fwMark}"
+              ++ lib.mapAttrsToList (k: v: "${lib.escapeShellArg (lib.toLower k)} ${lib.escapeShellArg (toString v)}") (
                 lib.filterAttrs (_: v: v != null) values.extraOptions
               )
             ))
