@@ -63,7 +63,7 @@ in
     services.greetd.enable = true;
     services.greetd.settings.default_session = {
       user = lib.mkForce "cosmic-greeter";
-      command = ''${lib.getExe' pkgs.coreutils "env"} XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" ${lib.getExe' cfg.package "cosmic-greeter-start"}'';
+      command = ''${lib.getExe' pkgs.dbus "dbus-run-session"} -- ${lib.getExe' pkgs.coreutils "env"} XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" ${lib.getExe' cfg.package "cosmic-greeter-start"}'';
     };
 
     finit.services.cosmic-greeter-daemon = {
