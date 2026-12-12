@@ -7,13 +7,6 @@
 let
   inherit (lib) types;
   cfg = config.programs.cosmic-comp;
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
   sessionFile = pkgs.writeTextDir "share/wayland-sessions/cosmic.desktop" ''
     [Desktop Entry]
     Name=COSMIC
@@ -37,11 +30,11 @@ in
       package = lib.mkOption {
         type = types.package;
         default = pkgs.cosmic-comp.override (
-          lib.optionalAttrs (udevApi != null) {
+          lib.optionalAttrs (config.programs.libudev.package != null) {
             useSystemd = false;
-            udev = udevApi;
+            udev = config.programs.libudev.package;
             libinput = pkgs.libinput.override {
-              udev = udevApi;
+              udev = config.programs.libudev.package;
               wacomSupport = false;
             };
           }

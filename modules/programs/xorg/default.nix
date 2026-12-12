@@ -8,20 +8,11 @@
 let
   cfg = config.programs.xorg;
 
-  # gardendevd needs libudev-garden; mdevd/keventd need libudev-zero
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
-
   xf86-input-libinput' = pkgs.xf86-input-libinput.override {
     xorg-server = cfg.package;
     libinput = pkgs.libinput.override (
-      lib.optionalAttrs (udevApi != null) {
-        udev = udevApi;
+      lib.optionalAttrs (config.programs.libudev.package != null) {
+        udev = config.programs.libudev.package;
         wacomSupport = false;
       }
     );
@@ -45,8 +36,8 @@ in
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.xorg-server.override (
-        lib.optionalAttrs (udevApi != null) {
-          udev = udevApi;
+        lib.optionalAttrs (config.programs.libudev.package != null) {
+          udev = config.programs.libudev.package;
         }
       );
       defaultText = lib.literalExpression "pkgs.xorg-server";

@@ -8,15 +8,6 @@ let
   cfg = config.services.sessiond-uaccess;
 
   configFile = pkgs.writeTextDir "00-nixos.lua" cfg.extraConfig;
-
-  # gardendevd needs libudev-garden; mdevd/keventd need libudev-zero
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
 in
 {
   options.services.sessiond-uaccess = {
@@ -31,8 +22,8 @@ in
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.sessiond-uaccess.override (
-        lib.optionalAttrs (udevApi != null) {
-          udev = udevApi;
+        lib.optionalAttrs (config.programs.libudev.package != null) {
+          udev = config.programs.libudev.package;
         }
       );
       defaultText = lib.literalExpression "pkgs.sessiond-uaccess";

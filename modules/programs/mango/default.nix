@@ -20,18 +20,9 @@ let
 
   mango' = pkgs.mango or pkgs.mangowc;
 
-  # gardendevd needs libudev-garden; mdevd/keventd need libudev-zero
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
-
   libinput = pkgs.libinput.override (
-    lib.optionalAttrs (udevApi != null) {
-      udev = udevApi;
+    lib.optionalAttrs (config.programs.libudev.package != null) {
+      udev = config.programs.libudev.package;
       wacomSupport = false;
     }
   );

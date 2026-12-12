@@ -17,18 +17,9 @@ let
     Type=Application
   '';
 
-  # gardendevd needs libudev-garden; mdevd/keventd need libudev-zero
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
-
   libinput = pkgs.libinput.override (
-    lib.optionalAttrs (udevApi != null) {
-      udev = udevApi;
+    lib.optionalAttrs (config.programs.libudev.package != null) {
+      udev = config.programs.libudev.package;
       wacomSupport = false;
     }
   );
@@ -54,7 +45,7 @@ in
           inherit libinput;
           ${wlrootsAttr} = o.${wlrootsAttr}.override { inherit libinput; };
           # since we're recompiling go ahead and disable systemd
-          ${if udevApi != null then "enableSystemd" else null} = false;
+          ${if config.programs.libudev.package != null then "enableSystemd" else null} = false;
         }
       );
       defaultText = lib.literalExpression "pkgs.labwc";

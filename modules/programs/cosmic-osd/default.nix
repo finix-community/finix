@@ -8,15 +8,8 @@
 let
   inherit (lib) types;
   cfg = config.programs.cosmic-osd;
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
   libinput = pkgs.libinput.override {
-    udev = udevApi;
+    udev = config.programs.libudev.package;
     wacomSupport = false;
   };
 in
@@ -34,8 +27,8 @@ in
     package = lib.mkOption {
       type = types.package;
       default = pkgs.cosmic-osd.override (
-        lib.optionalAttrs (udevApi != null) {
-          udev = udevApi;
+        lib.optionalAttrs (config.programs.libudev.package != null) {
+          udev = config.programs.libudev.package;
           inherit libinput;
           pipewire = config.programs.pipewire.package;
         }
