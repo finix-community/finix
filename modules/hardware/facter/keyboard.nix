@@ -7,7 +7,11 @@ in
 {
   options.hardware.facter.detected.boot.keyboard.kernelModules = lib.mkOption {
     type = lib.types.listOf lib.types.str;
-    default = lib.uniqueStrings (facterLib.collectDrivers (report.hardware.usb_controller or [ ]));
+    default = lib.uniqueStrings (
+      facterLib.collectDrivers (
+        (report.hardware.usb_controller or [ ]) ++ (report.hardware.keyboard or [ ])
+      )
+    );
     internal = true;
     visible = false;
     defaultText = "Enabled based on hardware report.";
