@@ -1,7 +1,5 @@
 {
-  modules,
   config,
-  pkgs,
   lib,
   ...
 }:
