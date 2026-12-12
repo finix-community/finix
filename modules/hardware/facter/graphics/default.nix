@@ -8,12 +8,12 @@ in
   options.hardware.facter.detected = {
     graphics.enable = lib.mkOption {
       type = lib.types.bool;
-      default = builtins.length (config.hardware.facter.report.hardware.monitor or [ ]) > 0;
+      # Gate on monitor presence rather than graphics_card to avoid enabling graphics on headless systems.
+      default = (config.hardware.facter.report.hardware.monitor or [ ]) != [ ];
       internal = true;
       visible = false;
       defaultText = "Enabled based on hardware report.";
       description = "Whether to enable the Facter Graphics module.";
-
     };
 
     boot.graphics.kernelModules = lib.mkOption {
@@ -35,7 +35,6 @@ in
   config = lib.mkIf (config.hardware.facter.enable && cfg.enable) {
     boot.initrd.kernelModules = config.hardware.facter.detected.boot.graphics.kernelModules;
 
-    # Facter has this depend on stateVersion
     hardware.graphics.enable = lib.mkDefault true;
   };
 }
