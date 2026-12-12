@@ -36,9 +36,12 @@ in
       noFacter = extendModules {
         modules = [
           {
-            config.hardware.facter.debug.enable = lib.mkForce false;
-            config.hardware.facter.report = lib.mkForce {
-              system = pkgs.stdenv.hostPlatform;
+            config.hardware.facter = {
+              enable = lib.mkForce false;
+              debug.enable = lib.mkForce false;
+              report = lib.mkForce {
+                system = pkgs.stdenv.hostPlatform;
+              };
             };
           }
         ];
