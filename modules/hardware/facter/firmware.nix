@@ -13,7 +13,7 @@ let
   hasIntelCpu = facterLib.hasIntelCpu report;
 in
 lib.mkIf (config.hardware.facter.enable && isBaremetal) {
-  hardware.firmware = [
+  hardware.firmware = lib.mkDefault [
     pkgs.linux-firmware
   ];
 
