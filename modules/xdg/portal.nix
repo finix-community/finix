@@ -46,7 +46,5 @@ in
       # .desktop files to register fallback icon and app name.
       "/share/applications"
     ];
-
-    # TODO: environment.sessionVariables.NIX_XDG_DESKTOP_PORTAL_DIR = "/run/current-system/sw/share/xdg-desktop-portal/portals";
   };
 }
