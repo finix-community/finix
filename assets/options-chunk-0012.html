@@ -1,3 +1,37 @@
+<div class="option" id="option-services.seatd.enable">
+  <h3 class="option-name">
+    <a href="#option-services.seatd.enable" class="option-anchor">services.seatd.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable <a href="https://sr.ht/~kennylevinsen/seatd/">seatd</a> as a system service.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/seatd" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/seatd&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-services.seatd.debug">
+  <h3 class="option-name">
+    <a href="#option-services.seatd.debug" class="option-anchor">services.seatd.debug</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable debug logging.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/seatd" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/seatd&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-services.seatd.group">
   <h3 class="option-name">
     <a href="#option-services.seatd.group" class="option-anchor">services.seatd.group</a>
@@ -1774,40 +1808,6 @@ for additional details.</p>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>open submodule of attribute set of (atom (null, bool, int, float or string))</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/vnstat" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/vnstat&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.vnstat.settings.DatabaseDir">
-  <h3 class="option-name">
-    <a href="#option-services.vnstat.settings.DatabaseDir" class="option-anchor">services.vnstat.settings.DatabaseDir</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Specifies the directory where interface databases are to be stored.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string or absolute path</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">/var/lib/vnstat</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/vnstat" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/vnstat&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.vnstat.settings.UseLogging">
-  <h3 class="option-name">
-    <a href="#option-services.vnstat.settings.UseLogging" class="option-anchor">services.vnstat.settings.UseLogging</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Enable or disable logging.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>signed integer or one of "disabled", "logfile", "syslog"</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">syslog</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">

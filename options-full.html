@@ -484,7 +484,7 @@
     <details class="toc-category">
       <summary title="boot.initrd">
         <span>boot.initrd</span>
-        <span class="toc-count">245</span>
+        <span class="toc-count">246</span>
       </summary>
       <ul>
         
@@ -2419,6 +2419,14 @@
         </li>
         
         <li>
+          <a href='#option-boot.initrd.supportedFilesystems.virtiofs.enable' title="boot.initrd.supportedFilesystems.virtiofs.enable">
+            supportedFilesystems.virtiofs.enable
+            
+            
+          </a>
+        </li>
+        
+        <li>
           <a href='#option-boot.initrd.supportedFilesystems.xfs.enable' title="boot.initrd.supportedFilesystems.xfs.enable">
             supportedFilesystems.xfs.enable
             
@@ -2566,7 +2574,7 @@
     <details class="toc-category">
       <summary title="boot.supportedFilesystems">
         <span>boot.supportedFilesystems</span>
-        <span class="toc-count">30</span>
+        <span class="toc-count">31</span>
       </summary>
       <ul>
         
@@ -2775,6 +2783,14 @@
         <li>
           <a href='#option-boot.supportedFilesystems.vfat.packages' title="boot.supportedFilesystems.vfat.packages">
             vfat.packages
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-boot.supportedFilesystems.virtiofs.enable' title="boot.supportedFilesystems.virtiofs.enable">
+            virtiofs.enable
             
             
           </a>
@@ -18297,6 +18313,23 @@ if reloads are not supported.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/vfat.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/vfat.nix&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-boot.initrd.supportedFilesystems.virtiofs.enable">
+  <h3 class="option-name">
+    <a href="#option-boot.initrd.supportedFilesystems.virtiofs.enable" class="option-anchor">boot.initrd.supportedFilesystems.virtiofs.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable support for the <code>virtiofs</code> filesystem in the initial ramdisk.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/virtiofs.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/virtiofs.nix&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-boot.initrd.supportedFilesystems.xfs.enable">
   <h3 class="option-name">
     <a href="#option-boot.initrd.supportedFilesystems.xfs.enable" class="option-anchor">boot.initrd.supportedFilesystems.xfs.enable</a>
@@ -19103,6 +19136,23 @@ Setting this option wires the hook into the <code>script</code> <code>providers.
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/vfat.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/vfat.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-boot.supportedFilesystems.virtiofs.enable">
+  <h3 class="option-name">
+    <a href="#option-boot.supportedFilesystems.virtiofs.enable" class="option-anchor">boot.supportedFilesystems.virtiofs.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable support for the <code>virtiofs</code> filesystem.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/virtiofs.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/virtiofs.nix&gt;</a></code></dd>
   </dl>
 </div>
 <div class="option" id="option-boot.supportedFilesystems.xfs.enable">

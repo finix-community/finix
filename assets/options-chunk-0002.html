@@ -798,6 +798,23 @@ if reloads are not supported.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/vfat.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/vfat.nix&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-boot.initrd.supportedFilesystems.virtiofs.enable">
+  <h3 class="option-name">
+    <a href="#option-boot.initrd.supportedFilesystems.virtiofs.enable" class="option-anchor">boot.initrd.supportedFilesystems.virtiofs.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable support for the <code>virtiofs</code> filesystem in the initial ramdisk.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/virtiofs.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/virtiofs.nix&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-boot.initrd.supportedFilesystems.xfs.enable">
   <h3 class="option-name">
     <a href="#option-boot.initrd.supportedFilesystems.xfs.enable" class="option-anchor">boot.initrd.supportedFilesystems.xfs.enable</a>
@@ -1606,6 +1623,23 @@ Setting this option wires the hook into the <code>script</code> <code>providers.
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/vfat.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/vfat.nix&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-boot.supportedFilesystems.virtiofs.enable">
+  <h3 class="option-name">
+    <a href="#option-boot.supportedFilesystems.virtiofs.enable" class="option-anchor">boot.supportedFilesystems.virtiofs.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable support for the <code>virtiofs</code> filesystem.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/virtiofs.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/virtiofs.nix&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-boot.supportedFilesystems.xfs.enable">
   <h3 class="option-name">
     <a href="#option-boot.supportedFilesystems.xfs.enable" class="option-anchor">boot.supportedFilesystems.xfs.enable</a>
@@ -1724,42 +1758,6 @@ Defaults to the pools necessary for booting.</p>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
 </body></html></dd>
     <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(86,182,194);">example-configuration-file</span>&nbsp;<span style="color:rgb(171,178,191);">=</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(86,182,194);">source</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">/nix/store/.../etc/dir/file.conf.example</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(86,182,194);">mode</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">0440</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(132,139,152);">}</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">default/useradd</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">text</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">GROUP=100&nbsp;...</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/environment/etc" target="_blank" rel="noopener noreferrer">&lt;finix/modules/environment/etc&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-environment.etc._name_.enable">
-  <h3 class="option-name">
-    <a href="#option-environment.etc._name_.enable" class="option-anchor">environment.etc.&lt;name&gt;.enable</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Whether this /etc file should be generated.  This
-option allows specific /etc files to be disabled.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">true</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/environment/etc" target="_blank" rel="noopener noreferrer">&lt;finix/modules/environment/etc&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-environment.etc._name_.gid">
-  <h3 class="option-name">
-    <a href="#option-environment.etc._name_.gid" class="option-anchor">environment.etc.&lt;name&gt;.gid</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>GID of created file. Only takes effect when the file is
-copied (that is, the mode is not 'symlink').</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>signed integer</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">0</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">

@@ -1,3 +1,38 @@
+<div class="option" id="option-services.avahi.debug">
+  <h3 class="option-name">
+    <a href="#option-services.avahi.debug" class="option-anchor">services.avahi.debug</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable debug logging.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/avahi" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/avahi&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-services.avahi.extraArgs">
+  <h3 class="option-name">
+    <a href="#option-services.avahi.extraArgs" class="option-anchor">services.avahi.extraArgs</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Additional arguments to pass to <code>avahi</code>. See <a href="https://man.archlinux.org/man/avahi-daemon.8" class="manpage-reference">avahi-daemon(8)</a>
+for additional details.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/avahi" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/avahi&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-services.avahi.settings">
   <h3 class="option-name">
     <a href="#option-services.avahi.settings" class="option-anchor">services.avahi.settings</a>
@@ -1778,48 +1813,6 @@ with appropriate ownership and permissions before the <code>forgejo-runner</code
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/forgejo-runner" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/forgejo-runner&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.forgejo-runner.docker.enable">
-  <h3 class="option-name">
-    <a href="#option-services.forgejo-runner.docker.enable" class="option-anchor">services.forgejo-runner.docker.enable</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Whether to allow <code>forgejo-runner</code> to run jobs on <code>docker://</code> labels, using the
-<code>docker</code> daemon provided by <a class="option-reference" href="options.html#option-services.docker.enable"><code class="nixos-option">services.docker.enable</code></a>.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>This adds <code>forgejo-runner</code> to the <a class="option-reference" href="options.html#option-services.docker.group"><code class="nixos-option">services.docker.group</code></a> group, which
-is equivalent to giving it <code>root</code> access.</p>
-</div>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/forgejo-runner" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/forgejo-runner&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.forgejo-runner.extraPackages">
-  <h3 class="option-name">
-    <a href="#option-services.forgejo-runner.extraPackages" class="option-anchor">services.forgejo-runner.extraPackages</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Extra packages to be be made available to the <code>forgejo-runner</code> daemon process.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>list of package</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(198,120,221);">with</span>&nbsp;<span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">;</span>&nbsp;<span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(171,178,191);">bash</span>&nbsp;<span style="color:rgb(171,178,191);">coreutils</span>&nbsp;<span style="color:rgb(171,178,191);">git</span>&nbsp;<span style="color:rgb(171,178,191);">nodejs</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
