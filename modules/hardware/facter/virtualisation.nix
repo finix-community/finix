@@ -1,10 +1,11 @@
 {
   lib,
   config,
-  options,
   ...
 }:
 let
+  facterLib = import ./lib.nix lib;
+
   inherit (config.hardware.facter) report;
 in
 {
@@ -21,17 +22,7 @@ in
 
   config = lib.mkIf config.hardware.facter.enable {
     boot.kernelModules =
-      let
-        hasCPUFeature =
-          feature:
-          lib.any (
-            {
-              features ? [ ],
-              ...
-            }:
-            lib.elem feature features
-          ) (report.hardware.cpu or [ ]);
-      in
-      lib.optional (hasCPUFeature "vmx") "kvm-intel" ++ lib.optional (hasCPUFeature "svm") "kvm-amd";
+      lib.optional (facterLib.hasCPUFeature "vmx" report) "kvm-intel"
+      ++ lib.optional (facterLib.hasCPUFeature "svm" report) "kvm-amd";
   };
 }
