@@ -1200,6 +1200,25 @@ for additional details.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/polkit" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/polkit&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-services.polkit.enablePkexecWrapper">
+  <h3 class="option-name">
+    <a href="#option-services.polkit.enablePkexecWrapper" class="option-anchor">services.polkit.enablePkexecWrapper</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to install the setuid root <code>pkexec</code> wrapper in <code>security.wrapperDir</code>.</p>
+<p>Disabling this does not remove the <code>pkexec</code> binary from <code>PATH</code>, it only stops it
+from being wrapped with the setuid bit so <code>pkexec</code> can then only be used by root.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/polkit" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/polkit&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-services.polkit.package">
   <h3 class="option-name">
     <a href="#option-services.polkit.package" class="option-anchor">services.polkit.package</a>
@@ -1274,6 +1293,41 @@ value).  By default, this is all users in the <code>wheel</code> group.</p>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
     <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">''</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;/*&nbsp;Log&nbsp;authorization&nbsp;checks.&nbsp;*/</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;polkit.addRule(function(action,&nbsp;subject)&nbsp;{</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;Make&nbsp;sure&nbsp;to&nbsp;set&nbsp;{&nbsp;services.polkit.debug&nbsp;=&nbsp;true;&nbsp;}&nbsp;in&nbsp;configuration.nix</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;polkit.log("user&nbsp;"&nbsp;+&nbsp;&nbsp;subject.user&nbsp;+&nbsp;"&nbsp;is&nbsp;attempting&nbsp;action&nbsp;"&nbsp;+&nbsp;action.id&nbsp;+&nbsp;"&nbsp;from&nbsp;PID&nbsp;"&nbsp;+&nbsp;subject.pid);</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;});</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;/*&nbsp;Allow&nbsp;any&nbsp;local&nbsp;user&nbsp;to&nbsp;do&nbsp;anything&nbsp;(dangerous!).&nbsp;*/</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;polkit.addRule(function(action,&nbsp;subject)&nbsp;{</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(subject.local)&nbsp;return&nbsp;"yes";</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;});</span><br><span style="color:rgb(152,195,121);">''</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/polkit" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/polkit&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-services.polkit.settings">
+  <h3 class="option-name">
+    <a href="#option-services.polkit.settings" class="option-anchor">services.polkit.settings</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Options for <code>polkitd</code>, written to <code>/etc/polkit-1/polkitd.conf</code>.
+See <span class="manpage-reference">polkitd.conf(5)</span> for available options.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>open submodule of attribute set of section of an INI file (attrs of INI atom (null, bool, int, float or string))</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/polkit" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/polkit&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-services.polkit.settings.Polkitd.ExpirationSeconds">
+  <h3 class="option-name">
+    <a href="#option-services.polkit.settings.Polkitd.ExpirationSeconds" class="option-anchor">services.polkit.settings.Polkitd.ExpirationSeconds</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Expiration timeout of authenticated sessions.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>positive integer, meaning &gt;0</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">300</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
@@ -1837,61 +1891,6 @@ for additional details.</p>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/sddm" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/sddm&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.sddm.package">
-  <h3 class="option-name">
-    <a href="#option-services.sddm.package" class="option-anchor">services.sddm.package</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>The package to use for <code>sddm</code>.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>package</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">kdePackages</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">sddm</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/sddm" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/sddm&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.sddm.extraPackages">
-  <h3 class="option-name">
-    <a href="#option-services.sddm.extraPackages" class="option-anchor">services.sddm.extraPackages</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Extra Qt plugins / QML libraries to add to the environment.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>list of package</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">''</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;with&nbsp;pkgs.kdePackages;&nbsp;[</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;breeze-icons</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;kirigami</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;libplasma</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;plasma5support</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;qtmultimedia</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;qtsvg</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;qtvirtualkeyboard</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;]</span><br><span style="color:rgb(152,195,121);">''</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/sddm" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/sddm&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.sddm.settings">
-  <h3 class="option-name">
-    <a href="#option-services.sddm.settings" class="option-anchor">services.sddm.settings</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Extra settings merged in and overwriting defaults in sddm.conf.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>attribute set of section of an INI file (attrs of INI atom (null, bool, int, float or string))</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">Autologin</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(86,182,194);">Session</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">plasma.desktop</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(86,182,194);">User</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">john</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(132,139,152);">}</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">

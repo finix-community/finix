@@ -1,3 +1,62 @@
+<div class="option" id="option-services.vnstat.extraArgs">
+  <h3 class="option-name">
+    <a href="#option-services.vnstat.extraArgs" class="option-anchor">services.vnstat.extraArgs</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Additional arguments to pass to <code>vnstat</code>. See <a href="https://man.archlinux.org/man/vnstatd.8" class="manpage-reference">vnstatd(8)</a>
+for additional details.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/vnstat" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/vnstat&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-services.vnstat.group">
+  <h3 class="option-name">
+    <a href="#option-services.vnstat.group" class="option-anchor">services.vnstat.group</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Group account under which <code>vnstat</code> runs.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If left as the default value this group will automatically be created
+on system activation, otherwise you are responsible for
+ensuring the group exists before the <code>vnstat</code> service starts.</p>
+</div>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">vnstatd</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/vnstat" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/vnstat&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-services.vnstat.settings">
+  <h3 class="option-name">
+    <a href="#option-services.vnstat.settings" class="option-anchor">services.vnstat.settings</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p><code>vnstat</code> configuration. See <a href="https://man.archlinux.org/man/vnstat.conf.5" class="manpage-reference">vnstat.conf(5)</a>
+for additional details.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>open submodule of attribute set of (atom (null, bool, int, float or string))</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/vnstat" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/vnstat&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-services.vnstat.settings.DatabaseDir">
   <h3 class="option-name">
     <a href="#option-services.vnstat.settings.DatabaseDir" class="option-anchor">services.vnstat.settings.DatabaseDir</a>
@@ -973,6 +1032,23 @@ idempotent and fast.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/system/activation" target="_blank" rel="noopener noreferrer">&lt;finix/modules/system/activation&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-system.checks">
+  <h3 class="option-name">
+    <a href="#option-system.checks" class="option-anchor">system.checks</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Derivations that must build successfully for system.topLevel to build. Their outputs are not part of the system.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of package</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/system/activation" target="_blank" rel="noopener noreferrer">&lt;finix/modules/system/activation&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-system.switch.inhibitors">
   <h3 class="option-name">
     <a href="#option-system.switch.inhibitors" class="option-anchor">system.switch.inhibitors</a>
@@ -1458,6 +1534,98 @@ activation.</p>
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/nixos/autostart.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/nixos/autostart.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-xdg.directories.enable">
+  <h3 class="option-name">
+    <a href="#option-xdg.directories.enable" class="option-anchor">xdg.directories.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to define environment variables for some directories from <a href="https://specifications.freedesktop.org/basedir-spec/latest/">XDG Base Directory specification</a>.
+Namely:</p>
+<ul>
+<li><code>$XDG_CACHE_HOME</code></li>
+<li><code>$XDG_CONFIG_HOME</code></li>
+<li><code>$XDG_DATA_HOME</code></li>
+<li><code>$XDG_STATE_HOME</code></li>
+</ul>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/xdg/directories.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/xdg/directories.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-xdg.directories.cache-home">
+  <h3 class="option-name">
+    <a href="#option-xdg.directories.cache-home" class="option-anchor">xdg.directories.cache-home</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Value of <code>$XDG_CACHE_HOME</code> environment variable</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">@{HOME}/.cache/</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/xdg/directories.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/xdg/directories.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-xdg.directories.config-home">
+  <h3 class="option-name">
+    <a href="#option-xdg.directories.config-home" class="option-anchor">xdg.directories.config-home</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Value of <code>$XDG_CONFIG_HOME</code> environment variable</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">@{HOME}/.config/</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/xdg/directories.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/xdg/directories.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-xdg.directories.data-home">
+  <h3 class="option-name">
+    <a href="#option-xdg.directories.data-home" class="option-anchor">xdg.directories.data-home</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Value of <code>$XDG_DATA_HOME</code> environment variable</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">@{HOME}/.local/share/</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/xdg/directories.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/xdg/directories.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-xdg.directories.state-home">
+  <h3 class="option-name">
+    <a href="#option-xdg.directories.state-home" class="option-anchor">xdg.directories.state-home</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Value of <code>$XDG_STATE_HOME</code> environment variable</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">@{HOME}/.local/state/</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/xdg/directories.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/xdg/directories.nix&gt;</a></code></dd>
   </dl>
 </div>
 <div class="option" id="option-xdg.icons.enable">

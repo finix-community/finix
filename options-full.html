@@ -408,6 +408,14 @@
   </li>
   
   <li>
+    <a href='#option-system.checks' title="system.checks">
+      system.checks
+      
+      
+    </a>
+  </li>
+  
+  <li>
     <a href='#option-system.topLevel' title="system.topLevel">
       system.topLevel
       
@@ -11266,7 +11274,7 @@
     <details class="toc-category">
       <summary title="services.polkit">
         <span>services.polkit</span>
-        <span class="toc-count">5</span>
+        <span class="toc-count">8</span>
       </summary>
       <ul>
         
@@ -11297,6 +11305,14 @@
         </li>
         
         <li>
+          <a href='#option-services.polkit.enablePkexecWrapper' title="services.polkit.enablePkexecWrapper">
+            enablePkexecWrapper
+            
+            
+          </a>
+        </li>
+        
+        <li>
           <a href='#option-services.polkit.extraConfig' title="services.polkit.extraConfig">
             extraConfig
             
@@ -11307,6 +11323,22 @@
         <li>
           <a href='#option-services.polkit.package' title="services.polkit.package">
             package
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-services.polkit.settings' title="services.polkit.settings">
+            settings
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-services.polkit.settings.Polkitd.ExpirationSeconds' title="services.polkit.settings.Polkitd.ExpirationSeconds">
+            settings.Polkitd.ExpirationSeconds
             
             
           </a>
@@ -13473,6 +13505,60 @@
         <li>
           <a href='#option-xdg.autostart.enable' title="xdg.autostart.enable">
             enable
+            
+            
+          </a>
+        </li>
+        
+      </ul>
+    </details>
+  </li>
+  
+  <li>
+    <details class="toc-category">
+      <summary title="xdg.directories">
+        <span>xdg.directories</span>
+        <span class="toc-count">5</span>
+      </summary>
+      <ul>
+        
+
+        
+        <li>
+          <a href='#option-xdg.directories.cache-home' title="xdg.directories.cache-home">
+            cache-home
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-xdg.directories.config-home' title="xdg.directories.config-home">
+            config-home
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-xdg.directories.data-home' title="xdg.directories.data-home">
+            data-home
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-xdg.directories.enable' title="xdg.directories.enable">
+            enable
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-xdg.directories.state-home' title="xdg.directories.state-home">
+            state-home
             
             
           </a>
@@ -35245,6 +35331,25 @@ for additional details.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/polkit" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/polkit&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-services.polkit.enablePkexecWrapper">
+  <h3 class="option-name">
+    <a href="#option-services.polkit.enablePkexecWrapper" class="option-anchor">services.polkit.enablePkexecWrapper</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to install the setuid root <code>pkexec</code> wrapper in <code>security.wrapperDir</code>.</p>
+<p>Disabling this does not remove the <code>pkexec</code> binary from <code>PATH</code>, it only stops it
+from being wrapped with the setuid bit so <code>pkexec</code> can then only be used by root.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/polkit" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/polkit&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-services.polkit.package">
   <h3 class="option-name">
     <a href="#option-services.polkit.package" class="option-anchor">services.polkit.package</a>
@@ -35319,6 +35424,41 @@ value).  By default, this is all users in the <code>wheel</code> group.</p>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
     <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">''</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;/*&nbsp;Log&nbsp;authorization&nbsp;checks.&nbsp;*/</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;polkit.addRule(function(action,&nbsp;subject)&nbsp;{</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;Make&nbsp;sure&nbsp;to&nbsp;set&nbsp;{&nbsp;services.polkit.debug&nbsp;=&nbsp;true;&nbsp;}&nbsp;in&nbsp;configuration.nix</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;polkit.log("user&nbsp;"&nbsp;+&nbsp;&nbsp;subject.user&nbsp;+&nbsp;"&nbsp;is&nbsp;attempting&nbsp;action&nbsp;"&nbsp;+&nbsp;action.id&nbsp;+&nbsp;"&nbsp;from&nbsp;PID&nbsp;"&nbsp;+&nbsp;subject.pid);</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;});</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;/*&nbsp;Allow&nbsp;any&nbsp;local&nbsp;user&nbsp;to&nbsp;do&nbsp;anything&nbsp;(dangerous!).&nbsp;*/</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;polkit.addRule(function(action,&nbsp;subject)&nbsp;{</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(subject.local)&nbsp;return&nbsp;"yes";</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;});</span><br><span style="color:rgb(152,195,121);">''</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/polkit" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/polkit&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-services.polkit.settings">
+  <h3 class="option-name">
+    <a href="#option-services.polkit.settings" class="option-anchor">services.polkit.settings</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Options for <code>polkitd</code>, written to <code>/etc/polkit-1/polkitd.conf</code>.
+See <span class="manpage-reference">polkitd.conf(5)</span> for available options.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>open submodule of attribute set of section of an INI file (attrs of INI atom (null, bool, int, float or string))</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/polkit" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/polkit&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-services.polkit.settings.Polkitd.ExpirationSeconds">
+  <h3 class="option-name">
+    <a href="#option-services.polkit.settings.Polkitd.ExpirationSeconds" class="option-anchor">services.polkit.settings.Polkitd.ExpirationSeconds</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Expiration timeout of authenticated sessions.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>positive integer, meaning &gt;0</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">300</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
@@ -38734,6 +38874,23 @@ idempotent and fast.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/system/activation" target="_blank" rel="noopener noreferrer">&lt;finix/modules/system/activation&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-system.checks">
+  <h3 class="option-name">
+    <a href="#option-system.checks" class="option-anchor">system.checks</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Derivations that must build successfully for system.topLevel to build. Their outputs are not part of the system.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of package</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/system/activation" target="_blank" rel="noopener noreferrer">&lt;finix/modules/system/activation&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-system.switch.inhibitors">
   <h3 class="option-name">
     <a href="#option-system.switch.inhibitors" class="option-anchor">system.switch.inhibitors</a>
@@ -39219,6 +39376,98 @@ activation.</p>
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/nixos/autostart.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/nixos/autostart.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-xdg.directories.enable">
+  <h3 class="option-name">
+    <a href="#option-xdg.directories.enable" class="option-anchor">xdg.directories.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to define environment variables for some directories from <a href="https://specifications.freedesktop.org/basedir-spec/latest/">XDG Base Directory specification</a>.
+Namely:</p>
+<ul>
+<li><code>$XDG_CACHE_HOME</code></li>
+<li><code>$XDG_CONFIG_HOME</code></li>
+<li><code>$XDG_DATA_HOME</code></li>
+<li><code>$XDG_STATE_HOME</code></li>
+</ul>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/xdg/directories.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/xdg/directories.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-xdg.directories.cache-home">
+  <h3 class="option-name">
+    <a href="#option-xdg.directories.cache-home" class="option-anchor">xdg.directories.cache-home</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Value of <code>$XDG_CACHE_HOME</code> environment variable</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">@{HOME}/.cache/</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/xdg/directories.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/xdg/directories.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-xdg.directories.config-home">
+  <h3 class="option-name">
+    <a href="#option-xdg.directories.config-home" class="option-anchor">xdg.directories.config-home</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Value of <code>$XDG_CONFIG_HOME</code> environment variable</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">@{HOME}/.config/</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/xdg/directories.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/xdg/directories.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-xdg.directories.data-home">
+  <h3 class="option-name">
+    <a href="#option-xdg.directories.data-home" class="option-anchor">xdg.directories.data-home</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Value of <code>$XDG_DATA_HOME</code> environment variable</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">@{HOME}/.local/share/</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/xdg/directories.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/xdg/directories.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-xdg.directories.state-home">
+  <h3 class="option-name">
+    <a href="#option-xdg.directories.state-home" class="option-anchor">xdg.directories.state-home</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Value of <code>$XDG_STATE_HOME</code> environment variable</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">@{HOME}/.local/state/</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/xdg/directories.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/xdg/directories.nix&gt;</a></code></dd>
   </dl>
 </div>
 <div class="option" id="option-xdg.icons.enable">
