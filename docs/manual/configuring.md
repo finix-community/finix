@@ -49,7 +49,7 @@ finit.cgroups.cpu.system = {
 
 ### Hardware options
 
-Finix exposes the `hardware.*` option set for customizing low level aspects of a finix system, such as: 
+Finix exposes the `hardware.*` option set for customizing low level aspects of a finix system, such as:
 
 - [`hardware.firmware`](https://finix-community.github.io/finix/options.html#option-hardware.firmware): configure firmware packages
 - [`hardware.console`](https://finix-community.github.io/finix/options.html#option-hardware.console.binaryKeyMap): configuring TTY consoles
@@ -180,7 +180,7 @@ Support for each filesystem configuration is automatically enabled in both the i
 
 #### ZFS
 
-It is commonly reported that ZFS does not work with the latest release of the kernel. It is recommended to use the latest ZFS compatible LTS kernel with `boot.kernelPackages = pkgs.linuxPackages`. 
+It is commonly reported that ZFS does not work with the latest release of the kernel. It is recommended to use the latest ZFS compatible LTS kernel with `boot.kernelPackages = pkgs.linuxPackages`.
 
 #### Note about encrypted LUKS volumes
 
@@ -341,7 +341,7 @@ i18n.extraLocaleSettings = {
 
 A full list of compatible options can be found in section 5 of the [locale man page](https://www.man7.org/linux/man-pages/man5/locale.5.html).
 
-Additional locales can be installed by adding the corresponding locale code to the `i18n.supportedLocales` list, with new lines separating each entry. For example: 
+Additional locales can be installed by adding the corresponding locale code to the `i18n.supportedLocales` list, with new lines separating each entry. For example:
 
 ```
 i18n.supportedLocales = [
@@ -361,7 +361,7 @@ Finix ships configuration modules for three login shells:
 - `bash`
 - `fish`
 
-These all live under the `programs.*` module set. Additionally, you may specify a POSIX-compliant shell package to use for `/bin/sh` with `programs.sh.package`. 
+These all live under the `programs.*` module set. Additionally, you may specify a POSIX-compliant shell package to use for `/bin/sh` with `programs.sh.package`.
 
 Any one of these shells listed above may be imported and enabled with the following option:
 
@@ -373,7 +373,7 @@ Any one of these shells listed above may be imported and enabled with the follow
     modules.bash
     modules.fish
   ];
-  
+
   programs.<your shell>.enable = true;
 }
 ```
@@ -387,7 +387,7 @@ If a user does not have any shell package specified under `user.defaultUserShell
 
 #### Configuring hostname, hostId, and `/etc/hosts`
 
-Configuring network options such as the system hostname, hostId, and `/etc/hosts` can be done with the following: 
+Configuring network options such as the system hostname, hostId, and `/etc/hosts` can be done with the following:
 
 ```nix
 networking.hostname = "finixbox";
@@ -402,7 +402,7 @@ networking.hosts = {
 
 Finix provides a module for [ifupdown-ng](https://github.com/ifupdown-ng/ifupdown-ng), a network device manager that is largely compatible with Debian's ifupdown, BusyBox's ifupdown, and Cumulus Networks' ifupdown2.
 
-To import and enable this program, add the following to your system configuration: 
+To import and enable this program, add the following to your system configuration:
 
 ```nix
 { modules, ... }:
@@ -417,7 +417,7 @@ To import and enable this program, add the following to your system configuratio
 
 **Configuring**
 
-Ifupdown-ng can be configured to manage any network interface on your machine. It can assign static IP addresses, specify default gateways, specify network interface dependency chains, and declare any desired executors. Finix exposes the following options to handle these use cases, all under the `programs.ifupdown-ng.*` attribute set: 
+Ifupdown-ng can be configured to manage any network interface on your machine. It can assign static IP addresses, specify default gateways, specify network interface dependency chains, and declare any desired executors. Finix exposes the following options to handle these use cases, all under the `programs.ifupdown-ng.*` attribute set:
 
 - `auto` - Designate interfaces to be automatically configured by the system.
 - `extraArgs` - Extra command line arguments to pass to ifupdown-ng -- see [ifupdown-ng(8)](https://manpages.debian.org/testing/ifupdown-ng/ifup-ng.8) for details.
@@ -426,7 +426,7 @@ Ifupdown-ng can be configured to manage any network interface on your machine. I
 - `iface.<name>.requires` - Specify any network interfaces that must be brought up before `iface.<name>`.
 - `iface.<name>.use` - Specifies which [executor](https://manpages.debian.org/unstable/ifupdown-ng/interfaces.5#EXECUTORS) to use.
 
-Any network interface configured under `iface` will be automatically brought up by a Finit one-shot task on a system rebuild. An example interface configuration may consist of the following: 
+Any network interface configured under `iface` will be automatically brought up by a Finit one-shot task on a system rebuild. An example interface configuration may consist of the following:
 
 ```nix
 programs.ifupdown-ng.iface = {
@@ -456,12 +456,12 @@ NetworkManager is confirmed to work with eudev and gardendevd. If you are using 
 To import and enable any of these services, add the following to your configuration:
 
 ```nix
-{ modules, ... }: 
+{ modules, ... }:
 {
   imports = [
-    modules.networkmanager 
-    modules.iwd 
-    modules.dhcpcd 
+    modules.networkmanager
+    modules.iwd
+    modules.dhcpcd
   ];
 
   services.<network daemon>.enable = true;
@@ -483,7 +483,7 @@ Iwd configuration settings may be added by with the `settings` attribute. See [u
 
 **Configuring dhcpcd**
 
-Dhcpcd can be configured with the following options: 
+Dhcpcd can be configured with the following options:
 
 - `debug` - Enable debug logging.
 - `extraArgs` - Additional arguments to pass to dhcpcd.
@@ -493,7 +493,7 @@ Dhcpcd can be configured with the following options:
 
 #### Configure timezone
 
-To configure the system time zone, set the `time.timeZone` option to any valid time zone code specified in the standard tz database, like so: 
+To configure the system time zone, set the `time.timeZone` option to any valid time zone code specified in the standard tz database, like so:
 
 ```
 time.timeZone = "America/Chicago";
@@ -503,7 +503,7 @@ See the following resource for a list of valid time zone codes: https://en.wikip
 
 #### NTP
 
-Finix ships a configuration module for [chrony](https://chrony-project.org/), a network time protocol daemon. This service is not enabled by default. To enable it, add the following to your configuration: 
+Finix ships a configuration module for [chrony](https://chrony-project.org/), a network time protocol daemon. This service is not enabled by default. To enable it, add the following to your configuration:
 
 ```
 { config, pkgs, modules, ... }:
@@ -516,7 +516,7 @@ Finix ships a configuration module for [chrony](https://chrony-project.org/), a 
 }
 ```
 
-Additional configuration can be delcared for chrony under the `services.chrony.*` attribute set. The following options are exposed: 
+Additional configuration can be delcared for chrony under the `services.chrony.*` attribute set. The following options are exposed:
 
 - `package`: the package to use for chrony
 - `configFile`: a custom configuration file sourced via absolute path; see [upstream documentation](https://chrony-project.org/doc/latest/chrony.conf.html) for details
@@ -535,7 +535,7 @@ TODO
 
 #### nftables
 
-Currently, finix only ships the [nftables](https://netfilter.org/projects/nftables/) firewall implementation. 
+Currently, finix only ships the [nftables](https://netfilter.org/projects/nftables/) firewall implementation.
 
 To import and enable nftables, add the following to your configuration:
 
@@ -548,9 +548,9 @@ To import and enable nftables, add the following to your configuration:
 }
 ```
 
-The default filter table operates on a default deny policy for incoming connections on all ports initiated by external IP addresses. Incoming and outgoing traffic on connections established by local network interfaces are unaffected. 
+The default filter table operates on a default deny policy for incoming connections on all ports initiated by external IP addresses. Incoming and outgoing traffic on connections established by local network interfaces are unaffected.
 
-Nftables can be configured with the following options: 
+Nftables can be configured with the following options:
 
 - `rejectPackets` - Whether refused packets are rejected rather than dropped.
 - `trustedInterfaces` - Network interfaces to trust unconditionally. All network traffic is accepted on specified interfaces regardless of any ports opened through `providers.firewall`.
@@ -568,7 +568,7 @@ If a user is unfamiliar with a firewall's specific configuration syntax, the fir
 - `allowedUDPPorts`
 - `allowedUDPPortRanges`
 
-While `allowedTCPPorts` and `allowedUDPPorts` simply take a list of port numbers, ranges take a list of attribute sets containing the `from` and `to` options for inclusively specifying a range of port numbers to open, like so: 
+While `allowedTCPPorts` and `allowedUDPPorts` simply take a list of port numbers, ranges take a list of attribute sets containing the `from` and `to` options for inclusively specifying a range of port numbers to open, like so:
 
 ```nix
 providers.firewall.allowedUDPPortRanges = [
@@ -907,7 +907,35 @@ TODO
 
 ### Bluetooth
 
-TODO
+Finix ships a configuration module for [bluez](https://www.bluez.org/), the Linux Bluetooth stack. This service is not enabled by default. To enable it, add the following to your configuration:
+
+```
+{ config, pkgs, modules, ... }:
+{
+  imports = [
+    modules.bluetooth
+  ];
+
+  services.bluetooth.enable = true;
+}
+```
+
+Enabling the service also enables `dbus` and registers the `bluez` udev rules. The `bluez` tools, including `bluetoothctl` for scanning and pairing devices, are installed system-wide.
+
+Additional configuration can be declared under the `services.bluetooth.*` attribute set. The following options are exposed:
+
+- `package`: the package to use for bluez
+- `debug`: whether to enable debug logging
+- `settings`: freeform configuration written to `/etc/bluetooth/main.conf`, organized by INI section; see [upstream documentation](https://github.com/bluez/bluez/blob/master/src/main.conf) for all available keys
+
+By default, finix sets `General.ControllerMode` to `dual` and `Policy.AutoEnable` to `true`, which powers on your Bluetooth adapter at boot. Both can be overridden:
+
+```
+services.bluetooth.settings = {
+  General.Experimental = true;
+  Policy.AutoEnable = false;
+};
+```
 
 ### Specialisations
 
