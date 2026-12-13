@@ -1,3 +1,88 @@
+<div class="option" id="option-finit.services._name_._if_">
+  <h3 class="option-name">
+    <a href="#option-finit.services._name_._if_" class="option-anchor">finit.services.&lt;name&gt;."if"</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Only register this stanza when the given condition is asserted, or
+when the named service exists. Prefix with <code>!</code> to invert.</p>
+<p>See <a href="https://finit-project.github.io/config/services/">upstream documentation</a> for details.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or non-empty string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">!int/container</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/finit/options.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/finit/options.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-finit.services._name_.log">
+  <h3 class="option-name">
+    <a href="#option-finit.services._name_.log" class="option-anchor">finit.services.&lt;name&gt;.log</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Redirect <code>stderr</code> and <code>stdout</code> of the application to a file or <code>syslog</code> using the native <code>logit</code>
+tool. This is useful for programs that do not support <code>syslog</code> on their own, which is sometimes
+the case when running in the foreground.</p>
+<p>See <a href="https://finit-project.github.io/config/logging/">upstream documentation</a> for additional details.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>(null or (attribute set of (libconfuse value))) or boolean convertible to it</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">file</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">/dev/console</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/finit/options.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/finit/options.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-finit.services._name_.logs-dir">
+  <h3 class="option-name">
+    <a href="#option-finit.services._name_.logs-dir" class="option-anchor">finit.services.&lt;name&gt;.logs-dir</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>A directory name, resolved under <code>/var/log</code>, created before the service starts and owned
+by its <code>user</code> and <code>group</code>. Absolute paths and <code>..</code> are refused. The resolved path is
+exported to the process environment as <code>$LOGS_DIRECTORY</code>.</p>
+<p>See <a href="https://finit-project.github.io/config/service-opts/">upstream documentation</a> for additional details.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or non-empty string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">myservice</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/finit/options.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/finit/options.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-finit.services._name_.logs-dir-mode">
+  <h3 class="option-name">
+    <a href="#option-finit.services._name_.logs-dir-mode" class="option-anchor">finit.services.&lt;name&gt;.logs-dir-mode</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The mode of <code>logs-dir</code>, locked down again on every start, default: <code>0755</code>. Modes are
+octal, with the leading zero.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string matching the pattern 0[0-7]{3,4}</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">0700</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/finit/options.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/finit/options.nix&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-finit.services._name_.manual-start">
   <h3 class="option-name">
     <a href="#option-finit.services._name_.manual-start" class="option-anchor">finit.services.&lt;name&gt;.manual-start</a>
@@ -1818,91 +1903,6 @@ octal, with the leading zero.</p>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/finit/options.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/finit/options.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-finit.tasks._name_._if_">
-  <h3 class="option-name">
-    <a href="#option-finit.tasks._name_._if_" class="option-anchor">finit.tasks.&lt;name&gt;."if"</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Only register this stanza when the given condition is asserted, or
-when the named service exists. Prefix with <code>!</code> to invert.</p>
-<p>See <a href="https://finit-project.github.io/config/services/">upstream documentation</a> for details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or non-empty string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">!int/container</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/finit/options.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/finit/options.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-finit.tasks._name_.log">
-  <h3 class="option-name">
-    <a href="#option-finit.tasks._name_.log" class="option-anchor">finit.tasks.&lt;name&gt;.log</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Redirect <code>stderr</code> and <code>stdout</code> of the application to a file or <code>syslog</code> using the native <code>logit</code>
-tool. This is useful for programs that do not support <code>syslog</code> on their own, which is sometimes
-the case when running in the foreground.</p>
-<p>See <a href="https://finit-project.github.io/config/logging/">upstream documentation</a> for additional details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>(null or (attribute set of (libconfuse value))) or boolean convertible to it</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">file</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">/dev/console</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/finit/options.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/finit/options.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-finit.tasks._name_.logs-dir">
-  <h3 class="option-name">
-    <a href="#option-finit.tasks._name_.logs-dir" class="option-anchor">finit.tasks.&lt;name&gt;.logs-dir</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>A directory name, resolved under <code>/var/log</code>, created before the service starts and owned
-by its <code>user</code> and <code>group</code>. Absolute paths and <code>..</code> are refused. The resolved path is
-exported to the process environment as <code>$LOGS_DIRECTORY</code>.</p>
-<p>See <a href="https://finit-project.github.io/config/service-opts/">upstream documentation</a> for additional details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or non-empty string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">myservice</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/finit/options.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/finit/options.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-finit.tasks._name_.logs-dir-mode">
-  <h3 class="option-name">
-    <a href="#option-finit.tasks._name_.logs-dir-mode" class="option-anchor">finit.tasks.&lt;name&gt;.logs-dir-mode</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>The mode of <code>logs-dir</code>, locked down again on every start, default: <code>0755</code>. Modes are
-octal, with the leading zero.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or string matching the pattern 0[0-7]{3,4}</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">0700</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">

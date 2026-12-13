@@ -713,6 +713,40 @@ if reloads are not supported.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/ntfs3.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/ntfs3.nix&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-boot.initrd.supportedFilesystems.overlay.enable">
+  <h3 class="option-name">
+    <a href="#option-boot.initrd.supportedFilesystems.overlay.enable" class="option-anchor">boot.initrd.supportedFilesystems.overlay.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable support for the <code>overlay</code> filesystem in the initial ramdisk.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/overlay.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/overlay.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-boot.initrd.supportedFilesystems.overlay.packages">
+  <h3 class="option-name">
+    <a href="#option-boot.initrd.supportedFilesystems.overlay.packages" class="option-anchor">boot.initrd.supportedFilesystems.overlay.packages</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Packages providing filesystem utilities for <code>overlay</code> in the initial ramdisk.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of package</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/overlay.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/overlay.nix&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-boot.initrd.supportedFilesystems.squashfs.enable">
   <h3 class="option-name">
     <a href="#option-boot.initrd.supportedFilesystems.squashfs.enable" class="option-anchor">boot.initrd.supportedFilesystems.squashfs.enable</a>
@@ -1538,6 +1572,40 @@ Setting this option wires the hook into the <code>script</code> <code>providers.
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/ntfs3.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/ntfs3.nix&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-boot.supportedFilesystems.overlay.enable">
+  <h3 class="option-name">
+    <a href="#option-boot.supportedFilesystems.overlay.enable" class="option-anchor">boot.supportedFilesystems.overlay.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable support for the <code>overlay</code> filesystem.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/overlay.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/overlay.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-boot.supportedFilesystems.overlay.packages">
+  <h3 class="option-name">
+    <a href="#option-boot.supportedFilesystems.overlay.packages" class="option-anchor">boot.supportedFilesystems.overlay.packages</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Packages providing filesystem utilities for <code>overlay</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of package</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/overlay.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/overlay.nix&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-boot.supportedFilesystems.squashfs.enable">
   <h3 class="option-name">
     <a href="#option-boot.supportedFilesystems.squashfs.enable" class="option-anchor">boot.supportedFilesystems.squashfs.enable</a>
@@ -1689,78 +1757,5 @@ Setting this option wires the hook into the <code>script</code> <code>providers.
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/zfs.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/zfs.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-boot.supportedFilesystems.zfs.packages">
-  <h3 class="option-name">
-    <a href="#option-boot.supportedFilesystems.zfs.packages" class="option-anchor">boot.supportedFilesystems.zfs.packages</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Packages providing filesystem utilities for <code>zfs</code>.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>list of package</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span><br>&nbsp;&nbsp;<span style="color:rgb(171,178,191);">&lt;</span><span style="color:rgb(86,182,194);">derivation</span>&nbsp;<span style="color:rgb(171,178,191);">zfs-user-2</span><span style="color:rgb(209,154,102);">.4</span><span style="color:rgb(209,154,102);">.4</span>&gt;<br><span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/zfs.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/zfs.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-boot.zfs.importPools">
-  <h3 class="option-name">
-    <a href="#option-boot.zfs.importPools" class="option-anchor">boot.zfs.importPools</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>List of ZFS pools to import at boot.
-Defaults to the pools necessary for booting.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span><br>&nbsp;&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">jug</span><span style="color:rgb(152,195,121);">"</span><br>&nbsp;&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">bucket</span><span style="color:rgb(152,195,121);">"</span><br><span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/zfs.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/zfs.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-boot.zfs.loadKeys">
-  <h3 class="option-name">
-    <a href="#option-boot.zfs.loadKeys" class="option-anchor">boot.zfs.loadKeys</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>List of ZFS dataset names to load keys for during boot.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/zfs.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/zfs.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-environment.etc">
-  <h3 class="option-name">
-    <a href="#option-environment.etc" class="option-anchor">environment.etc</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Set of files that have to be linked in <code class="file-path">/etc</code>.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>attribute set of (submodule)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(86,182,194);">example-configuration-file</span>&nbsp;<span style="color:rgb(171,178,191);">=</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(86,182,194);">source</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">/nix/store/.../etc/dir/file.conf.example</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(86,182,194);">mode</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">0440</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(132,139,152);">}</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">default/useradd</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">text</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">GROUP=100&nbsp;...</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/environment/etc" target="_blank" rel="noopener noreferrer">&lt;finix/modules/environment/etc&gt;</a></code></dd>
   </dl>
 </div>

@@ -336,6 +336,46 @@
   </li>
   
   <li>
+    <a href='#option-image.baseName' title="image.baseName">
+      image.baseName
+      
+      
+    </a>
+  </li>
+  
+  <li>
+    <a href='#option-image.extension' title="image.extension">
+      image.extension
+      
+      
+    </a>
+  </li>
+  
+  <li>
+    <a href='#option-image.fileName' title="image.fileName">
+      image.fileName
+      
+      
+    </a>
+  </li>
+  
+  <li>
+    <a href='#option-image.filePath' title="image.filePath">
+      image.filePath
+      
+      
+    </a>
+  </li>
+  
+  <li>
+    <a href='#option-image.modules' title="image.modules">
+      image.modules
+      
+      
+    </a>
+  </li>
+  
+  <li>
     <a href='#option-meta.maintainers' title="meta.maintainers">
       meta.maintainers
       
@@ -492,7 +532,7 @@
     <details class="toc-category">
       <summary title="boot.initrd">
         <span>boot.initrd</span>
-        <span class="toc-count">246</span>
+        <span class="toc-count">248</span>
       </summary>
       <ul>
         
@@ -2387,6 +2427,22 @@
         </li>
         
         <li>
+          <a href='#option-boot.initrd.supportedFilesystems.overlay.enable' title="boot.initrd.supportedFilesystems.overlay.enable">
+            supportedFilesystems.overlay.enable
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-boot.initrd.supportedFilesystems.overlay.packages' title="boot.initrd.supportedFilesystems.overlay.packages">
+            supportedFilesystems.overlay.packages
+            
+            
+          </a>
+        </li>
+        
+        <li>
           <a href='#option-boot.initrd.supportedFilesystems.squashfs.enable' title="boot.initrd.supportedFilesystems.squashfs.enable">
             supportedFilesystems.squashfs.enable
             
@@ -2582,7 +2638,7 @@
     <details class="toc-category">
       <summary title="boot.supportedFilesystems">
         <span>boot.supportedFilesystems</span>
-        <span class="toc-count">31</span>
+        <span class="toc-count">33</span>
       </summary>
       <ul>
         
@@ -2751,6 +2807,22 @@
         <li>
           <a href='#option-boot.supportedFilesystems.ntfs3.packages' title="boot.supportedFilesystems.ntfs3.packages">
             ntfs3.packages
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-boot.supportedFilesystems.overlay.enable' title="boot.supportedFilesystems.overlay.enable">
+            overlay.enable
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-boot.supportedFilesystems.overlay.packages' title="boot.supportedFilesystems.overlay.packages">
+            overlay.packages
             
             
           </a>
@@ -18314,6 +18386,40 @@ if reloads are not supported.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/ntfs3.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/ntfs3.nix&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-boot.initrd.supportedFilesystems.overlay.enable">
+  <h3 class="option-name">
+    <a href="#option-boot.initrd.supportedFilesystems.overlay.enable" class="option-anchor">boot.initrd.supportedFilesystems.overlay.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable support for the <code>overlay</code> filesystem in the initial ramdisk.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/overlay.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/overlay.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-boot.initrd.supportedFilesystems.overlay.packages">
+  <h3 class="option-name">
+    <a href="#option-boot.initrd.supportedFilesystems.overlay.packages" class="option-anchor">boot.initrd.supportedFilesystems.overlay.packages</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Packages providing filesystem utilities for <code>overlay</code> in the initial ramdisk.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of package</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/overlay.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/overlay.nix&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-boot.initrd.supportedFilesystems.squashfs.enable">
   <h3 class="option-name">
     <a href="#option-boot.initrd.supportedFilesystems.squashfs.enable" class="option-anchor">boot.initrd.supportedFilesystems.squashfs.enable</a>
@@ -19137,6 +19243,40 @@ Setting this option wires the hook into the <code>script</code> <code>providers.
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/ntfs3.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/ntfs3.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-boot.supportedFilesystems.overlay.enable">
+  <h3 class="option-name">
+    <a href="#option-boot.supportedFilesystems.overlay.enable" class="option-anchor">boot.supportedFilesystems.overlay.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable support for the <code>overlay</code> filesystem.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/overlay.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/overlay.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-boot.supportedFilesystems.overlay.packages">
+  <h3 class="option-name">
+    <a href="#option-boot.supportedFilesystems.overlay.packages" class="option-anchor">boot.supportedFilesystems.overlay.packages</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Packages providing filesystem utilities for <code>overlay</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of package</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/overlay.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/overlay.nix&gt;</a></code></dd>
   </dl>
 </div>
 <div class="option" id="option-boot.supportedFilesystems.squashfs.enable">
@@ -25096,6 +25236,87 @@ can be found at &lt;<a href="https://sourceware.org/git/?p=glibc.git;a=blob;f=lo
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/i18n" target="_blank" rel="noopener noreferrer">&lt;finix/modules/i18n&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-image.baseName">
+  <h3 class="option-name">
+    <a href="#option-image.baseName" class="option-anchor">image.baseName</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Basename of the image filename without any extension.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">finix-</span><span style="color:rgb(232,102,113);">${</span><span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">networking</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">hostName</span><span style="color:rgb(232,102,113);">}</span><span style="color:rgb(152,195,121);">-</span><span style="color:rgb(232,102,113);">${</span><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">stdenv</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">hostPlatform</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">system</span><span style="color:rgb(232,102,113);">}</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/image" target="_blank" rel="noopener noreferrer">&lt;finix/modules/image&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-image.extension">
+  <h3 class="option-name">
+    <a href="#option-image.extension" class="option-anchor">image.extension</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Extension of the image filename (e.g. <code>iso</code>).</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/image" target="_blank" rel="noopener noreferrer">&lt;finix/modules/image&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-image.fileName">
+  <h3 class="option-name">
+    <a href="#option-image.fileName" class="option-anchor">image.fileName</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Filename of the image including all extensions.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">image</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">baseName</span>&nbsp;<span style="color:rgb(171,178,191);">+</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">.</span><span style="color:rgb(152,195,121);">"</span>&nbsp;<span style="color:rgb(171,178,191);">+</span>&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">image</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">extension</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/image" target="_blank" rel="noopener noreferrer">&lt;finix/modules/image&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-image.filePath">
+  <h3 class="option-name">
+    <a href="#option-image.filePath" class="option-anchor">image.filePath</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Path of the image, relative to <code>$out</code> in <code>system.build.image</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">image</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">fileName</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/image" target="_blank" rel="noopener noreferrer">&lt;finix/modules/image&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-image.modules">
+  <h3 class="option-name">
+    <a href="#option-image.modules" class="option-anchor">image.modules</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Image-specific modules used for <code>system.build.images</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>attribute set of module</code></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/image" target="_blank" rel="noopener noreferrer">&lt;finix/modules/image&gt;</a></code></dd>
   </dl>
 </div>
 <div class="option" id="option-meta.maintainers">
