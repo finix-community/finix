@@ -61,7 +61,7 @@ let
   # the deletions belonging to the ruleset which is currently loaded
   # a table dropped from the configuration is only named by the generation that
   # created it, so its deletion has to survive into the next one as mutable state.
-  stateFile = "/var/lib/nftables/deletions.nft";
+  stateFile = "/run/nftables/deletions.nft";
 
   rulesScript = pkgs.writeText "nftables-ruleset.nft" ''
     include "${stateFile}"
@@ -171,7 +171,7 @@ in
     environment.systemPackages = [ cfg.package ];
 
     finit.tmpfiles.rules = [
-      "d /var/lib/nftables 0700 root root"
+      "d /run/nftables 0700 root root"
       "f ${stateFile} 0600 root root"
     ];
 

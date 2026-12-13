@@ -63,7 +63,7 @@
         nftables.succeed("ncat -z -w 3 127.0.0.1 8081")
 
     with subtest("nftables: deletions state file is populated"):
-        nftables.succeed("grep -q 'delete table inet nixos-fw' /var/lib/nftables/deletions.nft")
+        nftables.succeed("grep -q 'delete table inet nixos-fw' /run/nftables/deletions.nft")
 
     with subtest("nftables: allowed tcp port is reachable"):
         client.succeed("ncat -z -w 3 192.168.1.2 8080")
@@ -86,7 +86,7 @@
         nftables.succeed("initctl runlevel 3")
         nftables.wait_until_fails("nft list table inet nixos-fw", timeout=datetime.timedelta(seconds=30))
         client.succeed("ncat -z -w 3 192.168.1.2 8081")
-        nftables.succeed("test ! -s /var/lib/nftables/deletions.nft")
+        nftables.succeed("test ! -s /run/nftables/deletions.nft")
 
     client.shutdown()
     nftables.shutdown()
