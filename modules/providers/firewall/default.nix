@@ -39,6 +39,14 @@ let
 in
 {
   options.providers.firewall = {
+    allowPing = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Whether to accept incoming ICMP and ICMPv6 echo requests ("ping").
+      '';
+    };
+
     backend = lib.mkOption {
       type = lib.types.enum [ "none" ];
       default = "none";

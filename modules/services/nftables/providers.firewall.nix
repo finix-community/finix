@@ -60,6 +60,11 @@ in
         }
 
         chain input-allow {
+          # Neighbor discovery and router advertisements are untracked, so
+          # IPv6 needs them here.
+          icmpv6 type != { nd-redirect, 139${lib.optionalString (!cfg.allowPing) ", echo-request"} } accept
+          ${lib.optionalString cfg.allowPing "icmp type echo-request accept"}
+
           ${lib.optionalString (tcpSet != "") "tcp dport { ${tcpSet} } accept"}
           ${lib.optionalString (udpSet != "") "udp dport { ${udpSet} } accept"}
 
