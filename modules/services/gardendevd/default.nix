@@ -181,6 +181,8 @@ in
         };
       };
 
+    system.switch.inhibitors.device-manager = "gardendevd";
+
     # build out the default initramfs image
     boot.initrd = {
       path = [
