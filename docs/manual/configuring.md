@@ -593,7 +593,37 @@ TODO
 
 ### DNS
 
-TODO
+Finix ships a configuration module for [dnsmasq](https://www.thekelleys.org.uk/dnsmasq/doc.html), a lightweight DNS forwarder and DHCP server. This service is not enabled by default. To enable it, add the following to your configuration:
+
+```
+{ config, pkgs, modules, ... }:
+{
+  imports = [
+    modules.dnsmasq
+  ];
+
+  services.dnsmasq.enable = true;
+}
+```
+
+Additional configuration can be declared for dnsmasq under the `services.dnsmasq.*` attribute set. The following options are exposed:
+
+- `package`: the package to use for dnsmasq
+- `settings`: freeform configuration written to `/etc/dnsmasq.conf`; see [upstream documentation](https://www.thekelleys.org.uk/dnsmasq/doc.html) for all available keys
+
+`settings` uses dnsmasq.conf syntax: list values are written as repeated directives, boolean `true` values are written as bare directives, and boolean `false` values are omitted. The service automatically waits for every interface listed under `settings.interface` to come up. DHCP leases are written to `/var/lib/dnsmasq/dnsmasq.leases` by default.
+
+For example, this configuration serves DHCP leases on `eth0`:
+
+```
+services.dnsmasq.settings = {
+  interface = "eth0";
+  bind-interfaces = true;
+  dhcp-range = "192.168.1.100,192.168.1.200,255.255.255.0,1h";
+  no-resolv = true;
+  no-hosts = true;
+};
+```
 
 ### ssh
 
