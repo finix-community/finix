@@ -11,14 +11,15 @@
       services.getty.enable = true;
       services.mdevd.enable = true;
 
-      # TODO: write a dnsmasq service
-      finit.services.dnsmasq = {
-        description = "dhcp server";
-        command = "${pkgs.dnsmasq}/bin/dnsmasq --no-daemon --dhcp-range=192.168.1.100,192.168.1.200,255.255.255.0,1h --interface=eth0 --bind-interfaces --no-resolv --no-hosts";
-        conditions = [
-          "service/syslogd/running"
-          "net/eth0/up"
-        ];
+      services.dnsmasq = {
+        enable = true;
+        settings = {
+          interface = "eth0";
+          bind-interfaces = true;
+          dhcp-range = "192.168.1.100,192.168.1.200,255.255.255.0,1h";
+          no-resolv = true;
+          no-hosts = true;
+        };
       };
     };
 
