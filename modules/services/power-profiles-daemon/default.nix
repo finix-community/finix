@@ -43,7 +43,7 @@ in
 
     services.dbus.enable = true;
     services.dbus.packages = [ cfg.package ];
-    services.udev.packages = [ cfg.package ];
+    providers.devices.udev.packages = [ cfg.package ];
 
     services.polkit.enable = true;
     services.polkit.extraConfig = lib.optionalString (cfg.extraGroups != [ ]) ''

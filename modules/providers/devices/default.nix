@@ -6,6 +6,13 @@ let
   inherit (lib) types;
 in
 {
+  imports = [
+    (lib.mkRenamedOptionModule
+      [ "services" "udev" "packages" ]
+      [ "providers" "devices" "udev" "packages" ]
+    )
+  ];
+
   options.providers.devices = {
     backend = lib.mkOption {
       type = types.enum [ "none" ];

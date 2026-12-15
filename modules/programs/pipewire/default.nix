@@ -256,8 +256,8 @@ in
     ]
     ++ lib.optionals cfg.jack.enable [ jack-libs ];
 
-    services.udev.packages = [ cfg.package ];
-    services.mdevd.hotplugRules = ''
+    providers.devices.udev.packages = [ cfg.package ];
+    providers.devices.mdev.rules = ''
       snd/.*  root:audio 0660
     '';
 

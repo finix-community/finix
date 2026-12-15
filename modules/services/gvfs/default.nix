@@ -37,7 +37,7 @@ in
     environment.systemPackages = [ cfg.package ];
 
     services.dbus.packages = [ cfg.package ];
-    services.udev.packages = [ pkgs.libmtp.out ];
+    providers.devices.udev.packages = [ pkgs.libmtp.out ];
     services.udisks2.enable = true;
 
     # needed for unwrapped applications

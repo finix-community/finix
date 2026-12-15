@@ -132,7 +132,7 @@ let
       {
         preferLocalBuild = true;
         allowSubstitutes = false;
-        packages = lib.unique (map toString ([ cfg.package ] ++ cfg.packages));
+        packages = lib.unique (map toString ([ cfg.package ] ++ config.providers.devices.udev.packages));
       }
       ''
         mkdir -p etc/udev/hwdb.d
@@ -182,19 +182,6 @@ in
       '';
     };
 
-    packages = lib.mkOption {
-      type = with lib.types; listOf path;
-      default = [ ];
-      description = ''
-        List of packages containing {command}`udev` rules.
-        All files found in
-        {file}`«pkg»/etc/udev/rules.d` and
-        {file}`«pkg»/lib/udev/rules.d`
-        will be included.
-      '';
-      apply = map lib.getBin;
-    };
-
     path = lib.mkOption {
       type = with lib.types; listOf path;
       default = [ ];
@@ -216,7 +203,7 @@ in
       }
     ];
 
-    # services.udev.packages = [ extraUdevRules extraHwdbFile ];
+    # providers.devices.udev.packages = [ extraUdevRules extraHwdbFile ];
     services.udev.path = [
       config.programs.coreutils.package
       pkgs.gnused
@@ -273,11 +260,13 @@ in
         };
       };
 
-    environment.etc."udev/hwdb.bin" = lib.mkIf (cfg.packages != [ ]) { source = hwdbBin; };
+    environment.etc."udev/hwdb.bin" = lib.mkIf (config.providers.devices.udev.packages != [ ]) {
+      source = hwdbBin;
+    };
     environment.etc."udev/rules.d".source = udevRulesFor {
       name = "udev-rules";
-      udevPackages = [ cfg.package ] ++ cfg.packages;
-      binPackages = [ cfg.package ] ++ cfg.packages;
+      udevPackages = [ cfg.package ] ++ config.providers.devices.udev.packages;
+      binPackages = [ cfg.package ] ++ config.providers.devices.udev.packages;
       udev = cfg.package;
 
       inherit udevPath;

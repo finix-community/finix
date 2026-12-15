@@ -42,8 +42,8 @@ in
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [ cfg.package ];
 
-    services.udev.packages = [ cfg.package ];
-    services.mdevd.hotplugRules = lib.mkBefore ''
+    providers.devices.udev.packages = [ cfg.package ];
+    providers.devices.mdev.rules = lib.mkBefore ''
       -SUBSYSTEM=backlight;.* root:root 0600 @chgrp video /sys/class/backlight/$MDEV/brightness
       -SUBSYSTEM=backlight;.* root:root 0600 @chmod g+w /sys/class/backlight/$MDEV/brightness
 

@@ -87,7 +87,7 @@ in
 
     services.dbus.enable = true;
     services.dbus.packages = packages;
-    services.udev.packages = packages;
+    providers.devices.udev.packages = packages;
 
     finit.services.network-manager = {
       description = "network manager service";

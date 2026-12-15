@@ -259,7 +259,7 @@ in
         ];
     };
 
-    services.mdevd.hotplugRules =
+    providers.devices.mdev.rules =
       let
         # mdevd only sees one uevent for the "nvidia" frontend device, but the actual character devices
         # it has to be mknod'd by hand (nvidiactl + one nvidia<N> per card), same as the udev rule below does
@@ -290,7 +290,7 @@ in
         nvidia_uvm      0:0 666 ! @${nvidiaMdevScript}
       '';
 
-    services.udev.packages = [
+    providers.devices.udev.packages = [
       (pkgs.writeTextDir "lib/udev/rules.d/60-nvidia.rules" ''
         KERNEL=="nvidia", RUN+="${pkgs.runtimeShell} -c 'mknod -m 666 /dev/nvidiactl c 195 255'"
         KERNEL=="nvidia", RUN+="${pkgs.runtimeShell} -c 'for i in $$(cat /proc/driver/nvidia/gpus/*/information | grep Minor | cut -d \  -f 4); do mknod -m 666 /dev/nvidia$${i} c 195 $${i}; done'"

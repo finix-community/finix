@@ -92,7 +92,7 @@ in
     ];
 
     # contribute gardendevd's bundled rules to the udev packages list
-    services.udev.packages = [ cfg.package ];
+    providers.devices.udev.packages = [ cfg.package ];
 
     # gardendevd can read standard hwdb.bin under /etc/udev/hwdb.bin
     environment.etc."udev/hwdb.bin".source =
@@ -101,7 +101,7 @@ in
           __structuredAttrs = true;
           preferLocalBuild = true;
           allowSubstitutes = false;
-          packages = lib.unique config.services.udev.packages;
+          packages = lib.unique config.providers.devices.udev.packages;
         }
         ''
           shopt -s nullglob
@@ -123,7 +123,7 @@ in
           __structuredAttrs = true;
           preferLocalBuild = true;
           allowSubstitutes = false;
-          packages = lib.unique config.services.udev.packages;
+          packages = lib.unique config.providers.devices.udev.packages;
         }
         ''
           mkdir -p "$out"

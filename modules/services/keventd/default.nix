@@ -66,7 +66,7 @@ in
     ];
 
     # contribute finit's bundled rules to the udev packages list.
-    services.udev.packages = [ config.finit.package ];
+    providers.devices.udev.packages = [ config.finit.package ];
 
     environment.etc."udev/rules.d".source =
       pkgs.runCommand "keventd-rules"
@@ -74,7 +74,7 @@ in
           __structuredAttrs = true;
           preferLocalBuild = true;
           allowSubstitutes = false;
-          packages = lib.unique config.services.udev.packages;
+          packages = lib.unique config.providers.devices.udev.packages;
         }
         ''
           mkdir -p $out
