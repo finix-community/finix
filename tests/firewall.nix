@@ -5,6 +5,7 @@
 # node ip assignments (sorted alphabetically):
 #   client   -> 192.168.1.1
 #   nftables -> 192.168.1.2
+#   pingable -> 192.168.1.3
 {
   name = "firewall";
 
@@ -42,6 +43,17 @@
       };
     };
 
+  # nftables backend with ping allowed
+  nodes.pingable = {
+    services.getty.enable = true;
+    services.mdevd.enable = true;
+    services.nftables.enable = true;
+
+    providers.firewall.allowPing = true;
+
+    finit.tasks.nftables.runlevel = "2";
+  };
+
   testScript = ''
     import datetime
 
@@ -58,6 +70,11 @@
 
     with subtest("nftables: ping is blocked by default"):
         client.fail("ping -c 1 -W 3 192.168.1.2")
+
+    with subtest("nftables: allowPing accepts ping"):
+        pingable.wait_for_console_text("entering runlevel 2")
+        pingable.wait_until_succeeds("nft list table inet nixos-fw", timeout=datetime.timedelta(seconds=30))
+        client.succeed("ping -c 1 -W 3 192.168.1.3")
 
     with subtest("nftables: loopback is trusted"):
         nftables.succeed("ncat -z -w 3 127.0.0.1 8081")
