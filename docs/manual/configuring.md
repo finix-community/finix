@@ -609,6 +609,8 @@ Finix ships a configuration module for [dnsmasq](https://www.thekelleys.org.uk/d
 Additional configuration can be declared for dnsmasq under the `services.dnsmasq.*` attribute set. The following options are exposed:
 
 - `package`: the package to use for dnsmasq
+- `user`: user account under which dnsmasq runs; automatically created if left as the default value
+- `group`: group account under which dnsmasq runs; automatically created if left as the default value
 - `settings`: freeform configuration written to `/etc/dnsmasq.conf`; see [upstream documentation](https://www.thekelleys.org.uk/dnsmasq/doc.html) for all available keys
 
 `settings` uses dnsmasq.conf syntax: list values are written as repeated directives, boolean `true` values are written as bare directives, and boolean `false` values are omitted. The service automatically waits for every interface listed under `settings.interface` to come up. DHCP leases are written to `/var/lib/dnsmasq/dnsmasq.leases` by default.
