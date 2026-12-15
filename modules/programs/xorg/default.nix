@@ -117,8 +117,15 @@ in
       xf86-input-libinput'
     ];
 
-    # allows hotplugging in xserver with mdevd
-    services.mdevd.nlgroups = 4;
+    warnings =
+      lib.optionals
+        ((config.services.mdevd.enable or false) && (config.services.mdevd.nlgroups or null) != 4)
+        [
+          ''
+            xorg module no longer automatically sets `services.mdevd.nlgroups = 4`.
+            Set it manually to enable hotplugging in xserver.
+          ''
+        ];
 
     environment.pathsToLink = [
       "/share/X11"
