@@ -71,7 +71,7 @@ let
         # https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/2398#note_2967898
         patches =
           o.patches or [ ]
-          ++ lib.optionals (config.services.mdevd.enable || config.services.keventd.enable) [
+          ++ lib.optionals (udev != null && !config.providers.devices.supportedFeatures.database) [
             ./pipewire.patch
           ];
       });
@@ -86,7 +86,7 @@ let
       (o: {
         patches =
           o.patches or [ ]
-          ++ lib.optionals (config.services.mdevd.enable || config.services.keventd.enable) [
+          ++ lib.optionals (udev != null && !config.providers.devices.supportedFeatures.database) [
             ./pipewire.patch
           ];
       });

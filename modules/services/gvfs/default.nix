@@ -24,8 +24,7 @@ in
       type = lib.types.package;
       default = pkgs.gvfs.override {
         # requires a device manager that can read udev rules
-        udevSupport =
-          config.services.udev.enable || config.services.gardendevd.enable || config.services.keventd.enable;
+        udevSupport = config.providers.devices.family == "udev";
       };
       defaultText = lib.literalExpression "pkgs.gvfs";
       description = ''

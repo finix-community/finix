@@ -23,16 +23,13 @@ in
       type = lib.types.package;
       default = package.override {
         logindSupport = config.services.elogind.enable;
-        udevSupport =
-          config.services.udev.enable || config.services.gardendevd.enable || config.services.keventd.enable;
-
+        udevSupport = config.providers.devices.family == "udev";
         systemdLibs = config.services.elogind.package;
       };
       defaultText = lib.literalExpression ''
         pkgs.brightnessctl.override {
           logindSupport = config.services.elogind.enable;
-          udevSupport = config.services.udev.enable;
-
+          udevSupport = config.providers.devices.family == "udev";
           systemdLibs = config.services.elogind.package;
         }
       '';
