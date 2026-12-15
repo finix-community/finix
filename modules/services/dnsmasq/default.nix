@@ -44,6 +44,34 @@ in
       '';
     };
 
+    user = lib.mkOption {
+      type = lib.types.str;
+      default = "dnsmasq";
+      description = ''
+        User account under which `dnsmasq` runs.
+
+        ::: {.note}
+        If left as the default value this user will automatically be created
+        on system activation, otherwise you are responsible for
+        ensuring the user exists before the `dnsmasq` service starts.
+        :::
+      '';
+    };
+
+    group = lib.mkOption {
+      type = lib.types.str;
+      default = "dnsmasq";
+      description = ''
+        Group account under which `dnsmasq` runs.
+
+        ::: {.note}
+        If left as the default value this group will automatically be created
+        on system activation, otherwise you are responsible for
+        ensuring the group exists before the `dnsmasq` service starts.
+        :::
+      '';
+    };
+
     settings = lib.mkOption {
       inherit (format) type;
       default = { };
@@ -64,18 +92,38 @@ in
     environment.etc."dnsmasq.conf".source = generate "dnsmasq.conf" cfg.settings;
 
     finit.services.dnsmasq = {
+      inherit (cfg) user group;
+
       description = "dnsmasq dns and dhcp server";
       conditions = [
         "service/syslogd/ready"
       ]
       ++ map (interface: "net/${interface}/up") interfaces;
-      command = "${lib.getExe' cfg.package "dnsmasq"} --no-daemon --conf-file=/etc/dnsmasq.conf";
+      command = "${lib.getExe' cfg.package "dnsmasq"} --keep-in-foreground --conf-file=${
+        config.environment.etc."dnsmasq.conf".source
+      }";
+      capabilities = [
+        "^cap_net_bind_service"
+        "^cap_net_raw"
+        "^cap_net_admin"
+      ];
       state-dir = "dnsmasq";
-      state-dir-mode = "0755";
+      state-dir-mode = "0750";
 
       reload-triggers = [
-        config.environment.etc."dnsmasq.conf".source
+        config.environment.etc.hosts.source
       ];
+    };
+
+    users.users = lib.mkIf (cfg.user == "dnsmasq") {
+      dnsmasq = {
+        isSystemUser = true;
+        inherit (cfg) group;
+      };
+    };
+
+    users.groups = lib.mkIf (cfg.group == "dnsmasq") {
+      dnsmasq = { };
     };
   };
 }
