@@ -148,41 +148,65 @@ in
       '';
     };
 
-    hotplugRules = mkOption {
+    rules = mkOption {
       type = types.lines;
       description = ''
-        Mdevd rules for hotplug events.
-        These rules are active after the initial `mdevd` daemon
-        has coldbooted with the `services.mdevd.coldplug` rules.
+        Rules for the `mdevd` daemon of the booted system, written to {file}`/etc/mdev.conf`.
       '';
     };
 
-    coldplugRules = mkOption {
+    initrd.rules = mkOption {
       type = types.lines;
       description = ''
-        Mdeved rules for coldplug events during the initramfs stage of booting.
+        Rules for the `mdevd` daemon in the initramfs, written to {file}`/etc/mdev.conf`
       '';
+    };
+
+    hotplugRules = mkOption {
+      type = types.nullOr types.lines;
+      default = null;
+      visible = false;
+    };
+
+    coldplugRules = mkOption {
+      type = types.nullOr types.lines;
+      default = null;
+      visible = false;
     };
   };
 
   config = mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = cfg.hotplugRules == null;
+        message = ''
+          The option `services.mdevd.hotplugRules` has been renamed to `services.mdevd.rules`.
+        '';
+      }
+      {
+        assertion = cfg.coldplugRules == null;
+        message = ''
+          The option `services.mdevd.coldplugRules` has been renamed to `services.mdevd.initrd.rules`.
+        '';
+      }
+    ];
 
     # Populate with boot rules.
     services.mdevd = {
-      hotplugRules = lib.mkMerge [
+      rules = lib.mkMerge [
         # fallthrough rules at the top
         (lib.mkOrder 250 modaliasRule)
         (lib.mkBefore devDiskRule)
         specialRules
       ];
-      coldplugRules = lib.concatLines [
+      initrd.rules = lib.concatLines [
         modaliasRule
         specialRules
         devDiskRule
       ];
     };
 
-    environment.etc."mdev.conf".text = config.services.mdevd.hotplugRules;
+    environment.etc."mdev.conf".text = config.services.mdevd.rules;
 
     finit.services.mdevd = {
       description = "device event daemon (mdevd)";
@@ -238,7 +262,7 @@ in
       contents = [
         {
           target = "/etc/mdev.conf";
-          source = pkgs.writeText "mdev.conf" config.services.mdevd.coldplugRules;
+          source = pkgs.writeText "mdev.conf" config.services.mdevd.initrd.rules;
         }
         {
           source = devDiskScript;

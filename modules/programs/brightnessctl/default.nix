@@ -46,7 +46,7 @@ in
     environment.systemPackages = [ cfg.package ];
 
     services.udev.packages = [ cfg.package ];
-    services.mdevd.hotplugRules = lib.mkBefore ''
+    services.mdevd.rules = lib.mkBefore ''
       -SUBSYSTEM=backlight;.* root:root 0600 @chgrp video /sys/class/backlight/$MDEV/brightness
       -SUBSYSTEM=backlight;.* root:root 0600 @chmod g+w /sys/class/backlight/$MDEV/brightness
 

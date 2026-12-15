@@ -162,7 +162,7 @@ in
     };
 
     # Console node ownership and mode; mdevd has no defaults for this.
-    services.mdevd.coldplugRules = "-console 0:${toString config.ids.gids.tty} 600";
+    services.mdevd.initrd.rules = "-console 0:${toString config.ids.gids.tty} 600";
 
     finit.tasks.loadkmap = loadkmapTask;
 

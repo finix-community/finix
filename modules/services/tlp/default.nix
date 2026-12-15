@@ -88,7 +88,7 @@ in
     services.udev.packages = [ cfg.package ];
 
     # TODO: revisit rules... compare with udev
-    services.mdevd.hotplugRules = ''
+    services.mdevd.rules = ''
       # handle change of power source ac/bat
       -SUBSYSTEM=power_supply;.* root:root 0600 &${tlpExe} auto
 

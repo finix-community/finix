@@ -19,8 +19,6 @@ in
 
     # Required for sandboxed builds with pasta to work
     boot.kernelModules = [ "tun" ];
-    services.mdevd.hotplugRules = lib.mkIf config.services.mdevd.enable (
-      lib.mkBefore "net/tun 0:0 666"
-    );
+    services.mdevd.rules = lib.mkIf config.services.mdevd.enable (lib.mkBefore "net/tun 0:0 666");
   };
 }

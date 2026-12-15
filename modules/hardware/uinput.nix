@@ -50,7 +50,7 @@ in
       }
     );
 
-    services.mdevd.hotplugRules = lib.mkBefore ''
+    services.mdevd.rules = lib.mkBefore ''
       -SUBSYSTEM=misc;uinput root:${cfg.group} 0660
     '';
 

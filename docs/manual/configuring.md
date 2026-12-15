@@ -289,8 +289,8 @@ services.mdevd.enable = true;
 You may supply additional device rules with the following options:
 
 ```nix
-services.mdevd.coldplugRules = '''';
-services.mdevd.hotplugRules = '''';
+services.mdevd.initrd.rules = '''';
+services.mdevd.rules = '''';
 ```
 
 It is generally advised when running this device manager to set the value of `services.mdevd.nlgroups = 4` in order to rebroadcast kernel events to libudev-zero.

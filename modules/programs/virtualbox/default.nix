@@ -62,7 +62,7 @@ in
 
     environment.systemPackages = [ cfg.package ];
 
-    services.mdevd.hotplugRules = lib.mkMerge [
+    services.mdevd.rules = lib.mkMerge [
       # fallthrough rules at the top
       (lib.mkBefore ''
         -SUBSYSTEM=usb;DEVTYPE=usb_device;.* root:root 0600 +${devVBoxScript} add $MAJOR $MINOR /sys$DEVPATH

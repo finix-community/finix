@@ -45,7 +45,7 @@ in
       i2c = { };
     };
 
-    services.mdevd.hotplugRules = ''
+    services.mdevd.rules = ''
       i2c-[0-9]*  root:${cfg.group} 660
     '';
 

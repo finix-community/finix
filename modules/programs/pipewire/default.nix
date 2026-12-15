@@ -272,7 +272,7 @@ in
     ++ lib.optionals cfg.jack.enable [ jack-libs ];
 
     services.udev.packages = [ cfg.package ];
-    services.mdevd.hotplugRules = ''
+    services.mdevd.rules = ''
       snd/.*  root:audio 0660
     '';
 
