@@ -100,6 +100,18 @@ let
     lib.attrValues config.fileSystems
   );
   waitDevName = fs: utils.escapePath (if isPseudo fs then fs.device else fs.mountPoint);
+
+  # The `luks` task creates /dev/mapper/<name> only after the passphrase prompt.
+  # Start the device wait of a filesystem on such a device after that task, so
+  # that the time to type the passphrase does not count against its timeout.
+  luksMappers = lib.mapAttrsToList (name: _: "/dev/mapper/${name}") (
+    lib.filterAttrs (_: fs: fs.fsType == "luks") config.fileSystems
+  );
+  producerConditions =
+    fs:
+    lib.optional (
+      cfg.supportedFilesystems.luks.enable && !(isPseudo fs) && lib.elem fs.device luksMappers
+    ) "task/luks/success";
 in
 {
   config = {
@@ -107,7 +119,7 @@ in
       (lib.genAttrs' waitDevs (
         fs:
         lib.nameValuePair "wait-dev-${waitDevName fs}" {
-          conditions = deviceConditions;
+          conditions = deviceConditions ++ producerConditions fs;
           script = ''
             # 90s total timeout, polled every 0.1s (busybox sleep supports fractional)
             tries=900
