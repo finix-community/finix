@@ -448,7 +448,33 @@ Finix does not enable any firewall service by default -- it is highly recommende
 <p>sshguard</p>
 <p>TODO</p>
 <h3 id="dns">DNS</h3>
-<p>TODO</p>
+<p>Finix ships a configuration module for <a href="https://www.thekelleys.org.uk/dnsmasq/doc.html">dnsmasq</a>, a lightweight DNS forwarder and DHCP server. This service is not enabled by default. To enable it, add the following to your configuration:</p>
+<pre><code>{ config, pkgs, modules, ... }:
+{
+  imports = [
+    modules.dnsmasq
+  ];
+
+  services.dnsmasq.enable = true;
+}
+</code></pre>
+<p>Additional configuration can be declared for dnsmasq under the <code>services.dnsmasq.*</code> attribute set. The following options are exposed:</p>
+<ul>
+<li><code>package</code>: the package to use for dnsmasq</li>
+<li><code>user</code>: user account under which dnsmasq runs; automatically created if left as the default value</li>
+<li><code>group</code>: group account under which dnsmasq runs; automatically created if left as the default value</li>
+<li><code>settings</code>: freeform configuration written to <code>/etc/dnsmasq.conf</code>; see <a href="https://www.thekelleys.org.uk/dnsmasq/doc.html">upstream documentation</a> for all available keys</li>
+</ul>
+<p><code>settings</code> uses dnsmasq.conf syntax: list values are written as repeated directives, boolean <code>true</code> values are written as bare directives, and boolean <code>false</code> values are omitted. The service automatically waits for every interface listed under <code>settings.interface</code> to come up. DHCP leases are written to <code>/var/lib/dnsmasq/dnsmasq.leases</code> by default.</p>
+<p>For example, this configuration serves DHCP leases on <code>eth0</code>:</p>
+<pre><code>services.dnsmasq.settings = {
+  interface = "eth0";
+  bind-interfaces = true;
+  dhcp-range = "192.168.1.100,192.168.1.200,255.255.255.0,1h";
+  no-resolv = true;
+  no-hosts = true;
+};
+</code></pre>
 <h3 id="ssh">ssh</h3>
 <ul>
 <li>dropbear</li>
