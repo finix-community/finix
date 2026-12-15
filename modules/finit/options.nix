@@ -799,7 +799,7 @@ in
           args =
             lib.intersectAttrs (lib.functionArgs package.override) {
               inherit plymouthSupport;
-              udevSupport = config.services.keventd.enable;
+              udevSupport = config.providers.devices.backend == "keventd";
             }
             // lib.optionalAttrs plymouthSupport {
               plymouth = config.programs.plymouth.package;

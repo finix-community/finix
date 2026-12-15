@@ -1,5 +1,6 @@
 {
   config,
+  options,
   lib,
   pkgs,
   ...
@@ -148,11 +149,13 @@ in
           message = "The raw image is currently x86_64 only (BOOTX64.EFI and limine BIOS).";
         }
         {
-          assertion = lib.any (name: config.services.${name}.enable) config.image.deviceManagers;
+          assertion = config.providers.devices.backend != "none";
           message = ''
             The raw image needs a device manager to create /dev/disk/by-label/finix-root and ESP.
             Enable one of: ${
-              lib.concatStringsSep ", " (lib.map (name: "services.${name}.enable") config.image.deviceManagers)
+              lib.concatMapStringsSep ", " (name: "services.${name}.enable") (
+                lib.remove "none" options.providers.devices.backend.type.functor.payload.values
+              )
             }.
           '';
         }

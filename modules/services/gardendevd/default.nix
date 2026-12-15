@@ -23,6 +23,8 @@ let
   });
 in
 {
+  disabledModules = [ ./default-import-shim.nix ];
+
   imports = [
     ./providers.devices.nix
   ];

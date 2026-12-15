@@ -9,6 +9,8 @@ let
   cfg = config.services.keventd;
 in
 {
+  disabledModules = [ ./default-import-shim.nix ];
+
   imports = [
     ./providers.devices.nix
   ];
