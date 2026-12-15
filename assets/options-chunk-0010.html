@@ -1,3 +1,24 @@
+<div class="option" id="option-services.fcron.allow">
+  <h3 class="option-name">
+    <a href="#option-services.fcron.allow" class="option-anchor">services.fcron.allow</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Users allowed to use <code>fcrontab</code> and <code>fcrondyn</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A special name <code>"all"</code> acts for everyone.</p>
+</div>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span><br>&nbsp;&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">all</span><span style="color:rgb(152,195,121);">"</span><br><span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/fcron" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/fcron&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-services.fcron.debug">
   <h3 class="option-name">
     <a href="#option-services.fcron.debug" class="option-anchor">services.fcron.debug</a>
@@ -1799,23 +1820,6 @@ for additional details.</p>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>open submodule of attribute set of section of an INI file (attrs of INI atom (null, bool, int, float or string))</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/networkmanager" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/networkmanager&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.networkmanager.settings.main.rc-manager">
-  <h3 class="option-name">
-    <a href="#option-services.networkmanager.settings.main.rc-manager" class="option-anchor">services.networkmanager.settings.main.rc-manager</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Set the <code>resolv.conf</code> management mode.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>one of "auto", "file", "netconfig", "none", "resolvconf", "symlink", "unmanaged"</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">symlink</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
