@@ -19,3 +19,18 @@
     }
   ];
 ```
+
+- `providers.devices` - a high level abstraction over `udev` (`keventd`, `mdevd`, `gardendevd`, etc...), for example:
+
+```
+  package = pkgs.networkmanager.override {
+    udev = config.providers.devices.libudev.package;
+  };
+
+  providers.devices.udev.packages = [ pkgs.libmtp.out ];
+  providers.devices.mdev.rules = ''
+      snd/.*  root:audio 0660
+  '';
+
+  finit.services.syslogd.conditions = config.providers.devices.settled;
+```

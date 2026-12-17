@@ -81,12 +81,8 @@ shadow
 ```
 dbus
 elogind
-gardendevd
-keventd
-mdevd
 seatd
 sessiond
-udev
 ```
 
 ## `providers`
@@ -125,7 +121,7 @@ On evaluation, the scheduler provider will execute logic that generates a config
 
 If a user does not have a scheduler service enabled, any scheduled task defined with `providers.scheduler.tasks` will simply be ignored.
 
-Currently, there are provider abstractions for privilege escalation (`providers.privileges`), firewalls (`providers.firewall`), bootloaders (`providers.bootloader`), and resume-and-suspend functionality (`providers.resume-and-suspend`). See the providers section of [Configuring](./configuring.md) for more details.
+Currently, there are provider abstractions for privilege escalation (`providers.privileges`), firewalls (`providers.firewall`), bootloaders (`providers.bootloader`), device managers (`providers.devices`), and resume-and-suspend functionality (`providers.resume-and-suspend`). See the providers section of [Configuring](./configuring.md) for more details.
 
 ## Hackability
 
