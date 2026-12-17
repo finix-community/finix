@@ -312,8 +312,13 @@ in
       description = "generate ssh host keys";
       log = { };
       command = pkgs.writeShellScript "ssh-keygen.sh" ''
-        if ! [ -s "/var/lib/sshd/ssh_host_ed25519_key" ]; then
-          ${cfg.package}/bin/ssh-keygen -t ed25519 -f "/var/lib/sshd/ssh_host_ed25519_key" -N ""
+        key=/var/lib/sshd/ssh_host_ed25519_key
+        if ! [ -s "$key" ]; then
+          # A power loss after key generation can leave empty key files.
+          # `ssh-keygen` then asks to overwrite them and fails.
+          ${config.programs.coreutils.package}/bin/rm -f "$key" "$key.pub"
+          ${cfg.package}/bin/ssh-keygen -t ed25519 -f "$key" -N ""
+          ${config.programs.coreutils.package}/bin/sync "$key" "$key.pub"
         fi
       '';
     };
