@@ -257,7 +257,7 @@ let
 
       options = {
         name = lib.mkOption {
-          type = lib.types.str; # TODO: limit name, no : allowed, only valid chars
+          type = lib.types.strMatching "[A-Za-z0-9_][A-Za-z0-9._-]*";
           readOnly = true;
           description = ''
             The name of this stanza, derived from the attribute name.
