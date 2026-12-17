@@ -111,6 +111,16 @@ in
       ];
     };
 
+    finit.run.keventd-settle = {
+      description = "waiting for keventd to settle";
+      command = "${config.finit.package}/libexec/finit/keventd -S";
+      runlevel = "S";
+      conditions = "service/keventd/ready";
+      log = { };
+      cgroup.init = { };
+      priority = 1;
+    };
+
     system.switch.inhibitors.device-manager = "keventd";
 
     # build out the default initramfs image
@@ -118,6 +128,13 @@ in
       finit.services.keventd = {
         command = "${config.finit.package}/libexec/finit/keventd -n -c";
         notify = "pid";
+      };
+
+      finit.run.keventd-settle = {
+        description = "waiting for keventd to settle";
+        command = "${config.finit.package}/libexec/finit/keventd -S";
+        conditions = "service/keventd/ready";
+        priority = 250;
       };
 
       # minimal set of rules needed for initramfs
