@@ -139,7 +139,6 @@ in
     finit.tmpfiles.rules = [
       "d /etc"
       "d /run"
-      "d /tmp"
       "d /var"
       "d /var/cache"
       "d /var/db"
