@@ -1,3 +1,77 @@
+<div class="option" id="option-services.mdevd.nlgroups">
+  <h3 class="option-name">
+    <a href="#option-services.mdevd.nlgroups" class="option-anchor">services.mdevd.nlgroups</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>After <code>mdevd</code> has handled the uevents for hotplugged devices, rebroadcast them to the netlink groups identified
+by the mask <code class="nixos-option">nlgroups</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A value of <code>4</code> will make the daemon rebroadcast kernel uevents to <code>libudev-zero</code>.</p>
+</div>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or (unsigned integer, meaning &gt;=0)</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/mdevd" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/mdevd&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-services.networkmanager.enable">
+  <h3 class="option-name">
+    <a href="#option-services.networkmanager.enable" class="option-anchor">services.networkmanager.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable <a href="https://networkmanager.dev">networkmanager</a> as a system service.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/networkmanager" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/networkmanager&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-services.networkmanager.package">
+  <h3 class="option-name">
+    <a href="#option-services.networkmanager.package" class="option-anchor">services.networkmanager.package</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The package to use for <code>networkmanager</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>package</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">networkmanager</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/networkmanager" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/networkmanager&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-services.networkmanager.settings">
+  <h3 class="option-name">
+    <a href="#option-services.networkmanager.settings" class="option-anchor">services.networkmanager.settings</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p><code>networkmanager</code> configuration. See <a href="https://man.archlinux.org/man/NetworkManager.conf.5" class="manpage-reference">NetworkManager.conf(5)</a>
+for additional details.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>open submodule of attribute set of section of an INI file (attrs of INI atom (null, bool, int, float or string))</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/networkmanager" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/networkmanager&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-services.networkmanager.settings.main.rc-manager">
   <h3 class="option-name">
     <a href="#option-services.networkmanager.settings.main.rc-manager" class="option-anchor">services.networkmanager.settings.main.rc-manager</a>
@@ -1820,85 +1894,5 @@ for additional details.</p>
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/power-profiles-daemon" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/power-profiles-daemon&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.radarr.enable">
-  <h3 class="option-name">
-    <a href="#option-services.radarr.enable" class="option-anchor">services.radarr.enable</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Whether to enable <a href="https://radarr.video">radarr</a> as a system service.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/radarr" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/radarr&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.radarr.package">
-  <h3 class="option-name">
-    <a href="#option-services.radarr.package" class="option-anchor">services.radarr.package</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>The package to use for <code>radarr</code>.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>package</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">radarr</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/radarr" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/radarr&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.radarr.dataDir">
-  <h3 class="option-name">
-    <a href="#option-services.radarr.dataDir" class="option-anchor">services.radarr.dataDir</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>The directory used to store all <code>radarr</code> data.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>If left as the default value this directory will automatically be created on
-service activation, otherwise you are responsible for ensuring the directory exists
-with appropriate ownership and permissions before the <code>radarr</code> service starts.</p>
-</div>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>absolute path</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">/var/lib/radarr</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/radarr" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/radarr&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.radarr.group">
-  <h3 class="option-name">
-    <a href="#option-services.radarr.group" class="option-anchor">services.radarr.group</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Group account under which <code>radarr</code> runs.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>If left as the default value this group will automatically be created
-on system activation, otherwise you are responsible for
-ensuring the group exists before the <code>radarr</code> service starts.</p>
-</div>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">radarr</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/radarr" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/radarr&gt;</a></code></dd>
   </dl>
 </div>
