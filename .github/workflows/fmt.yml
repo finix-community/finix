@@ -5,17 +5,19 @@ on:
     paths:
       - '**.nix'
       - '.github/workflows/fmt.yml'
+      - '.github/actions/nix-setup/**'
   pull_request:
     paths:
       - '**.nix'
       - '.github/workflows/fmt.yml'
+      - '.github/actions/nix-setup/**'
 
 jobs:
   format:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: ./.github/actions/nix-setup
       - name: Check formatting
         run: |
           nix fmt
