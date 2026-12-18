@@ -1,0 +1,17 @@
+name: Nix setup
+description: Install Nix, optionally with the Nix store cache
+
+inputs:
+  with-cache:
+    description: Restore/save the Nix store cache
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - uses: DeterminateSystems/nix-installer-action@main
+      with:
+        summarize: false
+    - if: inputs.with-cache == 'true'
+      uses: DeterminateSystems/magic-nix-cache-action@v15
