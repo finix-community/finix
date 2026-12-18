@@ -23,16 +23,13 @@ in
       type = lib.types.package;
       default = package.override {
         logindSupport = config.services.elogind.enable;
-        udevSupport =
-          config.services.udev.enable || config.services.gardendevd.enable || config.services.keventd.enable;
-
+        udevSupport = config.providers.devices.family == "udev";
         systemdLibs = config.services.elogind.package;
       };
       defaultText = lib.literalExpression ''
         pkgs.brightnessctl.override {
           logindSupport = config.services.elogind.enable;
-          udevSupport = config.services.udev.enable;
-
+          udevSupport = config.providers.devices.family == "udev";
           systemdLibs = config.services.elogind.package;
         }
       '';
@@ -45,8 +42,8 @@ in
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [ cfg.package ];
 
-    services.udev.packages = [ cfg.package ];
-    services.mdevd.hotplugRules = lib.mkBefore ''
+    providers.devices.udev.packages = [ cfg.package ];
+    providers.devices.mdev.rules = lib.mkBefore ''
       -SUBSYSTEM=backlight;.* root:root 0600 @chgrp video /sys/class/backlight/$MDEV/brightness
       -SUBSYSTEM=backlight;.* root:root 0600 @chmod g+w /sys/class/backlight/$MDEV/brightness
 

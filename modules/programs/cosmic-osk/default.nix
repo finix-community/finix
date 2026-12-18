@@ -7,15 +7,7 @@
 let
   cfg = config.programs.cosmic-osk;
   inherit (lib) types;
-
-  # gardendevd needs libudev-garden; mdevd/keventd need libudev-zero
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
+  udev = config.providers.devices.libudev.package;
 in
 {
   options.programs.cosmic-osk = {
@@ -30,8 +22,8 @@ in
     package = lib.mkOption {
       type = types.package;
       default = pkgs.cosmic-osk.override (
-        lib.optionalAttrs (udevApi != null) {
-          udev = udevApi;
+        lib.optionalAttrs (udev != null) {
+          inherit udev;
         }
       );
       defaultText = lib.literalExpression "pkgs.cosmic-osk";

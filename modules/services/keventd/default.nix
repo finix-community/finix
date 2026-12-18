@@ -9,6 +9,12 @@ let
   cfg = config.services.keventd;
 in
 {
+  disabledModules = [ ./default-import-shim.nix ];
+
+  imports = [
+    ./providers.devices.nix
+  ];
+
   options.services.keventd = {
     enable = lib.mkOption {
       type = lib.types.bool;
@@ -62,7 +68,7 @@ in
     ];
 
     # contribute finit's bundled rules to the udev packages list.
-    services.udev.packages = [ config.finit.package ];
+    providers.devices.udev.packages = [ config.finit.package ];
 
     environment.etc."udev/rules.d".source =
       pkgs.runCommand "keventd-rules"
@@ -70,7 +76,7 @@ in
           __structuredAttrs = true;
           preferLocalBuild = true;
           allowSubstitutes = false;
-          packages = lib.unique config.services.udev.packages;
+          packages = lib.unique config.providers.devices.udev.packages;
         }
         ''
           mkdir -p $out
@@ -111,6 +117,16 @@ in
       ];
     };
 
+    finit.run.keventd-settle = {
+      description = "waiting for keventd to settle";
+      command = "${config.finit.package}/libexec/finit/keventd -S";
+      runlevel = "S";
+      conditions = "service/keventd/ready";
+      log = { };
+      cgroup.init = { };
+      priority = 1;
+    };
+
     system.switch.inhibitors.device-manager = "keventd";
 
     # build out the default initramfs image
@@ -120,20 +136,24 @@ in
         notify = "pid";
       };
 
-      # minimal set of rules needed for initramfs
-      contents =
-        map
-          (v: {
-            target = "/etc/udev/rules.d/${v}.rules";
-            source = "${config.finit.package}/lib/udev/rules.d/${v}.rules";
-          })
-          [
-            "60-block"
-            "60-persistent-storage"
-            "60-persistent-storage-tape"
-            "64-btrfs"
-            "80-drivers"
-          ];
+      finit.run.keventd-settle = {
+        description = "waiting for keventd to settle";
+        command = "${config.finit.package}/libexec/finit/keventd -S";
+        conditions = "service/keventd/ready";
+        priority = 250;
+      };
+
+      contents = [
+        {
+          target = "/etc/udev/rules.d";
+          source = pkgs.runCommand "initrd-udev-rules" { } ''
+            mkdir -p $out
+            find -L ${toString config.providers.devices.initrd.udev.packages} -path '*/udev/rules.d/*.rules' -exec cp -f -t $out {} \;
+          '';
+        }
+      ];
     };
+
+    providers.devices.backend = "keventd";
   };
 }

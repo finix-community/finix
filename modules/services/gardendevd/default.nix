@@ -23,6 +23,12 @@ let
   });
 in
 {
+  disabledModules = [ ./default-import-shim.nix ];
+
+  imports = [
+    ./providers.devices.nix
+  ];
+
   options.services.gardendevd = {
     enable = lib.mkOption {
       type = lib.types.bool;
@@ -88,7 +94,7 @@ in
     ];
 
     # contribute gardendevd's bundled rules to the udev packages list
-    services.udev.packages = [ cfg.package ];
+    providers.devices.udev.packages = [ cfg.package ];
 
     # gardendevd can read standard hwdb.bin under /etc/udev/hwdb.bin
     environment.etc."udev/hwdb.bin".source =
@@ -97,7 +103,7 @@ in
           __structuredAttrs = true;
           preferLocalBuild = true;
           allowSubstitutes = false;
-          packages = lib.unique config.services.udev.packages;
+          packages = lib.unique config.providers.devices.udev.packages;
         }
         ''
           shopt -s nullglob
@@ -119,7 +125,7 @@ in
           __structuredAttrs = true;
           preferLocalBuild = true;
           allowSubstitutes = false;
-          packages = lib.unique config.services.udev.packages;
+          packages = lib.unique config.providers.devices.udev.packages;
         }
         ''
           mkdir -p "$out"
@@ -207,18 +213,17 @@ in
         };
       };
 
-      # minimal set of rules needed for initramfs
-      contents =
-        map
-          (v: {
-            target = "/etc/udev/rules.d/${v}.rules";
-            source = "${cfg.package}/lib/udev/rules.d/${v}.rules";
-          })
-          [
-            "60-block"
-            "60-persistent-storage"
-            "80-drivers"
-          ];
+      contents = [
+        {
+          target = "/etc/udev/rules.d";
+          source = pkgs.runCommand "initrd-udev-rules" { } ''
+            mkdir -p $out
+            find -L ${toString config.providers.devices.initrd.udev.packages} -path '*/udev/rules.d/*.rules' -exec cp -f -t $out {} \;
+          '';
+        }
+      ];
     };
+
+    providers.devices.backend = "gardendevd";
   };
 }

@@ -226,26 +226,33 @@ Finix currently ships four userspace device managers, which are programs respons
 
 [eudev](https://github.com/eudev-project/eudev) is a fork of systemd with the aim of isolating the device manager from the rest of systemd. It has the broadest compatibility with any given hardware, given the ubiquity of systemd-udev in the Linux ecosystem. It is capable of reading udev-style device rules and requires no tinkering to reach feature parity with systemd-udev. Any prewritten udev rules installed by Nix packages will work without issue.
 
-This service is imported by default. To enable it, add the following line to your system configuration:
+To enable it, add the following lines to your system configuration:
 
 ```nix
-services.udev.enable = true;
+{ modules, ... }: {
+  imports = [ modules.udev ];
+  services.udev.enable = true;
+}
 ```
 
 Some software packages may ship prewritten udev rules as a runtime dependency. To add these udev rules to `/etc/udev/rules.d`, add the following line to your configuration:
 
 ```nix
-services.udev.packages = [ pkgs.libtmp.out ];
+providers.devices.udev.packages = [ pkgs.libmtp.out ];
+providers.devices.initrd.udev.packages = [ pkgs.libmtp.out ];
 ```
 
 #### gardendevd
 
 [gardendevd](https://codeberg.org/Gardenhouse/gardendevd) is a device manager designed to be a lightweight replacement to systemd-udev. It is able to read and parse udev-style device rules to populate device nodes. It optionally runs on top of mdevd, another lightweight device manager, but it is runnable as a standalone daemon. Some programs may require recompilation with [libudev-garden](https://codeberg.org/Gardenhouse/libudev-garden), a fork of libudev-zero written to be used with gardendevd. Issues have been reported regarding the reliability of services written to be tightly integrated with systemd-udev -- particularly gvfs and udisks2. It is possible that users will need to write custom udev rules to support any uncommon hardware not covered by the stock rules shipped by gardendevd.
 
-This service is imported by default. To enable it, add the following line to your system configuration:
+To enable it, add the following lines to your system configuration:
 
 ```nix
-services.gardendevd.enable = true;
+{ modules, ... }: {
+  imports = [ modules.gardendevd ];
+  services.gardendevd.enable = true;
+}
 ```
 
 Optionally, you may also enable mdevd to run under gardendevd.
@@ -253,44 +260,48 @@ Optionally, you may also enable mdevd to run under gardendevd.
 Software packages that ship udev rules can be installed and read by gardendevd with the following:
 
 ```nix
-services.udev.packages = [ pkgs.libtmp.out ];
+providers.devices.udev.packages = [ pkgs.libmtp.out ];
+providers.devices.initrd.udev.packages = [ pkgs.libmtp.out ];
 ```
-
-`services.udev` does not need to be enabled for this option to work.
 
 #### keventd
 
 [keventd](https://troglobit.com/projects/finit/) is the device manager bundled with finit since version 5 and up. It is capable as a lightweight replacement to systemd-udev in tandem with libudev-zero, as it is able to read udev style rules. It is not as feature complete as gardendevd at the time of writing, and some programs and services will need to be recompiled with libudev-zero in place of libudev in order for them to function properly with keventd. Issues have been reported regarding the reliability of services that are tightly integrated with systemd-udev -- notably gvfs and udisks2, and it is possible that end users will need to write custom udev rules to support any uncommon hardware not covered by the stock rules shipped by keventd.
 
-This service is imported by default. To enable it, add the following line to your system configuration:
+To enable it, add the following lines to your system configuration:
 
 ```nix
-services.keventd.enable = true;
+{ modules, ... }: {
+  imports = [ modules.keventd ];
+  services.keventd.enable = true;
+}
 ```
 
 Software packages that ship udev rules can be installed and read by keventd with the following:
 
 ```nix
-services.udev.packages = [ pkgs.libtmp.out ];
+providers.devices.udev.packages = [ pkgs.libmtp.out ];
+providers.devices.initrd.udev.packages = [ pkgs.libmtp.out ];
 ```
-
-`services.udev` does not need to be enabled for this option to apply.
 
 #### mdevd
 
 [mdevd](https://skarnet.org/software/mdevd/) is a lightweight device manager from the Skarnet/s6 family of Linux system utilities. It is designed to be a drop in replacement to the mdev device manager included in the BusyBox software suite. It is by far the leanest of the four device managers, and it has the narrowest hardware compatibility. It is ideal for systems with limited resources or those with little need for broad hardware support beyond standard input and storage devices. Programs and services dealing with low level input, notably pipewire and most graphical environments, will require recompilation with libudev-zero in order to function properly. gvfs and udisks2 will not work with this device manager. If any additional hardware support is desired, a user will need to write custom rules utilising mdevd syntax, which is wholly unique to udev syntax. Examples for what these rules look like may be found [here](https://git.lin.moe/aports/lin/mdev-helper/mdev.conf.html).
 
-This service is imported by default. To enable it, add the following line to your system configuration:
+To enable it, add the following lines to your system configuration:
 
 ```nix
-services.mdevd.enable = true;
+{ modules, ... }: {
+  imports = [ modules.mdevd ];
+  services.mdevd.enable = true;
+}
 ```
 
 You may supply additional device rules with the following options:
 
 ```nix
-services.mdevd.coldplugRules = '''';
-services.mdevd.hotplugRules = '''';
+providers.devices.mdev.rules = '''';
+providers.devices.initrd.mdev.rules = '''';
 ```
 
 It is generally advised when running this device manager to set the value of `services.mdevd.nlgroups = 4` in order to rebroadcast kernel events to libudev-zero.

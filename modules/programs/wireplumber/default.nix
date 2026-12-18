@@ -10,6 +10,7 @@ let
   cfg = config.programs.wireplumber;
 
   format = pkgs.formats.json { };
+  udev = config.providers.devices.libudev.package;
 in
 {
   imports = [ modules.pipewire ];
@@ -26,13 +27,9 @@ in
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.wireplumber.override (
-        lib.optionalAttrs
-          (
-            config.services.mdevd.enable || config.services.keventd.enable || config.services.gardendevd.enable
-          )
-          {
-            pipewire = config.programs.pipewire.package;
-          }
+        lib.optionalAttrs (udev != null) {
+          pipewire = config.programs.pipewire.package;
+        }
       );
       defaultText = lib.literalExpression "pkgs.wireplumber";
       description = ''
