@@ -39,7 +39,6 @@ in
               udev = udevApi;
               wacomSupport = false;
             };
-            pipewire = config.programs.pipewire.package;
           }
         );
         defaultText = lib.literalExpression "pkgs.cosmic-applets";
