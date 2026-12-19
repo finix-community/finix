@@ -1309,13 +1309,43 @@ implementation for additional details.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.pam.environment">
+<div class="option" id="option-security.pam.defaultRules">
   <h3 class="option-name">
-    <a href="#option-security.pam.environment" class="option-anchor">security.pam.environment</a>
+    <a href="#option-security.pam.defaultRules" class="option-anchor">security.pam.defaultRules</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Set of rules for <a href="https://man.archlinux.org/man/pam_env.8" class="manpage-reference">pam_env(8)</a>.</p>
+  <div class="option-description"><html><head></head><body><p>PAM rules for the authentication methods available on this machine.
+Modules contribute rules here based on the services they enable.</p>
+<p>Services take these rules by assigning them to their own
+<a class="option-reference" href="options.html#option-security.pam.services._name_.rules"><code class="nixos-option">security.pam.services.&lt;name&gt;.rules</code></a>, either in full or
+as a subset:</p>
+<html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(171,178,191);">lib</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(97,175,239);">mkMerge</span>&nbsp;<span style="color:rgb(132,139,152);">[</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">defaultRules</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">fprintd</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">enable</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(171,178,191);">lib</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(97,175,239);">mkForce</span>&nbsp;<span style="color:rgb(209,154,102);">false</span><span style="color:rgb(132,139,152);">;</span>&nbsp;<span style="color:rgb(132,139,152);">}</span><br>&nbsp;&nbsp;<span style="color:rgb(132,139,152);">]</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">passwd</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(198,120,221);">inherit</span>&nbsp;<span style="color:rgb(132,139,152);">(</span><span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">defaultRules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">)</span>&nbsp;unix&nbsp;deny<span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(132,139,152);">}</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre></body></html>
+<p>Contributing modules should express <code>order</code> relative to another
+default rule, e.g. <code>config.security.pam.defaultRules.auth.unix.order - 10</code>.</p>
+<p>All contributors share one <code>order</code> space per rule type. If two
+contributed rules of the same type have the same <code>order</code>, every
+service that copies both of them fails to evaluate. The error names
+the first such service it builds, not the contributing modules, so
+look for the modules that define the two named rules.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>submodule</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-security.pam.defaultRules.account">
+  <h3 class="option-name">
+    <a href="#option-security.pam.defaultRules.account" class="option-anchor">security.pam.defaultRules.account</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>PAM <code>account</code> rules shared by services that use the default rules.</p>
+<p>Attribute keys are the name of each rule.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>attribute set of (submodule)</code></dd>
@@ -1326,66 +1356,13 @@ implementation for additional details.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.pam.environment._name_.default">
+<div class="option" id="option-security.pam.defaultRules.account._name_.enable">
   <h3 class="option-name">
-    <a href="#option-security.pam.environment._name_.default" class="option-anchor">security.pam.environment.&lt;name&gt;.default</a>
+    <a href="#option-security.pam.defaultRules.account._name_.enable" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.enable</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>The <code>DEFAULT</code> environment variables to be set, unset or modified by <a href="https://man.archlinux.org/man/pam_env.8" class="manpage-reference">pam_env(8)</a>. See
-<a href="https://man.archlinux.org/man/pam_env.conf.5" class="manpage-reference">pam_env.conf(5)</a> for additional details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or ((list of (signed integer or string or absolute path)) or (signed integer or string or absolute path) convertible to it)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.environment._name_.override">
-  <h3 class="option-name">
-    <a href="#option-security.pam.environment._name_.override" class="option-anchor">security.pam.environment.&lt;name&gt;.override</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>The environment variables to be set, unset or modified by <a href="https://man.archlinux.org/man/pam_env.8" class="manpage-reference">pam_env(8)</a>. See
-<a href="https://man.archlinux.org/man/pam_env.conf.5" class="manpage-reference">pam_env.conf(5)</a> for additional details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or ((list of (signed integer or string or absolute path)) or (signed integer or string or absolute path) convertible to it)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.services">
-  <h3 class="option-name">
-    <a href="#option-security.pam.services" class="option-anchor">security.pam.services</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>This option has no description.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>attribute set of (submodule)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.services._name_.enable">
-  <h3 class="option-name">
-    <a href="#option-security.pam.services._name_.enable" class="option-anchor">security.pam.services.&lt;name&gt;.enable</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>This option has no description.</p>
+  <div class="option-description"><html><head></head><body><p>Whether this rule is added to the PAM service config file.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
@@ -1396,174 +1373,127 @@ implementation for additional details.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.pam.services._name_.name">
+<div class="option" id="option-security.pam.defaultRules.account._name_.args">
   <h3 class="option-name">
-    <a href="#option-security.pam.services._name_.name" class="option-anchor">security.pam.services.&lt;name&gt;.name</a>
+    <a href="#option-security.pam.defaultRules.account._name_.args" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.args</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>This option has no description.</p>
+  <div class="option-description"><html><head></head><body><p>Tokens that can be used to modify the specific behavior of the
+given PAM. Such arguments will be documented for each individual
+module. See <code>module-arguments</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
+details.</p>
+<p>Escaping rules for spaces and square brackets are automatically
+applied.</p>
+<p>These are rendered after the arguments generated from
+<code class="nixos-option">settings</code>. It's recommended to use the
+<code class="nixos-option">settings</code> option whenever possible so that arguments
+can be overridden.</p>
 </body></html></div>
   <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">‹name›</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.pam.services._name_.text">
+<div class="option" id="option-security.pam.defaultRules.account._name_.control">
   <h3 class="option-name">
-    <a href="#option-security.pam.services._name_.text" class="option-anchor">security.pam.services.&lt;name&gt;.text</a>
+    <a href="#option-security.pam.defaultRules.account._name_.control" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.control</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>This option has no description.</p>
+  <div class="option-description"><html><head></head><body><p>Indicates the behavior of the PAM-API should the module fail to
+succeed in its authentication task. See <code>control</code> in
+<a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for details.</p>
 </body></html></div>
   <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>strings concatenated with "\n"</code></dd>
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.pki.caBundle">
+<div class="option" id="option-security.pam.defaultRules.account._name_.modulePath">
   <h3 class="option-name">
-    <a href="#option-security.pki.caBundle" class="option-anchor">security.pki.caBundle</a>
+    <a href="#option-security.pam.defaultRules.account._name_.modulePath" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.modulePath</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-metadata"><span class="option-badge">read-only</span></div>
-  <div class="option-description"><html><head></head><body><p>(Read-only) the path to the final bundle of certificate authorities as a single file.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>absolute path</code></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/nixos/ca.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/nixos/ca.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pki.caCertificateBlacklist">
-  <h3 class="option-name">
-    <a href="#option-security.pki.caCertificateBlacklist" class="option-anchor">security.pki.caCertificateBlacklist</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>A list of blacklisted CA certificate names that won't be imported from
-the Mozilla Trust Store into
-<code class="file-path">/etc/ssl/certs/ca-certificates.crt</code>. Use the
-names from that file.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span><br>&nbsp;&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">WoSign</span><span style="color:rgb(152,195,121);">"</span><br>&nbsp;&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">WoSign&nbsp;China</span><span style="color:rgb(152,195,121);">"</span><br>&nbsp;&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">CA&nbsp;WoSign&nbsp;ECC&nbsp;Root</span><span style="color:rgb(152,195,121);">"</span><br>&nbsp;&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">Certification&nbsp;Authority&nbsp;of&nbsp;WoSign&nbsp;G2</span><span style="color:rgb(152,195,121);">"</span><br><span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/nixos/ca.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/nixos/ca.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pki.certificateFiles">
-  <h3 class="option-name">
-    <a href="#option-security.pki.certificateFiles" class="option-anchor">security.pki.certificateFiles</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>A list of files containing trusted root certificates in PEM
-format. These are concatenated to form
-<code class="file-path">/etc/ssl/certs/ca-certificates.crt</code>, which is
-used by many programs that use OpenSSL, such as
-<code class="command">curl</code> and <code class="command">git</code>.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>list of absolute path</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(232,102,113);">${</span><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">dn42-cacert</span><span style="color:rgb(232,102,113);">}</span><span style="color:rgb(152,195,121);">/etc/ssl/certs/dn42-ca.crt</span><span style="color:rgb(152,195,121);">"</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/nixos/ca.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/nixos/ca.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pki.certificates">
-  <h3 class="option-name">
-    <a href="#option-security.pki.certificates" class="option-anchor">security.pki.certificates</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>A list of trusted root certificates in PEM format.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(152,195,121);">''</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;NixOS.org</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;=========</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;-----BEGIN&nbsp;CERTIFICATE-----</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;MIIGUDCCBTigAwIBAgIDD8KWMA0GCSqGSIb3DQEBBQUAMIGMMQswCQYDVQQGEwJJ</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;TDEWMBQGA1UEChMNU3RhcnRDb20gTHRkLjErMCkGA1UECxMiU2VjdXJlIERpZ2l0</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;...</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;-----END&nbsp;CERTIFICATE-----</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;</span><span style="color:rgb(152,195,121);">''</span><br><span style="color:rgb(132,139,152);">]</span><br></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/nixos/ca.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/nixos/ca.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pki.useCompatibleBundle">
-  <h3 class="option-name">
-    <a href="#option-security.pki.useCompatibleBundle" class="option-anchor">security.pki.useCompatibleBundle</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Whether to enable usage of a compatibility bundle.</p>
-<p>Such a bundle consists exclusively of <code>BEGIN CERTIFICATE</code> and no <code>BEGIN TRUSTED CERTIFICATE</code>,
-which is an OpenSSL specific PEM format.</p>
-<p>It is known to be incompatible with certain software stacks.</p>
-<p>Nevertheless, enabling this will strip all additional trust rules provided by the
-certificates themselves. This can have security consequences depending on your usecases
-.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">true</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/nixos/ca.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/nixos/ca.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.wrapperDirSize">
-  <h3 class="option-name">
-    <a href="#option-security.wrapperDirSize" class="option-anchor">security.wrapperDirSize</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Size limit for the /run/wrappers tmpfs. Look at <a href="https://man.archlinux.org/man/mount.8" class="manpage-reference">mount(8)</a>, tmpfs size option,
-for the accepted syntax. WARNING: don't set to less than 64MB.</p>
+  <div class="option-description"><html><head></head><body><p>Either the full filename of the PAM to be used by the application
+(it begins with a '/'), or a relative pathname from the default
+module location. See <code>module-path</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
+details.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">50%</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">10G</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/wrappers" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/wrappers&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.wrappers">
+<div class="option" id="option-security.pam.defaultRules.account._name_.order">
   <h3 class="option-name">
-    <a href="#option-security.wrappers" class="option-anchor">security.wrappers</a>
+    <a href="#option-security.pam.defaultRules.account._name_.order" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.order</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>This option effectively allows adding setuid/setgid bits, capabilities,
-changing file ownership and permissions of a program without directly
-modifying it. This works by creating a wrapper program under the
-<code class="nixos-option">security.wrapperDir</code> directory, which is then added to
-the shell <code>PATH</code>.</p>
+  <div class="option-description"><html><head></head><body><p>Order of this rule in the service file. Rules are arranged in
+ascending order of this value.</p>
+<p>Two enabled rules of the same type in one service must not
+share an <code>order</code>; evaluation fails with an error naming both
+rules.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code>order</code> values for the built-in rules are subject to change.
+If you assign a constant value to this option, a system update
+could silently reorder your rule. You could be locked out of your
+system, or your system could be left wide open. When using this
+option, set it to a relative offset from another rule's <code>order</code>
+value:</p>
+<html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">foo</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">order</span>&nbsp;<span style="color:rgb(171,178,191);">=</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">unix</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">order</span>&nbsp;<span style="color:rgb(171,178,191);">+</span>&nbsp;<span style="color:rgb(209,154,102);">10</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre></body></html>
+<p>A relative offset can still collide if another rule moves to
+the same value; the resulting error tells you which rules to
+separate.</p>
+</div>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>signed integer</code></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-security.pam.defaultRules.account._name_.settings">
+  <h3 class="option-name">
+    <a href="#option-security.pam.defaultRules.account._name_.settings" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.settings</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Settings to add as <code>module-arguments</code>.</p>
+<p>Boolean values render just the key if true, and nothing if false.
+Null values are ignored.
+All other values are rendered as key-value pairs.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>attribute set of (null or boolean or string or signed integer or path in the Nix store)</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-security.pam.defaultRules.auth">
+  <h3 class="option-name">
+    <a href="#option-security.pam.defaultRules.auth" class="option-anchor">security.pam.defaultRules.auth</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>PAM <code>auth</code> rules shared by services that use the default rules.</p>
+<p>Attribute keys are the name of each rule.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>attribute set of (submodule)</code></dd>
@@ -1571,16 +1501,16 @@ the shell <code>PATH</code>.</p>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/wrappers" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/wrappers&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.wrappers._name_.enable">
+<div class="option" id="option-security.pam.defaultRules.auth._name_.enable">
   <h3 class="option-name">
-    <a href="#option-security.wrappers._name_.enable" class="option-anchor">security.wrappers.&lt;name&gt;.enable</a>
+    <a href="#option-security.pam.defaultRules.auth._name_.enable" class="option-anchor">security.pam.defaultRules.auth.&lt;name&gt;.enable</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Whether to enable the wrapper.</p>
+  <div class="option-description"><html><head></head><body><p>Whether this rule is added to the PAM service config file.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
@@ -1588,186 +1518,328 @@ the shell <code>PATH</code>.</p>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/wrappers" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/wrappers&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.wrappers._name_.capabilities">
+<div class="option" id="option-security.pam.defaultRules.auth._name_.args">
   <h3 class="option-name">
-    <a href="#option-security.wrappers._name_.capabilities" class="option-anchor">security.wrappers.&lt;name&gt;.capabilities</a>
+    <a href="#option-security.pam.defaultRules.auth._name_.args" class="option-anchor">security.pam.defaultRules.auth.&lt;name&gt;.args</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>A comma-separated list of capability clauses to be given to the
-wrapper program. The format for capability clauses is described in the
-“TEXTUAL REPRESENTATION” section of the <a href="https://man.archlinux.org/man/cap_from_text.3" class="manpage-reference">cap_from_text(3)</a>
-manual page. For a list of capabilities supported by the system, check
-the <a href="https://man.archlinux.org/man/capabilities.7" class="manpage-reference">capabilities(7)</a> manual page.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><code>cap_setpcap</code>, which is required for the wrapper
-program to be able to raise caps into the Ambient set is NOT raised
-to the Ambient set so that the real program cannot modify its own
-capabilities!! This may be too restrictive for cases in which the
-real program needs cap_setpcap but it at least leans on the side
-security paranoid vs. too relaxed.</p>
-</div>
+  <div class="option-description"><html><head></head><body><p>Tokens that can be used to modify the specific behavior of the
+given PAM. Such arguments will be documented for each individual
+module. See <code>module-arguments</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
+details.</p>
+<p>Escaping rules for spaces and square brackets are automatically
+applied.</p>
+<p>These are rendered after the arguments generated from
+<code class="nixos-option">settings</code>. It's recommended to use the
+<code class="nixos-option">settings</code> option whenever possible so that arguments
+can be overridden.</p>
 </body></html></div>
   <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>strings concatenated with ","</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/wrappers" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/wrappers&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.wrappers._name_.group">
+<div class="option" id="option-security.pam.defaultRules.auth._name_.control">
   <h3 class="option-name">
-    <a href="#option-security.wrappers._name_.group" class="option-anchor">security.wrappers.&lt;name&gt;.group</a>
+    <a href="#option-security.pam.defaultRules.auth._name_.control" class="option-anchor">security.pam.defaultRules.auth.&lt;name&gt;.control</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>The group of the wrapper program.</p>
+  <div class="option-description"><html><head></head><body><p>Indicates the behavior of the PAM-API should the module fail to
+succeed in its authentication task. See <code>control</code> in
+<a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for details.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/wrappers" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/wrappers&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.wrappers._name_.owner">
+<div class="option" id="option-security.pam.defaultRules.auth._name_.modulePath">
   <h3 class="option-name">
-    <a href="#option-security.wrappers._name_.owner" class="option-anchor">security.wrappers.&lt;name&gt;.owner</a>
+    <a href="#option-security.pam.defaultRules.auth._name_.modulePath" class="option-anchor">security.pam.defaultRules.auth.&lt;name&gt;.modulePath</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>The owner of the wrapper program.</p>
+  <div class="option-description"><html><head></head><body><p>Either the full filename of the PAM to be used by the application
+(it begins with a '/'), or a relative pathname from the default
+module location. See <code>module-path</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
+details.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/wrappers" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/wrappers&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.wrappers._name_.permissions">
+<div class="option" id="option-security.pam.defaultRules.auth._name_.order">
   <h3 class="option-name">
-    <a href="#option-security.wrappers._name_.permissions" class="option-anchor">security.wrappers.&lt;name&gt;.permissions</a>
+    <a href="#option-security.pam.defaultRules.auth._name_.order" class="option-anchor">security.pam.defaultRules.auth.&lt;name&gt;.order</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>The permissions of the wrapper program. The format is that of a
-symbolic or numeric file mode understood by <code class="command">chmod</code>.</p>
+  <div class="option-description"><html><head></head><body><p>Order of this rule in the service file. Rules are arranged in
+ascending order of this value.</p>
+<p>Two enabled rules of the same type in one service must not
+share an <code>order</code>; evaluation fails with an error naming both
+rules.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code>order</code> values for the built-in rules are subject to change.
+If you assign a constant value to this option, a system update
+could silently reorder your rule. You could be locked out of your
+system, or your system could be left wide open. When using this
+option, set it to a relative offset from another rule's <code>order</code>
+value:</p>
+<html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">foo</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">order</span>&nbsp;<span style="color:rgb(171,178,191);">=</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">unix</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">order</span>&nbsp;<span style="color:rgb(171,178,191);">+</span>&nbsp;<span style="color:rgb(209,154,102);">10</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre></body></html>
+<p>A relative offset can still collide if another rule moves to
+the same value; the resulting error tells you which rules to
+separate.</p>
+</div>
 </body></html></div>
   <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>file mode string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">u+rx,g+x,o+x</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">a+rx</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
+    <dt>Type</dt><dd class="option-value"><code>signed integer</code></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/wrappers" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/wrappers&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.wrappers._name_.program">
+<div class="option" id="option-security.pam.defaultRules.auth._name_.settings">
   <h3 class="option-name">
-    <a href="#option-security.wrappers._name_.program" class="option-anchor">security.wrappers.&lt;name&gt;.program</a>
+    <a href="#option-security.pam.defaultRules.auth._name_.settings" class="option-anchor">security.pam.defaultRules.auth.&lt;name&gt;.settings</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>The name of the wrapper program. Defaults to the attribute name.</p>
+  <div class="option-description"><html><head></head><body><p>Settings to add as <code>module-arguments</code>.</p>
+<p>Boolean values render just the key if true, and nothing if false.
+Null values are ignored.
+All other values are rendered as key-value pairs.</p>
 </body></html></div>
   <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">‹name›</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/wrappers" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/wrappers&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.wrappers._name_.setgid">
-  <h3 class="option-name">
-    <a href="#option-security.wrappers._name_.setgid" class="option-anchor">security.wrappers.&lt;name&gt;.setgid</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Whether to add the setgid bit the wrapper program.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+    <dt>Type</dt><dd class="option-value"><code>attribute set of (null or boolean or string or signed integer or path in the Nix store)</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/wrappers" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/wrappers&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.wrappers._name_.setuid">
+<div class="option" id="option-security.pam.defaultRules.password">
   <h3 class="option-name">
-    <a href="#option-security.wrappers._name_.setuid" class="option-anchor">security.wrappers.&lt;name&gt;.setuid</a>
+    <a href="#option-security.pam.defaultRules.password" class="option-anchor">security.pam.defaultRules.password</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Whether to add the setuid bit the wrapper program.</p>
+  <div class="option-description"><html><head></head><body><p>PAM <code>password</code> rules shared by services that use the default rules.</p>
+<p>Attribute keys are the name of each rule.</p>
 </body></html></div>
   <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+    <dt>Type</dt><dd class="option-value"><code>attribute set of (submodule)</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/wrappers" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/wrappers&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-security.wrappers._name_.source">
+<div class="option" id="option-security.pam.defaultRules.password._name_.enable">
   <h3 class="option-name">
-    <a href="#option-security.wrappers._name_.source" class="option-anchor">security.wrappers.&lt;name&gt;.source</a>
+    <a href="#option-security.pam.defaultRules.password._name_.enable" class="option-anchor">security.pam.defaultRules.password.&lt;name&gt;.enable</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>The absolute path to the program to be wrapped.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>absolute path</code></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/wrappers" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/wrappers&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.accounts-daemon.enable">
-  <h3 class="option-name">
-    <a href="#option-services.accounts-daemon.enable" class="option-anchor">services.accounts-daemon.enable</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Whether to enable <a href="https://www.freedesktop.org/wiki/Software/AccountsService">accountsservice</a> as a system service.</p>
+  <div class="option-description"><html><head></head><body><p>Whether this rule is added to the PAM service config file.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">true</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/accounts-daemon" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/accounts-daemon&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-services.accounts-daemon.package">
+<div class="option" id="option-security.pam.defaultRules.password._name_.args">
   <h3 class="option-name">
-    <a href="#option-services.accounts-daemon.package" class="option-anchor">services.accounts-daemon.package</a>
+    <a href="#option-security.pam.defaultRules.password._name_.args" class="option-anchor">security.pam.defaultRules.password.&lt;name&gt;.args</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>The package to use for <code>accountsservice</code>.</p>
+  <div class="option-description"><html><head></head><body><p>Tokens that can be used to modify the specific behavior of the
+given PAM. Such arguments will be documented for each individual
+module. See <code>module-arguments</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
+details.</p>
+<p>Escaping rules for spaces and square brackets are automatically
+applied.</p>
+<p>These are rendered after the arguments generated from
+<code class="nixos-option">settings</code>. It's recommended to use the
+<code class="nixos-option">settings</code> option whenever possible so that arguments
+can be overridden.</p>
 </body></html></div>
   <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>package</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">accountsservice</span></code></pre></body></html>
+    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/accounts-daemon" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/accounts-daemon&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-security.pam.defaultRules.password._name_.control">
+  <h3 class="option-name">
+    <a href="#option-security.pam.defaultRules.password._name_.control" class="option-anchor">security.pam.defaultRules.password.&lt;name&gt;.control</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Indicates the behavior of the PAM-API should the module fail to
+succeed in its authentication task. See <code>control</code> in
+<a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for details.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-security.pam.defaultRules.password._name_.modulePath">
+  <h3 class="option-name">
+    <a href="#option-security.pam.defaultRules.password._name_.modulePath" class="option-anchor">security.pam.defaultRules.password.&lt;name&gt;.modulePath</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Either the full filename of the PAM to be used by the application
+(it begins with a '/'), or a relative pathname from the default
+module location. See <code>module-path</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
+details.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-security.pam.defaultRules.password._name_.order">
+  <h3 class="option-name">
+    <a href="#option-security.pam.defaultRules.password._name_.order" class="option-anchor">security.pam.defaultRules.password.&lt;name&gt;.order</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Order of this rule in the service file. Rules are arranged in
+ascending order of this value.</p>
+<p>Two enabled rules of the same type in one service must not
+share an <code>order</code>; evaluation fails with an error naming both
+rules.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code>order</code> values for the built-in rules are subject to change.
+If you assign a constant value to this option, a system update
+could silently reorder your rule. You could be locked out of your
+system, or your system could be left wide open. When using this
+option, set it to a relative offset from another rule's <code>order</code>
+value:</p>
+<html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">foo</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">order</span>&nbsp;<span style="color:rgb(171,178,191);">=</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">unix</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">order</span>&nbsp;<span style="color:rgb(171,178,191);">+</span>&nbsp;<span style="color:rgb(209,154,102);">10</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre></body></html>
+<p>A relative offset can still collide if another rule moves to
+the same value; the resulting error tells you which rules to
+separate.</p>
+</div>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>signed integer</code></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-security.pam.defaultRules.password._name_.settings">
+  <h3 class="option-name">
+    <a href="#option-security.pam.defaultRules.password._name_.settings" class="option-anchor">security.pam.defaultRules.password.&lt;name&gt;.settings</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Settings to add as <code>module-arguments</code>.</p>
+<p>Boolean values render just the key if true, and nothing if false.
+Null values are ignored.
+All other values are rendered as key-value pairs.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>attribute set of (null or boolean or string or signed integer or path in the Nix store)</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-security.pam.defaultRules.session">
+  <h3 class="option-name">
+    <a href="#option-security.pam.defaultRules.session" class="option-anchor">security.pam.defaultRules.session</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>PAM <code>session</code> rules shared by services that use the default rules.</p>
+<p>Attribute keys are the name of each rule.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>attribute set of (submodule)</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-security.pam.defaultRules.session._name_.enable">
+  <h3 class="option-name">
+    <a href="#option-security.pam.defaultRules.session._name_.enable" class="option-anchor">security.pam.defaultRules.session.&lt;name&gt;.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether this rule is added to the PAM service config file.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">true</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-security.pam.defaultRules.session._name_.args">
+  <h3 class="option-name">
+    <a href="#option-security.pam.defaultRules.session._name_.args" class="option-anchor">security.pam.defaultRules.session.&lt;name&gt;.args</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Tokens that can be used to modify the specific behavior of the
+given PAM. Such arguments will be documented for each individual
+module. See <code>module-arguments</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
+details.</p>
+<p>Escaping rules for spaces and square brackets are automatically
+applied.</p>
+<p>These are rendered after the arguments generated from
+<code class="nixos-option">settings</code>. It's recommended to use the
+<code class="nixos-option">settings</code> option whenever possible so that arguments
+can be overridden.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
   </dl>
 </div>
