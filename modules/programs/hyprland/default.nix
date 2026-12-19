@@ -17,27 +17,19 @@ let
     Keywords=tiling;wayland;compositor;
   '';
 
-  # gardendevd needs libudev-garden; mdevd/keventd need libudev-zero
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
-
+  udev = config.providers.devices.libudev.package;
   libinput = pkgs.libinput.override (
-    lib.optionalAttrs (udevApi != null) {
-      udev = udevApi;
+    lib.optionalAttrs (udev != null) {
+      inherit udev;
       wacomSupport = false;
     }
   );
 
   aquamarine = pkgs.aquamarine.override (
-    lib.optionalAttrs (udevApi != null) {
+    lib.optionalAttrs (udev != null) {
       inherit libinput;
 
-      udev = udevApi;
+      inherit udev;
     }
   );
 in
@@ -56,7 +48,7 @@ in
       default = pkgs.hyprland.override {
         inherit aquamarine libinput;
         # since we're recompiling go ahead and disable systemd
-        ${if udevApi != null then "withSystemd" else null} = false;
+        ${if udev != null then "withSystemd" else null} = false;
       };
       defaultText = lib.literalExpression "pkgs.hyprland";
       description = ''

@@ -72,20 +72,6 @@ in
         Path of the image, relative to `$out` in `system.build.image`.
       '';
     };
-
-    deviceManagers = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [
-        "mdevd"
-        "gardendevd"
-        "udev"
-        "keventd"
-      ];
-      internal = true;
-      description = ''
-        Device managers that create /dev/disk/by-label for image block devices.
-      '';
-    };
   };
 
   options.system.build.images = lib.mkOption {

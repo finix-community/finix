@@ -31,13 +31,23 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.dhcpcd.override {
-        withUdev = config.services.udev.enable;
-      };
-      defaultText = lib.literalExpression ''
-        pkgs.dhcpcd.override {
-          withUdev = config.services.udev.enable;
+      default = pkgs.dhcpcd.override (
+        {
+          withUdev = config.providers.devices.supportedFeatures.database;
         }
+        // lib.optionalAttrs (config.providers.devices.libudev.package != null) {
+          udev = config.providers.devices.libudev.package;
+        }
+      );
+      defaultText = lib.literalExpression ''
+        pkgs.dhcpcd.override (
+          {
+            withUdev = config.providers.devices.supportedFeatures.database;
+          }
+          // lib.optionalAttrs (config.providers.devices.libudev.package != null) {
+            udev = config.providers.devices.libudev.package;
+          }
+        )
       '';
       description = ''
         The package to use for `dhcpcd`.

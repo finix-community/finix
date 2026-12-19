@@ -85,10 +85,10 @@ in
     };
 
     services.dbus.packages = lib.mkIf cfg.pd.enable [ cfg.pd.package ];
-    services.udev.packages = [ cfg.package ];
+    providers.devices.udev.packages = [ cfg.package ];
 
     # TODO: revisit rules... compare with udev
-    services.mdevd.hotplugRules = ''
+    providers.devices.mdev.rules = ''
       # handle change of power source ac/bat
       -SUBSYSTEM=power_supply;.* root:root 0600 &${tlpExe} auto
 

@@ -118,18 +118,11 @@ let
         fi
       '';
 
-  initrdUdevRules = pkgs.runCommand "initrd-udev-rules" { } ''
-    mkdir -p $out/etc/udev/rules.d
-    for f in 60-cdrom_id 60-persistent-storage 75-net-description 80-drivers; do # 80-net-setup-link; do
-      cp ${pkgs.eudev}/var/lib/udev/rules.d/$f.rules $out/etc/udev/rules.d
-    done
-  '';
-
   udevRulesEarly = udevRulesFor {
     name = "udev-rules";
-    udevPackages = [ initrdUdevRules ];
-    binPackages = [ initrdUdevRules ];
-    udev = pkgs.eudev;
+    udevPackages = config.providers.devices.initrd.udev.packages;
+    binPackages = config.providers.devices.initrd.udev.packages;
+    udev = config.services.udev.package;
 
     inherit udevPath;
   };
@@ -139,7 +132,7 @@ let
       {
         preferLocalBuild = true;
         allowSubstitutes = false;
-        packages = lib.unique (map toString ([ cfg.package ] ++ cfg.packages));
+        packages = lib.unique (map toString ([ cfg.package ] ++ config.providers.devices.udev.packages));
       }
       ''
         mkdir -p etc/udev/hwdb.d
@@ -159,6 +152,12 @@ let
       '';
 in
 {
+  disabledModules = [ ./default-import-shim.nix ];
+
+  imports = [
+    ./providers.devices.nix
+  ];
+
   options.services.udev = {
     enable = lib.mkOption {
       type = lib.types.bool;
@@ -185,19 +184,6 @@ in
       '';
     };
 
-    packages = lib.mkOption {
-      type = with lib.types; listOf path;
-      default = [ ];
-      description = ''
-        List of packages containing {command}`udev` rules.
-        All files found in
-        {file}`«pkg»/etc/udev/rules.d` and
-        {file}`«pkg»/lib/udev/rules.d`
-        will be included.
-      '';
-      apply = map lib.getBin;
-    };
-
     path = lib.mkOption {
       type = with lib.types; listOf path;
       default = [ ];
@@ -219,7 +205,7 @@ in
       }
     ];
 
-    # services.udev.packages = [ extraUdevRules extraHwdbFile ];
+    # providers.devices.udev.packages = [ extraUdevRules extraHwdbFile ];
     services.udev.path = [
       config.programs.coreutils.package
       pkgs.gnused
@@ -276,11 +262,13 @@ in
         };
       };
 
-    environment.etc."udev/hwdb.bin" = lib.mkIf (cfg.packages != [ ]) { source = hwdbBin; };
+    environment.etc."udev/hwdb.bin" = lib.mkIf (config.providers.devices.udev.packages != [ ]) {
+      source = hwdbBin;
+    };
     environment.etc."udev/rules.d".source = udevRulesFor {
       name = "udev-rules";
-      udevPackages = [ cfg.package ] ++ cfg.packages;
-      binPackages = [ cfg.package ] ++ cfg.packages;
+      udevPackages = [ cfg.package ] ++ config.providers.devices.udev.packages;
+      binPackages = [ cfg.package ] ++ config.providers.devices.udev.packages;
       udev = cfg.package;
 
       inherit udevPath;
@@ -330,8 +318,10 @@ in
           target = "/etc/udev/rules.d";
           source = udevRulesEarly;
         }
-        { source = "${pkgs.eudev}/lib/udev"; }
+        { source = "${config.services.udev.package}/lib/udev"; }
       ];
     };
+
+    providers.devices.backend = "udev";
   };
 }

@@ -40,7 +40,7 @@ in
   config = lib.mkIf cfg.enable {
     boot.kernelModules = [ "uinput" ];
 
-    services.udev.packages = lib.singleton (
+    providers.devices.udev.packages = lib.singleton (
       pkgs.writeTextFile {
         name = "uinput-udev-rules";
         text = ''
@@ -50,7 +50,7 @@ in
       }
     );
 
-    services.mdevd.hotplugRules = lib.mkBefore ''
+    providers.devices.mdev.rules = lib.mkBefore ''
       -SUBSYSTEM=misc;uinput root:${cfg.group} 0660
     '';
 

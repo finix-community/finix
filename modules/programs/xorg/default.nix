@@ -8,20 +8,12 @@
 let
   cfg = config.programs.xorg;
 
-  # gardendevd needs libudev-garden; mdevd/keventd need libudev-zero
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
-
+  udev = config.providers.devices.libudev.package;
   xf86-input-libinput' = pkgs.xf86-input-libinput.override {
     xorg-server = cfg.package;
     libinput = pkgs.libinput.override (
-      lib.optionalAttrs (udevApi != null) {
-        udev = udevApi;
+      lib.optionalAttrs (udev != null) {
+        inherit udev;
         wacomSupport = false;
       }
     );
@@ -45,8 +37,8 @@ in
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.xorg-server.override (
-        lib.optionalAttrs (udevApi != null) {
-          udev = udevApi;
+        lib.optionalAttrs (udev != null) {
+          inherit udev;
         }
       );
       defaultText = lib.literalExpression "pkgs.xorg-server";
@@ -125,8 +117,15 @@ in
       xf86-input-libinput'
     ];
 
-    # allows hotplugging in xserver with mdevd
-    services.mdevd.nlgroups = 4;
+    warnings =
+      lib.optionals
+        ((config.services.mdevd.enable or false) && (config.services.mdevd.nlgroups or null) != 4)
+        [
+          ''
+            xorg module no longer automatically sets `services.mdevd.nlgroups = 4`.
+            Set it manually to enable hotplugging in xserver.
+          ''
+        ];
 
     environment.pathsToLink = [
       "/share/X11"

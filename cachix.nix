@@ -18,11 +18,14 @@ let
       wireplumber
       xorg
       xinit
+      plymouth
 
       flatpak
       gvfs
       polkit
       sessiond-uaccess
+      mdevd
+      gardendevd
     ];
 
     specialisation.libudev-zero = {

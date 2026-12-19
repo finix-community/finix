@@ -45,7 +45,7 @@ in
 
     services.dbus.enable = true;
     services.dbus.packages = [ cfg.package ];
-    services.udev.packages = [ cfg.package ];
+    providers.devices.udev.packages = [ cfg.package ];
 
     finit.services.upower = {
       description = "daemon for power management";

@@ -8,15 +8,7 @@
 let
   cfg = config.programs.cosmic-greeter;
   inherit (lib) types;
-
-  # gardendevd needs libudev-garden; mdevd/keventd need libudev-zero
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
+  udev = config.providers.devices.libudev.package;
 in
 {
   imports = [
@@ -37,12 +29,12 @@ in
     package = lib.mkOption {
       type = types.package;
       default = pkgs.cosmic-greeter.override (
-        lib.optionalAttrs (udevApi != null) {
+        lib.optionalAttrs (udev != null) {
           withLogind = config.services.elogind.enable;
           withSystemd = false;
-          udev = udevApi;
+          inherit udev;
           libinput = pkgs.libinput.override {
-            udev = udevApi;
+            inherit udev;
             wacomSupport = false;
           };
         }

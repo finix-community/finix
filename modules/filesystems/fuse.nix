@@ -54,7 +54,7 @@ in
         fusermount3 = mkSetuidRoot "${pkgs.fuse3}/bin/fusermount3";
       };
 
-    services.mdevd.hotplugRules = ''
+    providers.devices.mdev.rules = ''
       fuse 0:0 666
     '';
   };

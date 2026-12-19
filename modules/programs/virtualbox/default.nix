@@ -62,7 +62,7 @@ in
 
     environment.systemPackages = [ cfg.package ];
 
-    services.mdevd.hotplugRules = lib.mkMerge [
+    providers.devices.mdev.rules = lib.mkMerge [
       # fallthrough rules at the top
       (lib.mkBefore ''
         -SUBSYSTEM=usb;DEVTYPE=usb_device;.* root:root 0600 +${devVBoxScript} add $MAJOR $MINOR /sys$DEVPATH
@@ -76,7 +76,7 @@ in
       ''
     ];
 
-    services.udev.packages = [
+    providers.devices.udev.packages = [
       (pkgs.writeTextDir "/etc/udev/rules.d/virtualbox.rules" ''
         SUBSYSTEM=="usb_device", ACTION=="add", RUN+="${cfg.package}/libexec/virtualbox/VBoxCreateUSBNode.sh $major $minor $attr{bDeviceClass}"
         SUBSYSTEM=="usb", ACTION=="add", ENV{DEVTYPE}=="usb_device", RUN+="${cfg.package}/libexec/virtualbox/VBoxCreateUSBNode.sh $major $minor $attr{bDeviceClass}"
