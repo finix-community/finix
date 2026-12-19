@@ -1,3 +1,20 @@
+<div class="option" id="option-services.elogind.debug">
+  <h3 class="option-name">
+    <a href="#option-services.elogind.debug" class="option-anchor">services.elogind.debug</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable debug logging.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/elogind" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/elogind&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-services.elogind.settings.Login">
   <h3 class="option-name">
     <a href="#option-services.elogind.settings.Login" class="option-anchor">services.elogind.settings.Login</a>
@@ -1800,23 +1817,6 @@ ensuring the user exists before the <code>mariadb</code> service starts.</p>
     <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
 </body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/mdevd" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/mdevd&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.mdevd.hotplugRules">
-  <h3 class="option-name">
-    <a href="#option-services.mdevd.hotplugRules" class="option-anchor">services.mdevd.hotplugRules</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Mdevd rules for hotplug events.
-These rules are active after the initial <code>mdevd</code> daemon
-has coldbooted with the <code>services.mdevd.coldplug</code> rules.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>strings concatenated with "\n"</code></dd>
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/mdevd" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/mdevd&gt;</a></code></dd>

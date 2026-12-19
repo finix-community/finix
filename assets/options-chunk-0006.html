@@ -1,3 +1,20 @@
+<div class="option" id="option-hardware.nvidia.videoAcceleration">
+  <h3 class="option-name">
+    <a href="#option-hardware.nvidia.videoAcceleration" class="option-anchor">hardware.nvidia.videoAcceleration</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable video acceleration (VA-API).</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">true</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/hardware/video/nvidia.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/hardware/video/nvidia.nix&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-hardware.uinput.enable">
   <h3 class="option-name">
     <a href="#option-hardware.uinput.enable" class="option-anchor">hardware.uinput.enable</a>
@@ -1783,24 +1800,6 @@ and <code class="nixos-option">programs.limine.secureBoot.autoEnrollKeys</code> 
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>package</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">sbctl</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/limine" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/limine&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-programs.limine.settings">
-  <h3 class="option-name">
-    <a href="#option-programs.limine.settings" class="option-anchor">programs.limine.settings</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p><code>limine</code> configuration. See <a href="https://github.com/Limine-Bootloader/Limine/blob/v12.x/CONFIG.md">upstream documentation</a>
-for additional details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>open submodule of attribute set of (atom (null, bool, int, float or string))</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">

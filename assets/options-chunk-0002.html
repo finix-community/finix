@@ -1198,6 +1198,27 @@ Setting this option wires the hook into the <code>script</code> <code>providers.
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/bootloader" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/bootloader&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-boot.nixStoreMountOpts">
+  <h3 class="option-name">
+    <a href="#option-boot.nixStoreMountOpts" class="option-anchor">boot.nixStoreMountOpts</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Defines the mount options used on a bind mount for <code class="file-path">/nix/store</code>.
+This affects the whole system except the nix store daemon, which will undo the bind mount.</p>
+<p><code>ro</code> enforces immutability of the Nix store.
+The store daemon should already not put device mappers or suid binaries in the store,
+meaning <code>nosuid</code> and <code>nodev</code> enforce what should already be the case.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of non-empty string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span><br>&nbsp;&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">ro</span><span style="color:rgb(152,195,121);">"</span><br>&nbsp;&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">nosuid</span><span style="color:rgb(152,195,121);">"</span><br>&nbsp;&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">nodev</span><span style="color:rgb(152,195,121);">"</span><br><span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/boot" target="_blank" rel="noopener noreferrer">&lt;finix/modules/boot&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-boot.resumeDevice">
   <h3 class="option-name">
     <a href="#option-boot.resumeDevice" class="option-anchor">boot.resumeDevice</a>
@@ -1740,22 +1761,5 @@ Setting this option wires the hook into the <code>script</code> <code>providers.
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/xfs.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/xfs.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-boot.supportedFilesystems.zfs.enable">
-  <h3 class="option-name">
-    <a href="#option-boot.supportedFilesystems.zfs.enable" class="option-anchor">boot.supportedFilesystems.zfs.enable</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Whether to enable support for the <code>zfs</code> filesystem.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/filesystems/zfs.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/filesystems/zfs.nix&gt;</a></code></dd>
   </dl>
 </div>
