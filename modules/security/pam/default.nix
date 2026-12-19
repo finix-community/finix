@@ -369,6 +369,25 @@ in
       "d /var/lib/lastlog 0755 - - -"
     ];
 
+    assertions = lib.mapAttrsToList (
+      name: service:
+      let
+        ruleLines = lib.filter (line: line != "" && !lib.hasPrefix "#" line) (
+          map lib.trim (lib.splitString "\n" service.text)
+        );
+      in
+      {
+        assertion = ruleLines != [ ];
+        message = ''
+          security.pam.services.${name} has no PAM rules, so /etc/pam.d/${name}
+          would be empty and every request to this service would fail.
+          Set `security.pam.services.${name}.rules` (e.g. to
+          `config.security.pam.defaultRules`) or `security.pam.services.${name}.text`,
+          or disable the service with `security.pam.services.${name}.enable = false`.
+        '';
+      }
+    ) (lib.filterAttrs (_: service: service.enable) config.security.pam.services);
+
     environment.etc =
       let
         etcTree = lib.mapAttrs' (
