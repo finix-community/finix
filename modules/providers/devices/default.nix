@@ -11,6 +11,14 @@ in
       [ "services" "udev" "packages" ]
       [ "providers" "devices" "udev" "packages" ]
     )
+    (lib.mkRenamedOptionModule
+      [ "services" "mdevd" "hotplugRules" ]
+      [ "providers" "devices" "mdev" "rules" ]
+    )
+    (lib.mkRenamedOptionModule
+      [ "services" "mdevd" "coldplugRules" ]
+      [ "providers" "devices" "initrd" "mdev" "rules" ]
+    )
   ];
 
   options.providers.devices = {

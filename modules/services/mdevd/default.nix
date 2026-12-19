@@ -55,37 +55,9 @@ in
         :::
       '';
     };
-
-    # Old names, kept only so that setting them fails with a helpful assertion.
-    hotplugRules = lib.mkOption {
-      type = lib.types.nullOr lib.types.lines;
-      default = null;
-      visible = false;
-    };
-
-    coldplugRules = lib.mkOption {
-      type = lib.types.nullOr lib.types.lines;
-      default = null;
-      visible = false;
-    };
   };
 
   config = mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = cfg.hotplugRules == null;
-        message = ''
-          The option `services.mdevd.hotplugRules` has been moved to `providers.devices.mdev.rules`.
-        '';
-      }
-      {
-        assertion = cfg.coldplugRules == null;
-        message = ''
-          The option `services.mdevd.coldplugRules` has been moved to `providers.devices.initrd.mdev.rules`.
-        '';
-      }
-    ];
-
     environment.etc."mdev.conf".text = config.providers.devices.mdev.rules;
 
     finit.services.mdevd = {
