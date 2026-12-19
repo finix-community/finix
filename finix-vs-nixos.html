@@ -148,12 +148,8 @@ shadow
 <h4 id="modules-services"><code>modules/services</code></h4>
 <pre><code>dbus
 elogind
-gardendevd
-keventd
-mdevd
 seatd
 sessiond
-udev
 </code></pre>
 <h2 id="providers"><code>providers</code></h2>
 <p>This section is a brief introduction into the <code>providers</code> abstraction, a simple implementation of an idea proposed by <a href="https://github.com/ibizaman">@ibizaman</a> for decoupling modules.</p>
@@ -169,7 +165,7 @@ udev
 <p>On evaluation, the scheduler provider will execute logic that generates a configuration file for each of the three mentioned schedulers, provided that a user has a scheduler service enabled with the following:</p>
 <pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(232,102,113);">modules</span><span style="color:rgb(132,139,152);">,</span>&nbsp;<span style="color:rgb(232,102,113);">config</span><span style="color:rgb(132,139,152);">,</span>&nbsp;<span style="color:rgb(232,102,113);">...</span>&nbsp;<span style="color:rgb(132,139,152);">}</span><span style="color:rgb(132,139,152);">:</span><br><span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">imports</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(171,178,191);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">anacron</span>&nbsp;<span style="color:rgb(132,139,152);">]</span><span style="color:rgb(132,139,152);">;</span><br><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">anacron</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">enable</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(209,154,102);">true</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre>
 <p>If a user does not have a scheduler service enabled, any scheduled task defined with <code>providers.scheduler.tasks</code> will simply be ignored.</p>
-<p>Currently, there are provider abstractions for privilege escalation (<code>providers.privileges</code>), firewalls (<code>providers.firewall</code>), bootloaders (<code>providers.bootloader</code>), and resume-and-suspend functionality (<code>providers.resume-and-suspend</code>). See the providers section of <a href="./configuring.html">Configuring</a> for more details.</p>
+<p>Currently, there are provider abstractions for privilege escalation (<code>providers.privileges</code>), firewalls (<code>providers.firewall</code>), bootloaders (<code>providers.bootloader</code>), device managers (<code>providers.devices</code>), and resume-and-suspend functionality (<code>providers.resume-and-suspend</code>). See the providers section of <a href="./configuring.html">Configuring</a> for more details.</p>
 <h2 id="hackability">Hackability</h2>
 <p>Finix features a far leaner module set than NixOS, which is partially due to its age in comparison to NixOS. However, the modules that do exist are written to be as unopinionated and decoupled from one another as possible. Because of this, finix is an excellent way for users and developers to experiment with far more aspects of their system then they would be able to with NixOS without worrying about unexpected breakage. Many finix users have been able to successfully experiment with finix with the following results:</p>
 <ul>

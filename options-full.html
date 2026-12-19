@@ -7868,6 +7868,92 @@
   
   <li>
     <details class="toc-category">
+      <summary title="providers.devices">
+        <span>providers.devices</span>
+        <span class="toc-count">9</span>
+      </summary>
+      <ul>
+        
+
+        
+        <li>
+          <a href='#option-providers.devices.backend' title="providers.devices.backend">
+            backend
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-providers.devices.family' title="providers.devices.family">
+            family
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-providers.devices.initrd.mdev.rules' title="providers.devices.initrd.mdev.rules">
+            initrd.mdev.rules
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-providers.devices.initrd.udev.packages' title="providers.devices.initrd.udev.packages">
+            initrd.udev.packages
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-providers.devices.libudev.package' title="providers.devices.libudev.package">
+            libudev.package
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-providers.devices.mdev.rules' title="providers.devices.mdev.rules">
+            mdev.rules
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-providers.devices.settled' title="providers.devices.settled">
+            settled
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-providers.devices.supportedFeatures.database' title="providers.devices.supportedFeatures.database">
+            supportedFeatures.database
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-providers.devices.udev.packages' title="providers.devices.udev.packages">
+            udev.packages
+            
+            
+          </a>
+        </li>
+        
+      </ul>
+    </details>
+  </li>
+  
+  <li>
+    <details class="toc-category">
       <summary title="providers.firewall">
         <span>providers.firewall</span>
         <span class="toc-count">10</span>
@@ -10628,19 +10714,11 @@
     <details class="toc-category">
       <summary title="services.mdevd">
         <span>services.mdevd</span>
-        <span class="toc-count">6</span>
+        <span class="toc-count">4</span>
       </summary>
       <ul>
         
 
-        
-        <li>
-          <a href='#option-services.mdevd.coldplugRules' title="services.mdevd.coldplugRules">
-            coldplugRules
-            
-            
-          </a>
-        </li>
         
         <li>
           <a href='#option-services.mdevd.debug' title="services.mdevd.debug">
@@ -10653,14 +10731,6 @@
         <li>
           <a href='#option-services.mdevd.enable' title="services.mdevd.enable">
             enable
-            
-            
-          </a>
-        </li>
-        
-        <li>
-          <a href='#option-services.mdevd.hotplugRules' title="services.mdevd.hotplugRules">
-            hotplugRules
             
             
           </a>
@@ -12534,7 +12604,7 @@
     <details class="toc-category">
       <summary title="services.udev">
         <span>services.udev</span>
-        <span class="toc-count">5</span>
+        <span class="toc-count">4</span>
       </summary>
       <ul>
         
@@ -12559,14 +12629,6 @@
         <li>
           <a href='#option-services.udev.package' title="services.udev.package">
             package
-            
-            
-          </a>
-        </li>
-        
-        <li>
-          <a href='#option-services.udev.packages' title="services.udev.packages">
-            packages
             
             
           </a>
@@ -25722,7 +25784,7 @@ accidentally on a wrong machine.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>package</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">brightnessctl</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(97,175,239);">override</span>&nbsp;<span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">logindSupport</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">elogind</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">enable</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">udevSupport</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">udev</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">enable</span><span style="color:rgb(132,139,152);">;</span><br><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">systemdLibs</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">elogind</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">package</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre></body></html>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">brightnessctl</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(97,175,239);">override</span>&nbsp;<span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">logindSupport</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">elogind</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">enable</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">udevSupport</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">providers</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">devices</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">family</span>&nbsp;<span style="color:rgb(171,178,191);">==</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">udev</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">systemdLibs</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">elogind</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">package</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
@@ -29392,6 +29454,165 @@ configuration. Card-specific drivers that need explicit configuration
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/bootloader" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/bootloader&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-providers.devices.backend">
+  <h3 class="option-name">
+    <a href="#option-providers.devices.backend" class="option-anchor">providers.devices.backend</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The selected module which should implement functionality for the <code class="nixos-option">providers.devices</code> contract.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>one of "udev", "mdevd", "keventd", "gardendevd", "none"</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">none</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/udev/providers.devices.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/udev/providers.devices.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-providers.devices.family">
+  <h3 class="option-name">
+    <a href="#option-providers.devices.family" class="option-anchor">providers.devices.family</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Rule format for backend, or <code>null</code> if no backend is enabled.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or one of "mdev", "udev"</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/devices" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/devices&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-providers.devices.initrd.mdev.rules">
+  <h3 class="option-name">
+    <a href="#option-providers.devices.initrd.mdev.rules" class="option-anchor">providers.devices.initrd.mdev.rules</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Rules in <code>mdev</code> format for the initramfs, used by backends with
+<a class="option-reference" href="options.html#option-providers.devices.family"><code class="nixos-option">providers.devices.family</code></a> set to <code>mdev</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>strings concatenated with "\n"</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/devices" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/devices&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-providers.devices.initrd.udev.packages">
+  <h3 class="option-name">
+    <a href="#option-providers.devices.initrd.udev.packages" class="option-anchor">providers.devices.initrd.udev.packages</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>List of packages containing <code class="command">udev</code> rules to include in the initramfs.
+All files found in <code class="file-path">«pkg»/etc/udev/rules.d</code>nd <code class="file-path">«pkg»/lib/udev/rules.d</code>ill be included
+for backends with <a class="option-reference" href="options.html#option-providers.devices.family"><code class="nixos-option">providers.devices.family</code></a> set to <code>udev</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of absolute path</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/devices" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/devices&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-providers.devices.libudev.package">
+  <h3 class="option-name">
+    <a href="#option-providers.devices.libudev.package" class="option-anchor">providers.devices.libudev.package</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The package to use for <code>libudev</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or package</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/devices" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/devices&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-providers.devices.mdev.rules">
+  <h3 class="option-name">
+    <a href="#option-providers.devices.mdev.rules" class="option-anchor">providers.devices.mdev.rules</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Rules in <code>mdev</code> format for backends with <a class="option-reference" href="options.html#option-providers.devices.family"><code class="nixos-option">providers.devices.family</code></a> set to <code>mdev</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>strings concatenated with "\n"</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/devices" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/devices&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-providers.devices.settled">
+  <h3 class="option-name">
+    <a href="#option-providers.devices.settled" class="option-anchor">providers.devices.settled</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Finit condition(s) that become true once the device manager has finished processing the initial devices.
+Services that rely on device nodes existing wait on these.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>(list of string) or string convertible to it</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/devices" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/devices&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-providers.devices.supportedFeatures.database">
+  <h3 class="option-name">
+    <a href="#option-providers.devices.supportedFeatures.database" class="option-anchor">providers.devices.supportedFeatures.database</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether the <code>libudev</code> implementation exposes device properties assigned by rules.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/devices" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/devices&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-providers.devices.udev.packages">
+  <h3 class="option-name">
+    <a href="#option-providers.devices.udev.packages" class="option-anchor">providers.devices.udev.packages</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>List of packages containing <code class="command">udev</code> rules.
+All files found in <code class="file-path">«pkg»/etc/udev/rules.d</code>nd <code class="file-path">«pkg»/lib/udev/rules.d</code>ill be included
+for backends with <a class="option-reference" href="options.html#option-providers.devices.family"><code class="nixos-option">providers.devices.family</code></a> set to <code>udev</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of absolute path</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/devices" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/devices&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-providers.firewall.allowPing">
   <h3 class="option-name">
     <a href="#option-providers.firewall.allowPing" class="option-anchor">providers.firewall.allowPing</a>
@@ -31628,7 +31849,7 @@ will be included into their respective DBus configuration paths:
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>package</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">dhcpcd</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(97,175,239);">override</span>&nbsp;<span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">withUdev</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">udev</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">enable</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre></body></html>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">dhcpcd</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(97,175,239);">override</span>&nbsp;<span style="color:rgb(132,139,152);">(</span><br>&nbsp;&nbsp;<span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(86,182,194);">withUdev</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">providers</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">devices</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">supportedFeatures</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">database</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(132,139,152);">}</span><br>&nbsp;&nbsp;<span style="color:rgb(171,178,191);">//</span>&nbsp;<span style="color:rgb(171,178,191);">lib</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(97,175,239);">optionalAttrs</span>&nbsp;<span style="color:rgb(132,139,152);">(</span><span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">providers</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">devices</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">libudev</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">package</span>&nbsp;<span style="color:rgb(171,178,191);">!=</span>&nbsp;<span style="color:rgb(209,154,102);">null</span><span style="color:rgb(132,139,152);">)</span>&nbsp;<span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(86,182,194);">udev</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">providers</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">devices</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">libudev</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">package</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(132,139,152);">}</span><br><span style="color:rgb(132,139,152);">)</span><br></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
@@ -34281,21 +34502,6 @@ ensuring the user exists before the <code>mariadb</code> service starts.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/mdevd" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/mdevd&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-services.mdevd.coldplugRules">
-  <h3 class="option-name">
-    <a href="#option-services.mdevd.coldplugRules" class="option-anchor">services.mdevd.coldplugRules</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Mdeved rules for coldplug events during the initramfs stage of booting.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>strings concatenated with "\n"</code></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/mdevd" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/mdevd&gt;</a></code></dd>
-  </dl>
-</div>
 <div class="option" id="option-services.mdevd.debug">
   <h3 class="option-name">
     <a href="#option-services.mdevd.debug" class="option-anchor">services.mdevd.debug</a>
@@ -34308,23 +34514,6 @@ ensuring the user exists before the <code>mariadb</code> service starts.</p>
     <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
 </body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/mdevd" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/mdevd&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.mdevd.hotplugRules">
-  <h3 class="option-name">
-    <a href="#option-services.mdevd.hotplugRules" class="option-anchor">services.mdevd.hotplugRules</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Mdevd rules for hotplug events.
-These rules are active after the initial <code>mdevd</code> daemon
-has coldbooted with the <code>services.mdevd.coldplug</code> rules.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>strings concatenated with "\n"</code></dd>
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/mdevd" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/mdevd&gt;</a></code></dd>
@@ -37661,26 +37850,6 @@ for additional details.</p>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>package</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">eudev</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/udev" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/udev&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.udev.packages">
-  <h3 class="option-name">
-    <a href="#option-services.udev.packages" class="option-anchor">services.udev.packages</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>List of packages containing <code class="command">udev</code> rules.
-All files found in
-<code class="file-path">«pkg»/etc/udev/rules.d</code>nd
-<code class="file-path">«pkg»/lib/udev/rules.d</code>ill be included.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>list of absolute path</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
