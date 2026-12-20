@@ -230,8 +230,8 @@ To enable it, add the following lines to your system configuration:
 
 ```nix
 { modules, ... }: {
-  imports = [ modules.udev ];
-  services.udev.enable = true;
+  imports = [ modules.eudev ];
+  services.eudev.enable = true;
 }
 ```
 

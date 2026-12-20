@@ -12,7 +12,7 @@ in
       {
         mdevd = {
           services.mdevd.enable = lib.mkForce true;
-          services.udev.enable = lib.mkForce false;
+          services.eudev.enable = lib.mkForce false;
         };
       }
     '';
