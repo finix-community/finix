@@ -1,4 +1,4 @@
-# TODO: remove once users have had time to add the udev module to their imports
+# TODO: remove once users have had time to migrate to the eudev module
 { config, lib, ... }:
 {
   options.services.udev.enable = lib.mkOption {
@@ -12,8 +12,8 @@
     {
       assertion = !config.services.udev.enable;
       message = ''
-        `services.udev` is no longer imported by default. Add the udev
-        module to your imports, e.g. `modules.udev`.
+        `services.udev` is no longer imported by default and has been renamed to `services.eudev`.
+        Add the eudev module to your imports, e.g. `modules.eudev`.
       '';
     }
   ];
