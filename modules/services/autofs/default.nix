@@ -22,8 +22,7 @@ let
       };
 
       source = lib.mkOption {
-        type = with lib.types; nullOr str;
-        default = null;
+        type = lib.types.str;
         description = ''
           Source to mount at the specified location. See {manpage}`autofs(5)`
           for additional details.
@@ -31,7 +30,7 @@ let
       };
 
       rules = lib.mkOption {
-        type = with lib.types; nullOr (listOf str);
+        type = with lib.types; listOf str;
         default = [ ];
         description = ''
           List of options to apply to mount. Strings are stripped of spaces.
@@ -51,16 +50,15 @@ let
   mountCollection = {
     options = {
       rootMountPoint = lib.mkOption {
-        type = with lib.types; nullOr str;
-        default = null;
+        type = lib.types.str;
         description = ''
           Root mount point for the associated collection of mounts.
         '';
       };
 
       extraArgs = lib.mkOption {
-        type = with lib.types; nullOr (listOf str);
-        default = null;
+        type = with lib.types; listOf str;
+        default = [ ];
         description = ''
           Extra args to be used on the mount collection.
         '';
@@ -78,8 +76,8 @@ let
         type = with lib.types; listOf str;
         default = [ ];
         description = ''
-          Additional mount lines to add to `auto.master`. See {manpage}`auto.master(5)`
-          for additional details.
+          Additional lines appended to the generated map file of this collection
+          (`/etc/autofs/auto.<name>`). See {manpage}`autofs(5)` for additional details.
         '';
       };
     };
@@ -160,11 +158,7 @@ in
         "auto.master".text = lib.mkMerge [
           (lib.strings.concatStringsSep "\n" (
             lib.attrsets.mapAttrsToList (
-              n: v:
-              if (v.rootMountPoint != null) then
-                (v.rootMountPoint + " /etc/autofs/auto." + n + " " + (lib.concatStringsSep " " v.extraArgs))
-              else
-                (builtins.abort ("Please set mount point for mountCollection " + n + "."))
+              n: v: v.rootMountPoint + " /etc/autofs/auto." + n + " " + (lib.concatStringsSep " " v.extraArgs)
             ) cfg.mountCollections
           ))
 
@@ -187,12 +181,7 @@ in
                 )
               ))
               + " "
-              + (
-                if (v2.source != null) then
-                  v2.source
-                else
-                  builtins.abort ("Please set source for mount " + n2 + " in mountCollection " + n1 + ".")
-              )
+              + v2.source
             ) v1.mounts)
             ++ v1.extraConfig
           );
