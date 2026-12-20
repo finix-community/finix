@@ -6,6 +6,7 @@
 }:
 let
   cfg = config.services.polkit;
+  format = pkgs.formats.ini { };
 in
 {
   options.services.polkit = {
@@ -17,13 +18,39 @@ in
       '';
     };
 
-    # NOTE: package override required for `loginctl poweroff` to work with elogind
+    enablePkexecWrapper = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Whether to install the setuid root `pkexec` wrapper in `security.wrapperDir`.
+
+        Disabling this does not remove the `pkexec` binary from `PATH`, it only stops it
+        from being wrapped with the setuid bit so `pkexec` can then only be used by root.
+      '';
+    };
+
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.polkit.override { useSystemd = !config.services.elogind.enable; };
+      default = pkgs.polkit;
       defaultText = lib.literalExpression "pkgs.polkit";
       description = ''
         The package to use for `polkit`.
+      '';
+    };
+
+    settings = lib.mkOption {
+      type = lib.types.submodule {
+        freeformType = format.type;
+        options.Polkitd.ExpirationSeconds = lib.mkOption {
+          type = lib.types.ints.positive;
+          default = 300; # current polkit upstream default
+          description = "Expiration timeout of authenticated sessions.";
+        };
+      };
+      default = { };
+      description = ''
+        Options for `polkitd`, written to `/etc/polkit-1/polkitd.conf`.
+        See {manpage}`polkitd.conf(5)` for available options.
       '';
     };
 
@@ -77,6 +104,24 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = lib.optionals config.services.sessiond.enable [
+      {
+        assertion = pkgs.polkit.override.__functionArgs ? useConsoleKit;
+        message = "services.polkit.package is trying to use a feature which doesn't yet exist in your version of polkit - sessiond support; please try updating your nixpkgs source";
+      }
+    ];
+
+    services.polkit.package = lib.mkMerge [
+      (lib.mkIf config.services.sessiond.enable (
+        pkgs.polkit.override {
+          useConsoleKit = true;
+          useSystemd = false;
+        }
+      ))
+
+      # NOTE: package override required for `loginctl poweroff` to work with elogind
+      (lib.mkIf config.services.elogind.enable (pkgs.polkit.override { useSystemd = false; }))
+    ];
 
     environment.systemPackages = [
       cfg.package.bin
@@ -85,11 +130,13 @@ in
 
     finit.services.polkit = {
       description = "policykit authorization manager";
-      conditions = "service/dbus/ready";
+      conditions = [
+        "service/dbus/ready"
+      ]
+      ++ lib.optionals config.services.sessiond.enable [ "service/sessiond/ready" ];
       command =
-        "${cfg.package.out}/lib/polkit-1/polkitd --no-debug "
+        "${cfg.package.out}/lib/polkit-1/polkitd --no-debug --replace "
         + lib.optionalString cfg.debug "--log-level=debug";
-      notify = "systemd";
     };
 
     # The polkit daemon reads action/rule files
@@ -103,6 +150,8 @@ in
 
       ${cfg.extraConfig}
     ''; # TODO: validation on compilation (at least against typos)
+
+    environment.etc."polkit-1/polkitd.conf".source = format.generate "polkitd.conf" cfg.settings;
 
     services.dbus.enable = true;
     services.dbus.packages = [ cfg.package.out ];
@@ -128,6 +177,7 @@ in
 
     security.wrappers = {
       pkexec = {
+        enable = cfg.enablePkexecWrapper;
         setuid = true;
         owner = "root";
         group = "root";

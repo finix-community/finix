@@ -5,8 +5,9 @@ let
 
       # required modules - included by default
       "coreutils"
-      "plymouth"
+      "modprobe"
       "resolvconf"
+      "sh"
       "shadow"
 
       # deprecated, remove at some point
@@ -21,11 +22,8 @@ let
       # required modules - included by default
       "dbus"
       "elogind"
-      "gardendevd"
-      "keventd"
-      "mdevd"
       "seatd"
-      "udev"
+      "sessiond"
     ]
   );
 
@@ -43,29 +41,34 @@ in
       ./fonts
       ./hardware
       ./i18n
+      ./image
       ./lib
       ./misc
       ./networking
       ./nixos
       ./nixpkgs
       ./programs/coreutils
-      ./programs/plymouth
+      ./programs/modprobe
+      ./programs/plymouth/default-import-shim.nix
       ./programs/resolvconf
+      ./programs/sh
       ./programs/shadow
       ./security
       ./services/dbus
       ./services/elogind
-      ./services/gardendevd
-      ./services/keventd
-      ./services/mdevd
+      ./services/gardendevd/default-import-shim.nix
+      ./services/keventd/default-import-shim.nix
+      ./services/udev/default-import-shim.nix
+      ./services/mdevd/default-import-shim.nix
       ./services/seatd
-      ./services/udev
+      ./services/sessiond
       ./system/activation
       ./system/activation/specialisation.nix
       ./system/activation/switchable-system.nix
       ./system/nixos-compat.nix
       ./time
       ./users
+      ./virtualisation/build-vm.nix
       ./xdg
     ]
     ++ providerModules;
@@ -73,3 +76,8 @@ in
 }
 // programModules
 // serviceModules
+// {
+  # virtualisation
+
+  android = ./virtualisation/android.nix;
+}

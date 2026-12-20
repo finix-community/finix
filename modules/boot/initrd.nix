@@ -1,5 +1,6 @@
 {
   config,
+  options,
   pkgs,
   lib,
   ...
@@ -12,6 +13,25 @@ let
     kernel = config.system.modulesTree;
     firmware = config.hardware.firmware;
     allowMissing = false;
+  };
+
+  fsPackages = lib.unique (
+    lib.flatten (
+      lib.concatMap (v: lib.optional v.enable v.packages or [ ]) (
+        lib.attrValues config.boot.initrd.supportedFilesystems
+      )
+    )
+  );
+
+  initrdPath = pkgs.buildEnv {
+    name = "initrd-path";
+    paths = cfg.path;
+    pathsToLink = [ "/bin" ];
+    ignoreCollisions = true;
+    postBuild = ''
+      # Remove wrapped binaries, they shouldn't be accessible via PATH.
+      find $out/bin -maxdepth 1 -name ".*-wrapped" -type l -delete
+    '';
   };
 in
 {
@@ -76,6 +96,14 @@ in
       '';
     };
 
+    path = lib.mkOption {
+      type = with lib.types; listOf package;
+      default = [ ];
+      description = ''
+        Packages whose `/bin` is linked into the initramfs `PATH`.
+      '';
+    };
+
     fileSystemImportCommands = lib.mkOption {
       description = ''
         Lines of shell commands that are run after coldbooting
@@ -95,13 +123,35 @@ in
   };
 
   config = {
+    assertions =
+      let
+        bootFileSystems = lib.filterAttrs (_: fs: fs.neededForBoot) config.fileSystems;
+      in
+      lib.mapAttrsToList (_: fs: {
+        assertion = fs.fsType != "auto";
+        message = ''
+          fileSystems."${fs.mountPoint}" is needed for boot so `fsType` must be set explicitly.
+          The initrd cannot choose filesystem drivers and tools for `fsType = "auto"`.
+        '';
+      }) bootFileSystems
+      ++ lib.mapAttrsToList (_: fs: {
+        assertion = fs.fsType == "auto" || options.boot.initrd.supportedFilesystems ? ${fs.fsType};
+        message = ''
+          fileSystems."${fs.mountPoint}" is needed for boot, but fsType "${fs.fsType}" has no initrd support. Supported types: ${lib.concatStringsSep ", " (lib.attrNames options.boot.initrd.supportedFilesystems)}
+        '';
+      }) bootFileSystems;
+
     warnings = lib.optionals (cfg.fileSystemImportCommands != "") [
       "boot.initrd.fileSystemImportCommands has been deprecated; please use boot.initrd.finit.tasks instead"
     ];
 
-    boot.initrd.supportedFilesystems = lib.mapAttrs' (
-      _: v: lib.nameValuePair v.fsType { enable = true; }
-    ) (lib.filterAttrs (_: fs: fs.neededForBoot) config.fileSystems);
+    boot.initrd.supportedFilesystems =
+      lib.mapAttrs' (_: v: lib.nameValuePair v.fsType { enable = true; })
+        (
+          lib.filterAttrs (
+            _: fs: fs.neededForBoot && options.boot.initrd.supportedFilesystems ? ${fs.fsType}
+          ) config.fileSystems
+        );
 
     boot.initrd.package = pkgs.makeInitrdNG {
       name = "initrd-" + config.boot.kernelPackages.kernel.name or "kernel";
@@ -109,12 +159,35 @@ in
       contents = map (
         { source, target }@pair: if target != null then pair else { inherit source; }
       ) cfg.contents;
+      symlinks = { };
     };
+
+    boot.initrd.path = [
+      pkgs.busybox
+
+      # needed for at least luks on gardendevd, if not more...
+      pkgs.util-linux
+
+      # defer to kmod for modprobe binary
+      (lib.hiPrio pkgs.kmod)
+
+      # busybox's own `mount` applet doesn't understand `X-mount.mkdir` and other util-linux specific options used below
+      (lib.hiPrio pkgs.util-linux.mount)
+    ]
+    ++ fsPackages;
 
     boot.initrd.contents = [
       {
         target = "/lib";
         source = "${modulesClosure}/lib";
+      }
+      {
+        target = "/bin";
+        source = "${initrdPath}/bin";
+      }
+      {
+        target = "/sbin";
+        source = "${initrdPath}/bin";
       }
     ];
   };

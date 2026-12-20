@@ -54,7 +54,7 @@ let
         # Fix some paths in the standard udev rules.  Hacky.
         for i in $out/*.rules; do
           substituteInPlace $i \
-            --replace-quiet \"/sbin/modprobe \"${pkgs.kmod}/bin/modprobe \
+            --replace-quiet \"/sbin/modprobe \"${lib.getExe' pkgs.kmod "modprobe"} \
             --replace-quiet \"/sbin/mdadm \"${pkgs.mdadm}/sbin/mdadm \
             --replace-quiet \"/sbin/blkid \"${pkgs.util-linux}/sbin/blkid \
             --replace-quiet \"/bin/mount \"${pkgs.util-linux}/bin/mount \
@@ -118,18 +118,11 @@ let
         fi
       '';
 
-  initrdUdevRules = pkgs.runCommand "initrd-udev-rules" { } ''
-    mkdir -p $out/etc/udev/rules.d
-    for f in 60-cdrom_id 60-persistent-storage 75-net-description 80-drivers; do # 80-net-setup-link; do
-      cp ${pkgs.eudev}/var/lib/udev/rules.d/$f.rules $out/etc/udev/rules.d
-    done
-  '';
-
   udevRulesEarly = udevRulesFor {
     name = "udev-rules";
-    udevPackages = [ initrdUdevRules ];
-    binPackages = [ initrdUdevRules ];
-    udev = pkgs.eudev;
+    udevPackages = config.providers.devices.initrd.udev.packages;
+    binPackages = config.providers.devices.initrd.udev.packages;
+    udev = config.services.udev.package;
 
     inherit udevPath;
   };
@@ -139,14 +132,14 @@ let
       {
         preferLocalBuild = true;
         allowSubstitutes = false;
-        packages = lib.unique (map toString ([ pkgs.udev ] ++ cfg.packages));
+        packages = lib.unique (map toString ([ cfg.package ] ++ config.providers.devices.udev.packages));
       }
       ''
         mkdir -p etc/udev/hwdb.d
         for i in $packages; do
           echo "Adding hwdb files for package $i"
           for j in $i/{etc,lib,var/lib}/udev/hwdb.d/*; do
-            ln -s $j etc/udev/hwdb.d/$(basename $j)
+            cp $j etc/udev/hwdb.d/$(basename $j)
           done
         done
 
@@ -159,6 +152,12 @@ let
       '';
 in
 {
+  disabledModules = [ ./default-import-shim.nix ];
+
+  imports = [
+    ./providers.devices.nix
+  ];
+
   options.services.udev = {
     enable = lib.mkOption {
       type = lib.types.bool;
@@ -170,16 +169,7 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.eudev.overrideAttrs (o: {
-        # see https://github.com/eudev-project/eudev/pull/290
-        patches = (o.patches or [ ]) ++ [
-          (pkgs.fetchpatch {
-            name = "s6-readiness.patch";
-            url = "https://github.com/eudev-project/eudev/pull/290/commits/48e9923a1d0218d714989d8aec119e301aa930ae.patch";
-            sha256 = "sha256-Icor2v2OYizquLW0ytYONjhCUW+oTs5srABamQR9Uvk=";
-          })
-        ];
-      });
+      default = pkgs.eudev;
       defaultText = lib.literalExpression "pkgs.eudev";
       description = ''
         The package to use for `eudev`.
@@ -192,19 +182,6 @@ in
       description = ''
         Whether to enable debug logging.
       '';
-    };
-
-    packages = lib.mkOption {
-      type = with lib.types; listOf path;
-      default = [ ];
-      description = ''
-        List of packages containing {command}`udev` rules.
-        All files found in
-        {file}`«pkg»/etc/udev/rules.d` and
-        {file}`«pkg»/lib/udev/rules.d`
-        will be included.
-      '';
-      apply = map lib.getBin;
     };
 
     path = lib.mkOption {
@@ -221,7 +198,14 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    # services.udev.packages = [ extraUdevRules extraHwdbFile ];
+    assertions = [
+      {
+        assertion = lib.versionAtLeast cfg.package.version "3.2.15";
+        message = "eudev has to be version >= 3.2.15";
+      }
+    ];
+
+    # providers.devices.udev.packages = [ extraUdevRules extraHwdbFile ];
     services.udev.path = [
       config.programs.coreutils.package
       pkgs.gnused
@@ -233,13 +217,13 @@ in
     # adapted from https://github.com/troglobit/finit/blob/master/system/10-hotplug.conf.in
     finit.services.udevd = {
       description = "device event daemon (${cfg.package.pname})";
-      runlevels = "S12345789";
+      runlevel = "S12345789";
       command = "${cfg.package}/bin/udevd --ready-notify=%n" + lib.optionalString cfg.debug " -D";
       notify = "s6";
-      pid = "udevd";
-      log = true;
-      nohup = true;
-      cgroup.name = "system";
+      pidfile = "udevd";
+      log = { };
+      reload-signal = "none";
+      cgroup.system = { };
     };
 
     # Wait for udevd to start, then trigger coldplug events and module loading.
@@ -247,11 +231,10 @@ in
     finit.run =
       let
         defaults = {
-          runlevels = "S";
+          runlevel = "S";
           conditions = "service/udevd/ready";
-          log = true;
-          cgroup.name = "init";
-          extraConfig = "nowarn";
+          log = { };
+          cgroup.init = { };
 
           priority = 1;
         };
@@ -279,35 +262,24 @@ in
         };
       };
 
-    environment.etc."udev/hwdb.bin" = lib.mkIf (cfg.packages != [ ]) { source = hwdbBin; };
+    environment.etc."udev/hwdb.bin" = lib.mkIf (config.providers.devices.udev.packages != [ ]) {
+      source = hwdbBin;
+    };
     environment.etc."udev/rules.d".source = udevRulesFor {
       name = "udev-rules";
-      udevPackages = [ cfg.package ] ++ cfg.packages;
-      binPackages = [ cfg.package ] ++ cfg.packages;
+      udevPackages = [ cfg.package ] ++ config.providers.devices.udev.packages;
+      binPackages = [ cfg.package ] ++ config.providers.devices.udev.packages;
       udev = cfg.package;
 
       inherit udevPath;
-    };
-
-    # where does this belong?
-    system.activation.scripts.udevd = lib.mkIf config.boot.kernel.enable {
-      text = ''
-        # The deprecated hotplug uevent helper is not used anymore
-        if [ -e /proc/sys/kernel/hotplug ]; then
-          echo "" > /proc/sys/kernel/hotplug
-        fi
-
-        # Allow the kernel to find our firmware.
-        if [ -e /sys/module/firmware_class/parameters/path ]; then
-          echo -n "${config.hardware.firmware}/lib/firmware" > /sys/module/firmware_class/parameters/path
-        fi
-      '';
     };
 
     system.switch.inhibitors.device-manager = "udev";
 
     # build out the default initramfs image
     boot.initrd = {
+      path = [ config.services.udev.package ];
+
       finit.services.udevd = {
         command = "/bin/udevd --ready-notify=%n";
         notify = "s6";
@@ -346,8 +318,10 @@ in
           target = "/etc/udev/rules.d";
           source = udevRulesEarly;
         }
-        { source = "${pkgs.eudev}/lib/udev"; }
+        { source = "${config.services.udev.package}/lib/udev"; }
       ];
     };
+
+    providers.devices.backend = "udev";
   };
 }

@@ -60,7 +60,7 @@ in
     };
 
     settings = lib.mkOption {
-      type = format.type;
+      inherit (format) type;
       default = { };
       description = ''
         `avahi` configuration. See {manpage}`avahi-daemon.conf(5)`
@@ -79,20 +79,22 @@ in
 
     environment.etc."avahi/avahi-daemon.conf".source = format.generate "avahi-daemon.conf" cfg.settings;
 
-    # TODO: add finit.services.reloadTriggers option
-    environment.etc."finit.d/avahi-daemon.conf".text = lib.mkAfter ''
-
-      # reload trigger
-      # ${config.environment.etc."avahi/avahi-daemon.conf".source}
-    '';
-
     finit.services.avahi-daemon = {
       description = "avahi daemon service";
       conditions = [
         "service/syslogd/ready"
       ]
       ++ lib.optionals enableDbus [ "service/dbus/ready" ];
-      command = lib.getExe' cfg.package "avahi-daemon";
+      command = lib.escapeShellArgs (
+        [
+          (lib.getExe' cfg.package "avahi-daemon")
+        ]
+        ++ cfg.extraArgs
+      );
+
+      reload-triggers = [
+        config.environment.etc."avahi/avahi-daemon.conf".source
+      ];
     };
 
     services.dbus = lib.optionalAttrs enableDbus {

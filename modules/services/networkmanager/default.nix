@@ -13,6 +13,8 @@ let
     cfg.package
     pkgs.wpa_supplicant
   ];
+
+  udev = config.providers.devices.libudev.package;
 in
 {
   options.services.networkmanager = {
@@ -26,7 +28,12 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.networkmanager;
+      default = pkgs.networkmanager.override (
+        lib.optionalAttrs (udev != null) {
+          withSystemd = false;
+          inherit udev;
+        }
+      );
       defaultText = lib.literalExpression "pkgs.networkmanager";
       description = ''
         The package to use for `networkmanager`.
@@ -78,21 +85,21 @@ in
     environment.etc."NetworkManager/conf.d/00-nixos.conf".source =
       format.generate "00-nixos.conf" cfg.settings;
 
-    # TODO: add finit.services.reloadTriggers option
-    environment.etc."finit.d/network-manager.conf".text = lib.mkAfter ''
-
-      # reload trigger
-      # ${config.environment.etc."NetworkManager/conf.d/00-nixos.conf".source}
-    '';
-
     services.dbus.enable = true;
     services.dbus.packages = packages;
-    services.udev.packages = packages;
+    providers.devices.udev.packages = packages;
 
     finit.services.network-manager = {
       description = "network manager service";
-      conditions = "service/dbus/ready";
+      conditions = [
+        "service/dbus/ready"
+      ]
+      ++ lib.optionals config.services.polkit.enable [ "service/polkit/ready" ];
       command = "${cfg.package}/bin/NetworkManager -n";
+
+      reload-triggers = [
+        config.environment.etc."NetworkManager/conf.d/00-nixos.conf".source
+      ];
     };
 
     users.groups = {

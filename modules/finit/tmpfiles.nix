@@ -3,15 +3,57 @@
   lib,
   ...
 }:
+let
+  cfg = config.finit.tmpfiles;
+in
 {
-  options.finit.tmpfiles.rules = lib.mkOption {
-    type = with lib.types; listOf str;
-    default = [ ];
-    example = [ "d /tmp 1777 root root 10d" ];
-    description = ''
-      Rules for creation, deletion and cleaning of volatile and temporary files
-      automatically. See {manpage}`tmpfiles.d(5)` for the exact format.
-    '';
+  options.finit.tmpfiles = {
+    rules = lib.mkOption {
+      type = with lib.types; listOf str;
+      default = [ ];
+      example = [ "d /tmp 1777 root root 10d" ];
+      description = ''
+        Rules for creation, deletion and cleaning of volatile and temporary files
+        automatically. See {manpage}`tmpfiles.d(5)` for the exact format.
+      '';
+    };
+
+    clean = {
+      enable = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = ''
+          Whether to enable automatic cleaning of temporary files.
+
+          :::{.note}
+          You must have a scheduler backend configured with
+          `providers.scheduler.backend` to utilize this option.
+          :::
+        '';
+      };
+
+      interval = lib.mkOption {
+        type = lib.types.enum [
+          "minutely"
+          "5m"
+          "15m"
+          "30m"
+          "hourly"
+          "daily"
+          "weekly"
+          "monthly"
+        ];
+        description = ''
+          The interval at which this task should run.
+
+          The underlying {option}`providers.scheduler` implementation uses its scheduling features
+          to choose an appropriate time to run within that interval.
+        '';
+
+        default = "daily";
+      };
+
+    };
   };
 
   config = {
@@ -22,17 +64,19 @@
       ${lib.concatStringsSep "\n" config.finit.tmpfiles.rules}
     '';
 
-    environment.etc."finit.d/tmpfiles-setup.conf".text = lib.mkAfter ''
+    finit.tasks.tmpfiles-setup = {
+      command = "${config.finit.package}/libexec/finit/tmpfiles --create";
+      reload-triggers = [
+        config.environment.etc."tmpfiles.d/finix.conf".source
+      ];
+    };
 
-      # force a restart on configuration change
-      # ${config.environment.etc."tmpfiles.d/finix.conf".source}
-    '';
-
-    finit.tasks.tmpfiles-setup.command = "${config.finit.package}/libexec/finit/tmpfiles --create";
-
-    providers.scheduler.tasks = {
+    providers.scheduler.tasks = lib.mkIf cfg.clean.enable {
       tmpfiles-clean = {
-        interval = "daily";
+        persistent = true;
+        randomDelay = true;
+        interval = cfg.clean.interval;
+
         command = "${config.finit.package}/libexec/finit/tmpfiles --clean";
       };
     };

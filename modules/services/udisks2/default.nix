@@ -7,7 +7,9 @@
 let
   cfg = config.services.udisks2;
 
-  format = pkgs.formats.ini { };
+  format = pkgs.formats.ini {
+    listToValue = lib.concatMapStringsSep "," (lib.generators.mkValueStringDefault { });
+  };
 in
 {
   options.services.udisks2 = {
@@ -37,12 +39,11 @@ in
     };
 
     settings = lib.mkOption {
-      type = lib.types.submodule {
-        freeformType = format.type;
-      };
+      inherit (format) type;
+
       default = { };
       description = ''
-        `udisks2` configuration. See {manpage}`udisks2.conf(8)`
+        `udisks2` configuration. See {manpage}`udisks2.conf(5)`
         for additional details.
       '';
     };
@@ -60,16 +61,20 @@ in
     };
 
     environment.systemPackages = [ cfg.package ];
+    environment.etc."udisks2/udisks2.conf".source = format.generate "udisks2.conf" cfg.settings;
 
     services.dbus.enable = true;
     services.dbus.packages = [ cfg.package ];
-    services.udev.packages = [ cfg.package ];
+    providers.devices.udev.packages = [ cfg.package ];
 
     finit.services.udisks2 = {
       description = "disk manager";
       command = "${cfg.package}/libexec/udisks2/udisksd" + lib.optionalString cfg.debug " --debug";
-      conditions = "service/dbus/ready";
-      log = true;
+      conditions = [
+        "service/dbus/ready"
+      ]
+      ++ lib.optionals config.services.polkit.enable [ "service/polkit/ready" ];
+      log = { };
     };
   };
 }

@@ -12,14 +12,6 @@ let
   # build the nixos test driver with FinitMachine class
   testDriver = import ./driver.nix { inherit pkgs; };
 
-  qemuSerialDevice =
-    if pkgs.stdenv.hostPlatform.isx86 then
-      "ttyS0"
-    else if pkgs.stdenv.hostPlatform.isAarch then
-      "ttyAMA0"
-    else
-      throw "unknown QEMU serial device for ${pkgs.stdenv.hostPlatform.system}";
-
   # evaluate a finix VM configuration
   mkVm =
     nodes: name: nodeConfig:
@@ -34,10 +26,6 @@ let
         nodeConfig
         {
           nixpkgs.pkgs = pkgs;
-
-          boot.kernelParams = [
-            "console=${qemuSerialDevice},115200n8"
-          ];
 
           # tmpfs root - /nix/store is mounted via 9p from host
           fileSystems."/" = {
@@ -75,6 +63,21 @@ let
       if [ -n "$SHARED_DIR" ]; then
         mkdir -p "$SHARED_DIR"
       fi
+
+      ${lib.optionalString (config.virtualisation.qemu.bootMode == "uefi") ''
+        cp ${pkgs.OVMF.variables} ${config.networking.hostName}-efi-vars.fd
+        chmod 0644 ${config.networking.hostName}-efi-vars.fd
+      ''}
+
+      ${lib.optionalString (config.virtualisation.qemu.diskImage != null) ''
+        cp ${config.virtualisation.qemu.diskImage} disk.img
+        chmod 0644 disk.img
+      ''}
+
+      ${lib.optionalString config.virtualisation.qemu.growDiskImage ''
+        # emulate installing the raw image on a larger disk
+        ${lib.getExe' pkgs.coreutils "truncate"} -s +1G disk.img
+      ''}
 
       exec ${lib.escapeShellArgs qemuArgs} \
         -name "${name}" \
@@ -133,7 +136,7 @@ in
           start_script = "${vm}/bin/run-${nodeName}-vm";
         }) vms;
         containers = { };
-        vlans = vlans;
+        inherit vlans;
         global_timeout = 3600;
         enable_ssh_backdoor = false;
         test_script = pythonTestScript;

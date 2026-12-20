@@ -12,13 +12,7 @@
 let
   cfg = config.testing;
 
-  qemuSerialDevice =
-    if pkgs.stdenv.hostPlatform.isx86 then
-      "ttyS0"
-    else if pkgs.stdenv.hostPlatform.isAarch then
-      "ttyAMA0"
-    else
-      throw "unknown QEMU serial device for ${pkgs.stdenv.hostPlatform.system}";
+  serialDevice = config.virtualisation.qemu.serialDevice;
 
   # backdoor script based on NixOS test-instrumentation.nix
   # runs a non-interactive bash that reads commands from /dev/hvc0
@@ -49,7 +43,7 @@ let
     # wait for the serial console to be available, then redirect stderr to it
     # this matches NixOS behavior and avoids escape sequences from programs
     # like initctl being sent back through the backdoor
-    while ! exec 2> /dev/${qemuSerialDevice}; do
+    while ! exec 2> /dev/${serialDevice}; do
       sleep 0.1
     done
     echo "connecting to host..." >&2
@@ -80,17 +74,20 @@ in
     environment.systemPackages = [
       pkgs.iproute2
       pkgs.iputils
+
+      # the test driver runs every command as `bash -c ... | base64`
+      pkgs.bashNonInteractive
+      pkgs.coreutils
     ];
 
     # backdoor service for finit
     finit.services.backdoor = {
       description = "test driver backdoor shell";
       command = backdoorScript;
-      runlevels = "234";
-      log = false;
+      runlevel = "234";
 
       # the backdoor runs bash which executes commands from hvc0 until EOF, then exits
-      restart = 0;
+      restart-max = 0;
     };
   };
 }

@@ -6,6 +6,9 @@
 }:
 
 let
+  cfg = config.virtualisation.qemu;
+  useBootLoader = cfg.bootMode != "kernel";
+
   qemuCommand =
     qemuPkg:
     let
@@ -17,7 +20,7 @@ let
         x86_64-linux = [
           "${qemuPkg}/bin/qemu-system-x86_64"
           "-machine"
-          "accel=kvm:tcg"
+          (if useBootLoader then "q35,accel=kvm:tcg" else "accel=kvm:tcg")
           "-cpu"
           "max"
         ];
@@ -98,15 +101,34 @@ let
       linuxHostGuestMatrix.${guestSystem} or "${qemuPkg}/bin/qemu-kvm"
     else
       let
-        guestMap = (otherHostGuestMatrix.${hostSystem} or throwUnsupportedHostSystem);
+        guestMap = otherHostGuestMatrix.${hostSystem} or throwUnsupportedHostSystem;
       in
-      (guestMap.${guestSystem} or (throwUnsupportedGuestSystem guestMap));
+      guestMap.${guestSystem} or (throwUnsupportedGuestSystem guestMap);
 
-  cfg = config.virtualisation.qemu;
-
-  useBootLoader = cfg.bootMode != "kernel";
+  guestFileSystems =
+    lib.mapAttrs' (tag: share: {
+      name = share.target;
+      value = {
+        device = tag;
+        fsType = "9p";
+        neededForBoot = true;
+        options = [
+          "trans=virtio"
+          "version=9p2000.L"
+        ]
+        ++ lib.optional (tag == "nix-store") "cache=loose";
+      };
+    }) cfg.sharedDirectories
+    // lib.optionalAttrs cfg.mountHostNixStore {
+      "/nix/store" = {
+        device = "/nix/.ro-store";
+        fsType = "none";
+        options = [ "bind" ];
+      };
+    };
 
   bootModeArgs = {
+    bios = [ ];
     kernel = [
       "-kernel"
       "${config.boot.kernelPackages.kernel}/${
@@ -118,6 +140,13 @@ let
       "-append"
       (toString (config.boot.kernelParams ++ [ "init=${config.system.topLevel}/init" ]))
     ];
+    uefi = [
+      "-drive"
+      "if=pflash,format=raw,unit=0,readonly=on,file=${pkgs.OVMF.firmware}"
+      # the writable VARS copy is created by the VM start script in its working directory
+      "-drive"
+      "if=pflash,format=raw,unit=1,readonly=off,file=${config.networking.hostName}-efi-vars.fd"
+    ];
   };
 in
 {
@@ -128,10 +157,29 @@ in
       package = lib.mkPackageOption pkgs [ "qemu" ] { };
 
       bootMode = lib.mkOption {
-        type = lib.types.enum [ "kernel" ]; # ++ [ "bios" "uefi" ];
+        type = lib.types.enum [
+          "kernel"
+          "bios"
+          "uefi"
+        ];
         default = "kernel";
         description = ''
           Boot method used to load the guest.
+        '';
+      };
+
+      serialDevice = lib.mkOption {
+        type = lib.types.str;
+        readOnly = true;
+        default =
+          if pkgs.stdenv.hostPlatform.isx86 then
+            "ttyS0"
+          else if pkgs.stdenv.hostPlatform.isAarch then
+            "ttyAMA0"
+          else
+            throw "unknown QEMU serial device for ${pkgs.stdenv.hostPlatform.system}";
+        description = ''
+          Name of the guest tty backed by the QEMU serial port.
         '';
       };
 
@@ -212,6 +260,17 @@ in
         '';
       };
 
+      # Exposed so a configuration that replaces `fileSystems` wholesale can keep them
+      guestFileSystems = lib.mkOption {
+        type = lib.types.attrsOf lib.types.raw;
+        internal = true;
+        readOnly = true;
+        default = guestFileSystems;
+        description = ''
+          File systems the guest needs to reach the host Nix store
+        '';
+      };
+
       mountHostNixStore = lib.mkOption {
         type = lib.types.bool;
         default = !useBootLoader;
@@ -226,6 +285,18 @@ in
 
   config = {
 
+    # limine needs more low memory to load the kernel than the kernel boot path does.
+    virtualisation.memorySize = lib.mkIf (cfg.bootMode == "uefi") (lib.mkDefault 2048);
+
+    assertions = [
+      {
+        assertion = cfg.bootMode != "uefi" || config.virtualisation.memorySize >= 2048;
+        message = "UEFI boot via limine needs at least 2048 MiB of guest memory.";
+      }
+    ];
+
+    boot.kernelParams = [ "console=${cfg.serialDevice},115200n8" ];
+
     boot.initrd.kernelModules = [
       "virtio_pci" # TODO: platforms without PCI.
       "virtio_blk"
@@ -234,28 +305,7 @@ in
     ]
     ++ lib.optional (cfg.sharedDirectories != { }) "9pnet_virtio";
 
-    fileSystems = lib.mkMerge (
-      [
-        (lib.mapAttrs' (tag: share: {
-          name = share.target;
-          value.device = tag;
-          value.fsType = "9p";
-          value.neededForBoot = true;
-          value.options = [
-            "trans=virtio"
-            "version=9p2000.L"
-          ]
-          ++ lib.optional (tag == "nix-store") "cache=loose";
-        }) cfg.sharedDirectories)
-      ]
-      ++ lib.optional cfg.mountHostNixStore {
-        "/nix/store" = {
-          device = "/nix/.ro-store";
-          fsType = "none";
-          options = [ "bind" ];
-        };
-      }
-    );
+    fileSystems = cfg.guestFileSystems;
 
     virtualisation.qemu.argv =
       (qemuCommand cfg.package)

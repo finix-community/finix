@@ -1,0 +1,163 @@
+name: PR tests
+
+on:
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - 'assets/**'
+      - '**.md'
+      - '.github/workflows/pr-tests.yml'
+
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      tests: ${{ steps.list.outputs.tests }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/nix-setup
+      - id: list
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const discover = `
+            let
+              walk = path: value:
+                if builtins.isAttrs value then
+                  if value ? drvPath then
+                    [{ name = builtins.concatStringsSep "." path; drvPath = value.drvPath; }]
+                  else builtins.concatLists (map
+                    (name: walk (path ++ [name]) (builtins.getAttr name value))
+                    (builtins.attrNames value))
+                else [];
+            in walk [] (import ./tests {})
+            `;
+            let stdout = '';
+            const code = await exec.exec(
+              'nix-instantiate',
+              ['--eval', '--strict', '--json', '--read-write-mode', '--expr', discover],
+              {
+                silent: true,
+                listeners: {
+                  stdout: (data) => {
+                    stdout += data.toString();
+                  },
+                },
+              },
+            );
+            if (code !== 0) {
+              core.setFailed(`nix-instantiate discovery failed with exit code ${code}`);
+              return;
+            }
+            let tests;
+            try {
+              tests = JSON.parse(stdout);
+            } catch (error) {
+              core.setFailed(`Discovery returned invalid JSON: ${error.message}`);
+              return;
+            }
+            if (
+              !Array.isArray(tests) ||
+              tests.length === 0 ||
+              tests.some(
+                (t) =>
+                  typeof t.name !== 'string' ||
+                  typeof t.drvPath !== 'string' ||
+                  !t.drvPath.startsWith('/nix/store/') ||
+                  !t.drvPath.endsWith('.drv'),
+              )
+            ) {
+              core.setFailed('Discovery returned no valid test derivations');
+              return;
+            }
+            const names = tests.map((t) => t.name);
+            core.setOutput('tests', JSON.stringify(names));
+            core.info(`Discovered ${names.length} tests: ${names.join(', ')}`);
+  tests:
+    needs: discover
+    name: vm / ${{ matrix.test }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(needs.discover.outputs.tests) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/nix-setup
+        with:
+          with-cache: "true"
+      - name: Run VM test
+        env:
+          TEST_NAME: ${{ matrix.test }}
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const testName = process.env.TEST_NAME;
+            if (!testName) {
+              core.setFailed('TEST_NAME is not set');
+              return;
+            }
+            async function capture(command, args) {
+              let stdout = '';
+              const code = await exec.exec(command, args, {
+                silent: true,
+                listeners: {
+                  stdout: (data) => {
+                    stdout += data.toString();
+                  },
+                },
+              });
+              if (code !== 0) {
+                throw new Error(`${command} ${args.join(' ')} failed with exit code ${code}`);
+              }
+              return stdout.trim();
+            }
+            const drv = await capture('nix-instantiate', ['./tests', '-A', testName]);
+            core.info(`Derivation: ${drv}`);
+            const outputs = (await capture('nix-store', ['--query', '--outputs', drv]))
+              .split('\n')
+              .filter(Boolean);
+            const cached = outputs.some((out) => fs.existsSync(out));
+            const started = Date.now();
+            const code = await exec.exec(
+              'nix-build',
+              [drv, '--no-out-link', '--show-trace', '--log-format', 'bar-with-logs'],
+              { ignoreReturnCode: true },
+            );
+            const seconds = ((Date.now() - started) / 1000).toFixed(1);
+            if (cached) {
+              core.info('--- Derivation log (substituted from cache) ---');
+              const logCode = await exec.exec('nix', ['log', drv], { ignoreReturnCode: true });
+              if (logCode !== 0) {
+                core.warning(`nix log failed with exit code ${logCode}`);
+              }
+            }
+            if (code === 0) {
+              for (const out of outputs) {
+                let entries;
+                try {
+                  entries = await fs.promises.readdir(out);
+                } catch {
+                  continue;
+                }
+                for (const entry of entries.filter((e) => /\.(log|txt)$/.test(e))) {
+                  const path = `${out}/${entry}`;
+                  core.info(`--- ${path} ---`);
+                  console.log(await fs.promises.readFile(path, 'utf8'));
+                }
+              }
+            }
+            core.summary
+              .addRaw(
+                `## vm / ${testName}\n\n${code === 0 ? `**passed** (${seconds}s)` : `**failed** (exit code ${code}, ${seconds}s)`}`,
+              )
+              .write();
+            if (code !== 0) {
+              core.setFailed(`VM test ${testName} failed with exit code ${code}`);
+            }

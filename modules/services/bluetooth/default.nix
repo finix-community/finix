@@ -37,7 +37,7 @@ in
     };
 
     settings = lib.mkOption {
-      type = format.type;
+      inherit (format) type;
       default = { };
       description = ''
         `bluez` configuration. See [upstream documentation](https://github.com/bluez/bluez/blob/master/src/main.conf)
@@ -62,7 +62,7 @@ in
 
     services.dbus.enable = true;
     services.dbus.packages = [ cfg.package ];
-    services.udev.packages = [ cfg.package ];
+    providers.devices.udev.packages = [ cfg.package ];
 
     finit.services.bluetooth = {
       description = "bluetooth service";

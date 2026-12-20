@@ -1,0 +1,22 @@
+name: "apply statix check"
+
+on:
+  push:
+    paths:
+      - '**.nix'
+      - '.github/workflows/statix.yml'
+      - '.github/actions/nix-setup/**'
+  pull_request:
+    paths:
+      - '**.nix'
+      - '.github/workflows/statix.yml'
+      - '.github/actions/nix-setup/**'
+
+jobs:
+  statix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/nix-setup
+      - name: Statix check
+        run: nix-shell ./shell.nix --command 'statix check'

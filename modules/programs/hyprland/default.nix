@@ -11,33 +11,25 @@ let
     [Desktop Entry]
     Name=Hyprland
     Comment=An intelligent dynamic tiling Wayland compositor
-    Exec=${pkgs.dbus}/bin/dbus-run-session -- ${lib.getExe cfg.package}
+    Exec=${pkgs.dbus}/bin/dbus-run-session -- ${lib.getExe' cfg.package "start-hyprland"}
     Type=Application
     DesktopNames=Hyprland
     Keywords=tiling;wayland;compositor;
   '';
 
-  # gardendevd needs libudev-garden; mdevd/keventd need libudev-zero
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
-
+  udev = config.providers.devices.libudev.package;
   libinput = pkgs.libinput.override (
-    lib.optionalAttrs (udevApi != null) {
-      udev = udevApi;
+    lib.optionalAttrs (udev != null) {
+      inherit udev;
       wacomSupport = false;
     }
   );
 
   aquamarine = pkgs.aquamarine.override (
-    lib.optionalAttrs (udevApi != null) {
+    lib.optionalAttrs (udev != null) {
       inherit libinput;
 
-      udev = udevApi;
+      inherit udev;
     }
   );
 in
@@ -55,9 +47,8 @@ in
       type = lib.types.package;
       default = pkgs.hyprland.override {
         inherit aquamarine libinput;
-
         # since we're recompiling go ahead and disable systemd
-        withSystemd = udevApi == null;
+        ${if udev != null then "withSystemd" else null} = false;
       };
       defaultText = lib.literalExpression "pkgs.hyprland";
       description = ''

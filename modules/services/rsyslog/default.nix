@@ -50,12 +50,8 @@ in
   config = lib.mkIf cfg.enable {
     finit.services.syslogd = {
       description = "system logging daemon";
-      runlevels = "S0123456789";
-      conditions =
-        lib.optionals config.services.gardendevd.enable [ "run/gardendevctl:2/success" ]
-        ++ lib.optionals config.services.keventd.enable [ "pid/keventd" ]
-        ++ lib.optionals config.services.udev.enable [ "run/udevadm:5/success" ]
-        ++ lib.optionals config.services.mdevd.enable [ "run/coldplug/success" ];
+      runlevel = "S0123456789";
+      conditions = config.providers.devices.settled;
       command = "${pkgs.rsyslog-light}/bin/rsyslogd -n -d -f ${configFile}";
     };
 

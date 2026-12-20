@@ -16,18 +16,10 @@ let
     DesktopNames=sway;wlroots
   '';
 
-  # gardendevd needs libudev-garden; mdevd/keventd need libudev-zero
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
-
+  udev = config.providers.devices.libudev.package;
   libinput = pkgs.libinput.override (
-    lib.optionalAttrs (udevApi != null) {
-      udev = udevApi;
+    lib.optionalAttrs (udev != null) {
+      inherit udev;
       wacomSupport = false;
     }
   );
@@ -40,9 +32,8 @@ let
     {
       inherit libinput;
       ${wlrootsAttr} = o.${wlrootsAttr}.override { inherit libinput; };
-
       # since we're recompiling go ahead and disable systemd
-      systemdSupport = udevApi == null;
+      ${if udev != null then "systemdSupport" else null} = false;
     }
   );
 in

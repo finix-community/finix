@@ -6,8 +6,29 @@
 }:
 let
   cfg = config.boot.initrd;
+  targetRoot = "/sysroot";
+
+  # overlay options are paths relative to the final root in stage 2, but the initrd mounts them under /sysroot
+  overlayOptionKeys = [
+    "lowerdir"
+    "upperdir"
+    "workdir"
+  ];
+
+  # Stage 2 uses paths relative to /, stage 1 mounts them under /sysroot.
+  # lowerdir may hold several colon-separated paths:
+  #   lowerdir=/a:/b -> lowerdir=/sysroot/a:/sysroot/b
+  prefixOverlayOption =
+    option:
+    let
+      key = lib.findFirst (k: lib.hasPrefix (k + "=") option) null overlayOptionKeys;
+      value = if key == null then option else lib.removePrefix (key + "=") option;
+      paths = map (path: "${targetRoot}${path}") (lib.splitString ":" value);
+    in
+    if key == null then option else "${key}=${lib.concatStringsSep ":" paths}";
 
   isBind = fs: lib.elem "bind" fs.options;
+  isLoop = fs: lib.elem "loop" fs.options;
   isZfs = fs: fs.fsType == "zfs";
   isSpecial =
     fs:
@@ -28,7 +49,12 @@ let
 
   needsWaitDev =
     fs:
-    !(isBind fs) && !(isSpecial fs) && !(isZfs fs) && fs.device != null && lib.hasPrefix "/" fs.device;
+    !(isBind fs)
+    && !(isLoop fs)
+    && !(isSpecial fs)
+    && !(isZfs fs)
+    && fs.device != null
+    && lib.hasPrefix "/" fs.device;
 
   poolOf = fs: lib.head (lib.splitString "/" fs.device);
 
@@ -37,8 +63,9 @@ let
 
   mountable = lib.filter (fs: fs.neededForBoot && !(isPseudo fs)) (lib.attrValues config.fileSystems);
 
-  # a bind mount's source must be mounted before the bind itself
-  parentPaths = fs: fs.depends ++ lib.optional (isBind fs) fs.device;
+  # a bind or loop mount's source must be mounted before the mount itself
+  parentPaths =
+    fs: fs.depends ++ lib.optional (isBind fs) fs.device ++ lib.optional (isLoop fs) fs.device;
 
   parentConditions =
     fs:
@@ -61,11 +88,7 @@ let
     else
       [ ];
 
-  deviceConditions =
-    lib.optionals config.services.mdevd.enable [ "run/coldplug/success" ]
-    ++ lib.optionals config.services.gardendevd.enable [ "run/gardendevctl:2/success" ]
-    ++ lib.optionals config.services.udev.enable [ "run/udevadm:5/success" ]
-    ++ lib.optionals config.services.keventd.enable [ "service/keventd/ready" ];
+  deviceConditions = config.providers.devices.settled;
 
   names = map (fs: utils.escapePath fs.mountPoint) mountable;
 
@@ -73,6 +96,18 @@ let
     lib.attrValues config.fileSystems
   );
   waitDevName = fs: utils.escapePath (if isPseudo fs then fs.device else fs.mountPoint);
+
+  # The `luks` task creates /dev/mapper/<name> only after the passphrase prompt.
+  # Start the device wait of a filesystem on such a device after that task, so
+  # that the time to type the passphrase does not count against its timeout.
+  luksMappers = lib.mapAttrsToList (name: _: "/dev/mapper/${name}") (
+    lib.filterAttrs (_: fs: fs.fsType == "luks") config.fileSystems
+  );
+  producerConditions =
+    fs:
+    lib.optional (
+      cfg.supportedFilesystems.luks.enable && !(isPseudo fs) && lib.elem fs.device luksMappers
+    ) "task/luks/success";
 in
 {
   config = {
@@ -80,7 +115,7 @@ in
       (lib.genAttrs' waitDevs (
         fs:
         lib.nameValuePair "wait-dev-${waitDevName fs}" {
-          conditions = deviceConditions;
+          conditions = deviceConditions ++ producerConditions fs;
           script = ''
             # 90s total timeout, polled every 0.1s (busybox sleep supports fractional)
             tries=900
@@ -104,11 +139,13 @@ in
           conditions = readinessConditions fs ++ parentConditions fs;
           command =
             let
-              targetRoot = "/sysroot";
-              opts = lib.concatStringsSep "," (fs.options ++ [ "X-mount.mkdir" ]);
+              options = if fs.fsType == "overlay" then map prefixOverlayOption fs.options else fs.options;
+              opts = lib.concatStringsSep "," (options ++ [ "X-mount.mkdir" ]);
             in
             if isBind fs then
               "mount -o ${opts} ${targetRoot}${fs.device} ${targetRoot}${fs.mountPoint}"
+            else if isLoop fs then
+              "mount -t ${fs.fsType} -o ${opts} ${targetRoot}${fs.device} ${targetRoot}${fs.mountPoint}"
             else
               "mount -t ${fs.fsType} -o ${opts} ${fs.device} ${targetRoot}${fs.mountPoint}";
         }

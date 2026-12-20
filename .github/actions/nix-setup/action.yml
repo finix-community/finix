@@ -1,0 +1,22 @@
+name: Nix setup
+description: Install Nix, optionally with the Nix store cache
+
+inputs:
+  with-cache:
+    description: Restore/save the Nix store cache
+    required: false
+    default: "false"
+  extra-conf:
+    description: Extra nix.conf lines passed to nix-installer-action
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: DeterminateSystems/nix-installer-action@main
+      with:
+        summarize: false
+        extra-conf: ${{ inputs.extra-conf }}
+    - if: inputs.with-cache == 'true'
+      uses: DeterminateSystems/magic-nix-cache-action@v15

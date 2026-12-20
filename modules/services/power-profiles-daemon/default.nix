@@ -43,7 +43,7 @@ in
 
     services.dbus.enable = true;
     services.dbus.packages = [ cfg.package ];
-    services.udev.packages = [ cfg.package ];
+    providers.devices.udev.packages = [ cfg.package ];
 
     services.polkit.enable = true;
     services.polkit.extraConfig = lib.optionalString (cfg.extraGroups != [ ]) ''
@@ -64,12 +64,12 @@ in
 
     finit.services.power-profiles-daemon = {
       description = "power profiles daemon";
-      conditions = "service/dbus/ready";
+      conditions = [
+        "service/dbus/ready"
+      ]
+      ++ lib.optionals config.services.polkit.enable [ "service/polkit/ready" ];
       command = "${cfg.package}/libexec/power-profiles-daemon";
+      state-dir = "power-profiles-daemon";
     };
-
-    finit.tmpfiles.rules = [
-      "d /var/lib/power-profiles-daemon"
-    ];
   };
 }

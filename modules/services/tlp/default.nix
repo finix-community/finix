@@ -32,8 +32,26 @@ in
       '';
     };
 
+    pd = {
+      enable = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = ''
+          Whether to enable [tlp-pd](${pkgs.tlp-pd.meta.homepage}) as a system service.
+        '';
+      };
+      package = lib.mkOption {
+        type = lib.types.package;
+        default = pkgs.tlp-pd;
+        defaultText = lib.literalExpression "pkgs.tlp-pd";
+        description = ''
+          The package to use for `tlp-pd`.
+        '';
+      };
+    };
+
     settings = lib.mkOption {
-      type = format.type;
+      inherit (format) type;
       default = { };
       description = ''
         `tlp` configuration. See [upstream documentation](https://linrunner.de/tlp/settings)
@@ -47,7 +65,8 @@ in
 
     environment.systemPackages = [
       cfg.package
-    ];
+    ]
+    ++ lib.optionals cfg.pd.enable [ cfg.pd.package ];
 
     finit.tmpfiles.rules = [
       "d /var/lib/tlp"
@@ -65,10 +84,11 @@ in
       };
     };
 
-    services.udev.packages = [ cfg.package ];
+    services.dbus.packages = lib.mkIf cfg.pd.enable [ cfg.pd.package ];
+    providers.devices.udev.packages = [ cfg.package ];
 
     # TODO: revisit rules... compare with udev
-    services.mdevd.hotplugRules = ''
+    providers.devices.mdev.rules = ''
       # handle change of power source ac/bat
       -SUBSYSTEM=power_supply;.* root:root 0600 &${tlpExe} auto
 
@@ -84,28 +104,30 @@ in
         description = "tlp system startup";
         command = "${tlpExe} init start";
         conditions = "service/syslogd/ready";
-        runlevels = "S";
+        runlevel = "S";
       };
 
       "tlp@reload" = {
         description = "tlp system reload";
         command = "${tlpExe} start";
         conditions = "service/syslogd/ready";
+
+        reload-triggers = [
+          config.environment.etc."tlp.conf".source
+        ];
       };
 
       "tlp@stop" = {
         description = "tlp system shutdown";
         command = "${tlpExe} init stop";
         conditions = "service/syslogd/ready";
-        runlevels = "06";
+        runlevel = "06";
       };
     };
 
-    # TODO: add finit.services.restartTriggers option
-    environment.etc."finit.d/tlp@reload.conf".text = lib.mkAfter ''
-
-      # standard nixos trick to force a restart when something has changed
-      # ${config.environment.etc."tlp.conf".source}
-    '';
+    finit.services.tlp-pd = lib.mkIf cfg.pd.enable {
+      description = "tlp-pd service";
+      command = lib.getExe cfg.pd.package;
+    };
   };
 }

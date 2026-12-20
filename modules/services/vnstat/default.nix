@@ -132,27 +132,24 @@ in
     environment.systemPackages = [ cfg.package ];
     environment.etc."vnstat.conf".source = format.generate "vnstat.conf" cfg.settings;
 
-    finit.tmpfiles.rules = lib.optionals (cfg.settings.DatabaseDir == "/var/lib/vnstat") [
-      "d ${cfg.settings.DatabaseDir} 0750 ${cfg.user} ${cfg.group}"
-    ];
-
     finit.services.vnstat = {
       inherit (cfg) user group;
 
       description = "vnStat network traffic monitor";
       conditions = "service/syslogd/ready";
-      command = "${pkgs.vnstat}/bin/vnstatd " + lib.escapeShellArgs cfg.extraArgs;
+      command = "${cfg.package}/bin/vnstatd " + lib.escapeShellArgs cfg.extraArgs;
 
       # when running in the foreground debug logs go to stdout
-      log = lib.mkDefault cfg.debug;
+      log = lib.mkIf cfg.debug (lib.mkDefault { });
+
+      reload-triggers = [
+        config.environment.etc."vnstat.conf".source
+      ];
+    }
+    // lib.optionalAttrs (cfg.settings.DatabaseDir == "/var/lib/vnstat") {
+      state-dir = "vnstat";
+      state-dir-mode = "0750";
     };
-
-    # TODO: add finit.services.reloadTriggers option
-    environment.etc."finit.d/vnstat.conf".text = lib.mkAfter ''
-
-      # reload trigger
-      # ${config.environment.etc."vnstat.conf".source}
-    '';
 
     users.users = lib.optionalAttrs (cfg.user == "vnstatd") {
       vnstatd = {

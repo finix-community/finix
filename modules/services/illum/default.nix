@@ -6,15 +6,7 @@
 }:
 let
   cfg = config.services.illum;
-
-  # gardendevd needs libudev-garden; mdevd needs libudev-zero
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable then
-      pkgs.libudev-zero
-    else
-      null;
+  udev = config.providers.devices.libudev.package;
 in
 {
   options.services.illum = {
@@ -29,8 +21,8 @@ in
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.illum.override (
-        lib.optionalAttrs (udevApi != null) {
-          udev = udevApi;
+        lib.optionalAttrs (udev != null) {
+          inherit udev;
         }
       );
       defaultText = lib.literalExpression "pkgs.illum";
@@ -45,8 +37,8 @@ in
       description = "backlight adjustment service";
       command = lib.getExe cfg.package;
       conditions = "service/syslogd/ready";
-      log = true;
-      nohup = true;
+      log = { };
+      reload-signal = "none";
     };
   };
 }

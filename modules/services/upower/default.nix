@@ -45,11 +45,14 @@ in
 
     services.dbus.enable = true;
     services.dbus.packages = [ cfg.package ];
-    services.udev.packages = [ cfg.package ];
+    providers.devices.udev.packages = [ cfg.package ];
 
     finit.services.upower = {
       description = "daemon for power management";
-      conditions = "service/dbus/ready";
+      conditions = [
+        "service/dbus/ready"
+      ]
+      ++ lib.optionals config.services.polkit.enable [ "service/polkit/ready" ];
       command = "${cfg.package}/libexec/upowerd";
     };
 

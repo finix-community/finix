@@ -27,6 +27,14 @@ in
     readOnly = true;
   };
 
+  options.system.checks = lib.mkOption {
+    type = with lib.types; listOf package;
+    default = [ ];
+    description = ''
+      Derivations that must build successfully for system.topLevel to build. Their outputs are not part of the system.
+    '';
+  };
+
   options.system.activation = {
     enable = lib.mkOption {
       type = lib.types.bool;
@@ -131,7 +139,6 @@ in
     finit.tmpfiles.rules = [
       "d /etc"
       "d /run"
-      "d /tmp"
       "d /var"
       "d /var/cache"
       "d /var/db"
@@ -147,7 +154,6 @@ in
       pkgs.gnugrep
       pkgs.findutils
       pkgs.getent
-      pkgs.stdenv.cc.libc # nscd in update-users-groups.pl
       pkgs.shadow
       pkgs.nettools # needed for hostname
       pkgs.util-linux # needed for mount and mountpoint
@@ -158,6 +164,7 @@ in
         name = "finix-system";
         preferLocalBuild = true;
         allowSubstitutes = false;
+        checks = config.system.checks;
         buildCommand =
           let
             inherit (pkgs.buildPackages) coreutils;

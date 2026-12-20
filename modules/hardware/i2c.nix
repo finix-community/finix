@@ -45,11 +45,11 @@ in
       i2c = { };
     };
 
-    services.mdevd.hotplugRules = ''
+    providers.devices.mdev.rules = ''
       i2c-[0-9]*  root:${cfg.group} 660
     '';
 
-    services.udev.packages = lib.singleton (
+    providers.devices.udev.packages = lib.singleton (
       pkgs.writeTextFile {
         name = "i2c-udev-rules";
         text = ''

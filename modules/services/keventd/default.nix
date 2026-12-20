@@ -9,6 +9,12 @@ let
   cfg = config.services.keventd;
 in
 {
+  disabledModules = [ ./default-import-shim.nix ];
+
+  imports = [
+    ./providers.devices.nix
+  ];
+
   options.services.keventd = {
     enable = lib.mkOption {
       type = lib.types.bool;
@@ -48,13 +54,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = lib.versionAtLeast config.finit.package.version "5.0";
-        message = "finit version must be at least 5.0";
-      }
-    ];
-
     services.keventd.extraArgs = [
       "-c"
       (if cfg.debug then "-d" else "-n")
@@ -69,7 +68,7 @@ in
     ];
 
     # contribute finit's bundled rules to the udev packages list.
-    services.udev.packages = [ config.finit.package ];
+    providers.devices.udev.packages = [ config.finit.package ];
 
     environment.etc."udev/rules.d".source =
       pkgs.runCommand "keventd-rules"
@@ -77,7 +76,7 @@ in
           __structuredAttrs = true;
           preferLocalBuild = true;
           allowSubstitutes = false;
-          packages = lib.unique config.services.udev.packages;
+          packages = lib.unique config.providers.devices.udev.packages;
         }
         ''
           mkdir -p $out
@@ -93,7 +92,7 @@ in
 
           for i in $out/*.rules; do
             substituteInPlace $i \
-              --replace-quiet \"/sbin/modprobe \"${pkgs.kmod}/bin/modprobe \
+              --replace-quiet \"/sbin/modprobe \"${lib.getExe' pkgs.kmod "modprobe"} \
               --replace-quiet \"/sbin/mdadm \"${pkgs.mdadm}/sbin/mdadm \
               --replace-quiet \"/sbin/blkid \"${pkgs.util-linux}/sbin/blkid \
               --replace-quiet \"/bin/mount \"${pkgs.util-linux}/bin/mount \
@@ -108,27 +107,24 @@ in
 
       description = "device event daemon (keventd)";
       command = "${config.finit.package}/libexec/finit/keventd " + lib.escapeShellArgs cfg.extraArgs;
-      runlevels = "S12345789";
-      cgroup.name = "init";
+      runlevel = "S12345789";
+      cgroup.init = { };
       notify = "pid";
-      log = true;
+      log = { };
+
+      reload-triggers = [
+        config.environment.etc."udev/rules.d".source
+      ];
     };
 
-    # TODO: add finit.services.reloadTriggers option
-    environment.etc."finit.d/keventd.conf".text = lib.mkAfter ''
-
-      # reload trigger
-      # ${config.environment.etc."udev/rules.d".source}
-    '';
-
-    # TODO: share between device managers
-    system.activation.scripts.keventd = lib.mkIf config.boot.kernel.enable {
-      text = ''
-        # Allow the kernel to find our firmware.
-        if [ -e /sys/module/firmware_class/parameters/path ]; then
-          echo -n "${config.hardware.firmware}/lib/firmware" > /sys/module/firmware_class/parameters/path
-        fi
-      '';
+    finit.run.keventd-settle = {
+      description = "waiting for keventd to settle";
+      command = "${config.finit.package}/libexec/finit/keventd -S";
+      runlevel = "S";
+      conditions = "service/keventd/ready";
+      log = { };
+      cgroup.init = { };
+      priority = 1;
     };
 
     system.switch.inhibitors.device-manager = "keventd";
@@ -140,12 +136,24 @@ in
         notify = "pid";
       };
 
+      finit.run.keventd-settle = {
+        description = "waiting for keventd to settle";
+        command = "${config.finit.package}/libexec/finit/keventd -S";
+        conditions = "service/keventd/ready";
+        priority = 250;
+      };
+
       contents = [
         {
           target = "/etc/udev/rules.d";
-          source = "${config.finit.package}/lib/udev/rules.d";
+          source = pkgs.runCommand "initrd-udev-rules" { } ''
+            mkdir -p $out
+            find -L ${toString config.providers.devices.initrd.udev.packages} -path '*/udev/rules.d/*.rules' -exec cp -f -t $out {} \;
+          '';
         }
       ];
     };
+
+    providers.devices.backend = "keventd";
   };
 }

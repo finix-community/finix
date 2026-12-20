@@ -8,14 +8,6 @@
 let
   cfg = config.programs.pipewire;
 
-  udevApi =
-    if config.services.gardendevd.enable then
-      pkgs.libudev-garden
-    else if config.services.mdevd.enable || config.services.keventd.enable then
-      pkgs.libudev-zero
-    else
-      null;
-
   format = pkgs.formats.json { };
 
   configFiles =
@@ -67,41 +59,34 @@ let
   enable32BitAlsaPlugins =
     cfg.alsa.support32Bit && pkgs.stdenv.hostPlatform.isx86_64 && pkgs.pkgsi686Linux.pipewire != null;
 
+  udev = config.providers.devices.libudev.package;
   pipewire' =
     (pkgs.pipewire.override (
-      lib.optionalAttrs
-        (
-          config.services.mdevd.enable || config.services.keventd.enable || config.services.gardendevd.enable
-        )
-        {
-          enableSystemd = false;
-          udev = udevApi;
-        }
+      lib.optionalAttrs (udev != null) {
+        enableSystemd = false;
+        inherit udev;
+      }
     )).overrideAttrs
       (o: {
         # https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/2398#note_2967898
         patches =
           o.patches or [ ]
-          ++ lib.optionals (config.services.mdevd.enable || config.services.keventd.enable) [
+          ++ lib.optionals (udev != null && !config.providers.devices.supportedFeatures.database) [
             ./pipewire.patch
           ];
       });
 
   pipewire32' =
     (pkgs.pkgsi686Linux.pipewire.override (
-      lib.optionalAttrs
-        (
-          config.services.mdevd.enable || config.services.keventd.enable || config.services.gardendevd.enable
-        )
-        {
-          enableSystemd = false;
-          udev = udevApi;
-        }
+      lib.optionalAttrs (udev != null) {
+        enableSystemd = false;
+        inherit udev;
+      }
     )).overrideAttrs
       (o: {
         patches =
           o.patches or [ ]
-          ++ lib.optionals (config.services.mdevd.enable || config.services.keventd.enable) [
+          ++ lib.optionals (udev != null && !config.providers.devices.supportedFeatures.database) [
             ./pipewire.patch
           ];
       });
@@ -135,7 +120,7 @@ in
     };
 
     settings = lib.mkOption {
-      type = format.type;
+      inherit (format) type;
       default = { };
       example = {
         "context.properties" = {
@@ -181,7 +166,7 @@ in
       };
 
       settings = lib.mkOption {
-        type = format.type;
+        inherit (format) type;
         default = { };
         example = {
           "jack.properties" = {
@@ -199,7 +184,7 @@ in
 
     client = {
       settings = lib.mkOption {
-        type = format.type;
+        inherit (format) type;
         default = { };
         example = {
           "stream.properties" = {
@@ -217,7 +202,7 @@ in
 
     pulse = {
       settings = lib.mkOption {
-        type = format.type;
+        inherit (format) type;
         default = { };
         example = {
           "pulse.rules" = [
@@ -271,8 +256,8 @@ in
     ]
     ++ lib.optionals cfg.jack.enable [ jack-libs ];
 
-    services.udev.packages = [ cfg.package ];
-    services.mdevd.hotplugRules = ''
+    providers.devices.udev.packages = [ cfg.package ];
+    providers.devices.mdev.rules = ''
       snd/.*  root:audio 0660
     '';
 

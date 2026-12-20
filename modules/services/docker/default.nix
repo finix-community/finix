@@ -177,20 +177,25 @@ in
         '';
       };
 
-      # TODO: share this type with options.providers.scheduler.tasks.*.interval
       interval = lib.mkOption {
-        type = lib.types.str;
-        default = "weekly";
+        type = lib.types.enum [
+          "minutely"
+          "5m"
+          "15m"
+          "30m"
+          "hourly"
+          "daily"
+          "weekly"
+          "monthly"
+        ];
         description = ''
-          The interval at which this task should run its specified {option}`command`. Accepts either a
-          standard {manpage}`crontab(5)` expression or one of: `hourly`, `daily`, `weekly`, `monthly`, or `yearly`.
+          The interval at which this task should run.
 
-          If a standard {manpage}`crontab(5)` expression is provided this value will be passed directly
-          to the `scheduler` implementation and execute exactly as specified.
-
-          If one of the special values, `hourly`, `daily`, `monthly`, `weekly`, or `yearly`, is provided then the
-          underlying `scheduler` implementation will use its features to decide when best to run.
+          The underlying {option}`providers.scheduler` implementation uses its scheduling features
+          to choose an appropriate time to run within that interval.
         '';
+
+        default = "weekly";
       };
 
       # TODO: implement persistent and randomized delays in scheduler provider
@@ -198,13 +203,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = cfg.prune.enable -> config.providers.scheduler.backend != "none";
-        message = "services.docker.prune.enable requires a scheduler backend to be enabled in your system configuration.";
-      }
-    ];
-
     services.docker.settings = {
       inherit (cfg) group;
     };
@@ -252,25 +250,20 @@ in
       ];
       command = "${cfg.package}/bin/dockerd " + lib.escapeShellArgs cfg.extraArgs;
       notify = "systemd";
-      reload = "${pkgs.procps}/bin/kill -s HUP $MAINPID";
+      exec-reload = "${pkgs.procps}/bin/kill -s HUP $MAINPID";
       path = [
         pkgs.kmod
       ]
       ++ cfg.extraPackages;
-      log = true;
+      log = { };
     };
 
     providers.scheduler.tasks = lib.optionalAttrs cfg.prune.enable {
       docker-prune = {
         inherit (cfg.prune) interval;
-
+        persistent = true;
+        randomDelay = true;
         command = "${lib.getExe pkgs.docker} system prune --force ${toString cfg.prune.extraArgs}";
-      };
-
-      docker-prune-all-volumes = lib.mkIf cfg.prune.allVolumes.enable {
-        inherit (cfg.prune) interval;
-
-        command = "${lib.getExe pkgs.docker} volume prune --force --all ${toString cfg.prune.allVolumes.extraArgs}";
       };
     };
   };

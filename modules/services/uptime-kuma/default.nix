@@ -107,22 +107,21 @@ in
         "net/route/default"
       ];
       command = lib.getExe cfg.package;
-      kill = lib.mkDefault 10;
-      nohup = true;
-      log = true;
+      stop-timeout = lib.mkDefault 10;
+      reload-signal = "none";
+      log = { };
 
-      # TODO: now we're hijacking `env` and no one else can use it...
-      env = cfg.settings;
+      environment = cfg.settings;
       path = [ pkgs.unixtools.ping ];
+    }
+    // lib.optionalAttrs (cfg.settings.DATA_DIR == "/var/lib/uptime-kuma") {
+      state-dir = "uptime-kuma";
+      state-dir-mode = "0750";
     };
-
-    finit.tmpfiles.rules = lib.optionals (cfg.settings.DATA_DIR == "/var/lib/uptime-kuma") [
-      "d ${cfg.settings.DATA_DIR} 0750 ${cfg.user} ${cfg.group}"
-    ];
 
     users.users = lib.mkIf (cfg.user == "uptime-kuma") {
       uptime-kuma = {
-        group = cfg.group;
+        inherit (cfg) group;
       };
     };
 

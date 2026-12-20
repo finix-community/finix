@@ -9,6 +9,8 @@ on:
       # build the manuals only when relevant directories are updated
       - docs/**
       - modules/**
+      - '.github/workflows/manual.yml'
+      - '.github/actions/nix-setup/**'
 
 # sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -25,8 +27,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/nix-setup
         with:
           extra-conf: |
             extra-experimental-features = pipe-operators

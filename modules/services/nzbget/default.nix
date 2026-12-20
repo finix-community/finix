@@ -64,7 +64,7 @@ in
 
         ::: {.note}
         If left as the default value this directory will automatically be created on
-        system activation, otherwise you are responsible for ensuring the directory exists
+        service activation, otherwise you are responsible for ensuring the directory exists
         with appropriate ownership and permissions before the `nzbget` service starts.
         :::
       '';
@@ -140,27 +140,26 @@ in
         description = "nzbget daemon";
         conditions = "service/syslogd/ready";
         command = "${script} --server";
-        stop = "${script} --quit";
-        reload = "${script} --reload";
+        exec-stop = "${script} --quit";
+        exec-reload = "${script} --reload";
+        logs-dir = "nzbget";
+        logs-dir-mode = "0750";
 
-        pre = pkgs.writeShellScript "nzbget-pre.sh" ''
+        exec-start-pre = pkgs.writeShellScript "nzbget-pre.sh" ''
           if [ ! -f ${configFile} ]; then
-            ${lib.getExe' config.programs.coreutils "install"} -o ${cfg.user} -g ${cfg.group} -m 0700 ${cfg.package}/share/nzbget/nzbget.conf ${configFile}
+            ${lib.getExe' config.programs.coreutils.package "install"} -o ${cfg.user} -g ${cfg.group} -m 0700 ${cfg.package}/share/nzbget/nzbget.conf ${configFile}
           fi
         '';
+      }
+      // lib.optionalAttrs (cfg.stateDir == "/var/lib/nzbget") {
+        state-dir = "nzbget";
+        state-dir-mode = "0750";
       };
-
-    finit.tmpfiles.rules = [
-      "d ${logDir} 0750 ${cfg.user} ${cfg.group}"
-    ]
-    ++ lib.optionals (cfg.stateDir == "/var/lib/nzbget") [
-      "d ${cfg.stateDir} 0750 ${cfg.user} ${cfg.group}"
-    ];
 
     users.users = lib.mkIf (cfg.user == "nzbget") {
       nzbget = {
         home = cfg.stateDir;
-        group = cfg.group;
+        inherit (cfg) group;
         uid = config.ids.uids.nzbget;
       };
     };

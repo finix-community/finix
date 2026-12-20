@@ -52,14 +52,14 @@ in
 
         ::: {.note}
         If left as the default value this directory will automatically be created on
-        system activation, otherwise you are responsible for ensuring the directory exists
+        service activation, otherwise you are responsible for ensuring the directory exists
         with appropriate ownership and permissions before the `postgresql` service starts.
         :::
       '';
     };
 
     settings = lib.mkOption {
-      type = format.type;
+      inherit (format) type;
       default = { };
       description = ''
         `postgresql` configuration. See [upstream documentation](https://www.postgresql.org/docs/current/config-setting.html#CONFIG-SETTING-CONFIGURATION-FILE)
@@ -135,15 +135,6 @@ in
     environment.etc."postgresql/${cfg.package.psqlSchema}/postgresql.conf".source =
       format.generate "postgresql.conf" cfg.settings;
 
-    # TODO: add finit.services.reloadTriggers option
-    environment.etc."finit.d/postgresql.conf".text = lib.mkAfter ''
-
-      # reload trigger
-      # ${config.environment.etc."postgresql/${cfg.package.psqlSchema}/postgresql.conf".source}
-      # ${config.environment.etc."postgresql/${cfg.package.psqlSchema}/pg_hba.conf".source}
-      # ${config.environment.etc."postgresql/${cfg.package.psqlSchema}/pg_ident.conf".source}
-    '';
-
     finit.services.postgresql = {
       inherit (cfg) user group;
 
@@ -153,27 +144,29 @@ in
         "service/syslogd/ready"
         "net/lo/up"
       ];
-      kill = 120;
+      stop-timeout = 120;
+      runtime-dir = "postgresql";
+      reload-triggers = [
+        config.environment.etc."postgresql/${cfg.package.psqlSchema}/postgresql.conf".source
+        config.environment.etc."postgresql/${cfg.package.psqlSchema}/pg_hba.conf".source
+        config.environment.etc."postgresql/${cfg.package.psqlSchema}/pg_ident.conf".source
+      ];
+    }
+    // lib.optionalAttrs (cfg.dataDir == "/var/lib/postgresql/${cfg.package.psqlSchema}") {
+      state-dir = "postgresql/${cfg.package.psqlSchema}";
+      state-dir-mode = "0750";
     }
     // lib.optionalAttrs cfg.initdb.enable {
-      pre = pkgs.writeShellScript "pre.sh" ''
+      exec-start-pre = pkgs.writeShellScript "pre.sh" ''
         if [ ! -f "${cfg.dataDir}/PG_VERSION" ]; then
           ${lib.getExe' cfg.package "initdb"} ${lib.escapeShellArgs cfg.initdb.extraArgs} ${cfg.dataDir}
         fi
       '';
     };
 
-    finit.tmpfiles.rules = [
-      "d /run/postgresql - ${cfg.user} ${cfg.group}"
-    ]
-    ++ lib.optionals (cfg.dataDir == "/var/lib/postgresql/${cfg.package.psqlSchema}") [
-      "d /var/lib/postgresql 0750 ${cfg.user} ${cfg.group}"
-      "d /var/lib/postgresql/${cfg.package.psqlSchema} 0750 ${cfg.user} ${cfg.group}"
-    ];
-
     users.users.${cfg.user} = {
       name = cfg.user;
-      group = cfg.group;
+      inherit (cfg) group;
       home = cfg.dataDir;
       uid = config.ids.uids.postgres;
     };

@@ -15,7 +15,7 @@ let
       };
     in
     {
-      type = format'.type;
+      inherit (format') type;
       generate = name: value: format'.generate name (lib.filterAttrs (_: v: v != false) value);
     };
 in
@@ -31,13 +31,23 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.dhcpcd.override {
-        withUdev = config.services.udev.enable;
-      };
-      defaultText = lib.literalExpression ''
-        pkgs.dhcpcd.override {
-          withUdev = config.services.udev.enable;
+      default = pkgs.dhcpcd.override (
+        {
+          withUdev = config.providers.devices.supportedFeatures.database;
         }
+        // lib.optionalAttrs (config.providers.devices.libudev.package != null) {
+          udev = config.providers.devices.libudev.package;
+        }
+      );
+      defaultText = lib.literalExpression ''
+        pkgs.dhcpcd.override (
+          {
+            withUdev = config.providers.devices.supportedFeatures.database;
+          }
+          // lib.optionalAttrs (config.providers.devices.libudev.package != null) {
+            udev = config.providers.devices.libudev.package;
+          }
+        )
       '';
       description = ''
         The package to use for `dhcpcd`.
@@ -207,7 +217,7 @@ in
         "sit*"
       ];
 
-      debug = cfg.debug;
+      inherit (cfg) debug;
     };
 
     finit.services.dhcpcd = {

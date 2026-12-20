@@ -23,6 +23,12 @@ let
   });
 in
 {
+  disabledModules = [ ./default-import-shim.nix ];
+
+  imports = [
+    ./providers.devices.nix
+  ];
+
   options.services.gardendevd = {
     enable = lib.mkOption {
       type = lib.types.bool;
@@ -88,7 +94,7 @@ in
     ];
 
     # contribute gardendevd's bundled rules to the udev packages list
-    services.udev.packages = [ cfg.package ];
+    providers.devices.udev.packages = [ cfg.package ];
 
     # gardendevd can read standard hwdb.bin under /etc/udev/hwdb.bin
     environment.etc."udev/hwdb.bin".source =
@@ -97,7 +103,7 @@ in
           __structuredAttrs = true;
           preferLocalBuild = true;
           allowSubstitutes = false;
-          packages = lib.unique config.services.udev.packages;
+          packages = lib.unique config.providers.devices.udev.packages;
         }
         ''
           shopt -s nullglob
@@ -119,7 +125,7 @@ in
           __structuredAttrs = true;
           preferLocalBuild = true;
           allowSubstitutes = false;
-          packages = lib.unique config.services.udev.packages;
+          packages = lib.unique config.providers.devices.udev.packages;
         }
         ''
           mkdir -p "$out"
@@ -138,7 +144,7 @@ in
 
           for i in "$out"/*.rules; do
             substituteInPlace "$i" \
-              --replace-quiet \"/sbin/modprobe \"${pkgs.kmod}/bin/modprobe \
+              --replace-quiet \"/sbin/modprobe \"${lib.getExe' pkgs.kmod "modprobe"} \
               --replace-quiet \"/sbin/mdadm \"${pkgs.mdadm}/sbin/mdadm \
               --replace-quiet \"/sbin/blkid \"${pkgs.util-linux}/sbin/blkid \
               --replace-quiet \"/bin/mount \"${pkgs.util-linux}/bin/mount \
@@ -153,19 +159,19 @@ in
 
       description = "device event daemon (gardendevd)";
       command = "${cfg.package}/bin/gardendevd -D %n " + lib.escapeShellArgs cfg.extraArgs;
-      runlevels = "S12345789";
-      cgroup.name = "init";
+      runlevel = "S12345789";
+      cgroup.init = { };
       notify = "s6";
-      log = true;
+      log = { };
     };
 
     finit.run =
       let
         defaults = {
-          runlevels = "S";
+          runlevel = "S";
           conditions = "service/gardendevd/ready";
-          log = true;
-          cgroup.name = "init";
+          log = { };
+          cgroup.init = { };
 
           priority = 1;
         };
@@ -181,23 +187,14 @@ in
         };
       };
 
-    # TODO: share between device managers
-    system.activation.scripts.gardendevd = lib.mkIf config.boot.kernel.enable {
-      text = ''
-        # The deprecated hotplug uevent helper is not used anymore
-        if [ -e /proc/sys/kernel/hotplug ]; then
-          echo "" > /proc/sys/kernel/hotplug
-        fi
-
-        # Allow the kernel to find our firmware.
-        if [ -e /sys/module/firmware_class/parameters/path ]; then
-          echo -n "${config.hardware.firmware}/lib/firmware" > /sys/module/firmware_class/parameters/path
-        fi
-      '';
-    };
+    system.switch.inhibitors.device-manager = "gardendevd";
 
     # build out the default initramfs image
     boot.initrd = {
+      path = [
+        config.services.gardendevd.package
+      ];
+
       finit.services.gardendevd = {
         command = "gardendevd -K -D %n";
         notify = "s6";
@@ -219,9 +216,14 @@ in
       contents = [
         {
           target = "/etc/udev/rules.d";
-          source = "${config.services.gardendevd.package}/lib/udev/rules.d";
+          source = pkgs.runCommand "initrd-udev-rules" { } ''
+            mkdir -p $out
+            find -L ${toString config.providers.devices.initrd.udev.packages} -path '*/udev/rules.d/*.rules' -exec cp -f -t $out {} \;
+          '';
         }
       ];
     };
+
+    providers.devices.backend = "gardendevd";
   };
 }
