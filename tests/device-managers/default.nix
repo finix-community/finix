@@ -18,5 +18,7 @@ let
 in
 {
   mdevd = runTest ./mdevd.nix;
-  udev = runTest ./udev.nix;
+  eudev = runTest ./eudev.nix;
+  keventd = runTest ./keventd.nix;
+  gardendevd = runTest ./gardendevd.nix;
 }

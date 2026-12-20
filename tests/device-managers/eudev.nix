@@ -22,22 +22,20 @@ let
 in
 common {
   backend = {
-    name = "udev";
+    name = "eudev";
     serviceName = "udevd";
-    configServiceName = "udev";
+    configServiceName = "eudev";
     configBinary = "udevadm";
     readyCondition = "service/udevd/ready";
     coldplugCondition = "run/udevadm:5/success";
     configCheck = "settle -t 30";
     reloadCommand = "${pkgs.eudev}/bin/udevadm control --reload";
     inherit disks eventScript;
-    module =
-      { ... }:
-      {
-        services.udev.enable = true;
-        services.udev.packages = [ eventRules ];
-        environment.systemPackages = [ eventScript ];
-      };
+    module = _: {
+      services.eudev.enable = true;
+      providers.devices.udev.packages = [ eventRules ];
+      environment.systemPackages = [ eventScript ];
+    };
     backendScript = ''
       def backend_validate(machine):
           machine.succeed(CONFIG_CHECK)

@@ -62,7 +62,7 @@ let
             service: service == configServiceName || !config.services.${service}.enable
           ) [
             "mdevd"
-            "udev"
+            "eudev"
             "keventd"
             "gardendevd"
           ];
