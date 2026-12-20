@@ -155,21 +155,18 @@ in
     environment.etc = lib.mkMerge [
       {
         "autofs.conf".source = format.generate "autofs.conf" cfg.settings;
-        "auto.master".text = lib.mkMerge [
-          (lib.strings.concatStringsSep "\n" (
-            lib.attrsets.mapAttrsToList (
-              n: v: v.rootMountPoint + " /etc/autofs/auto." + n + " " + (lib.concatStringsSep " " v.extraArgs)
-            ) cfg.mountCollections
-          ))
-
-          (lib.strings.concatStringsSep "\n" cfg.extraMasterConfig)
-        ];
+        "auto.master".text = lib.concatLines (
+          lib.attrsets.mapAttrsToList (
+            n: v: v.rootMountPoint + " /etc/autofs/auto." + n + " " + (lib.concatStringsSep " " v.extraArgs)
+          ) cfg.mountCollections
+          ++ cfg.extraMasterConfig
+        );
       }
 
       (lib.attrsets.mapAttrs' (
         n1: v1:
         lib.nameValuePair ("autofs/auto." + n1) {
-          text = lib.concatStringsSep "\n" (
+          text = lib.concatLines (
             (lib.attrsets.mapAttrsToList (
               n2: v2:
               (if v2.mountPoint != null then v2.mountPoint else n2)
