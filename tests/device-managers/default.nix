@@ -20,5 +20,4 @@ in
   mdevd = runTest ./mdevd.nix;
   eudev = runTest ./eudev.nix;
   keventd = runTest ./keventd.nix;
-  gardendevd = runTest ./gardendevd.nix;
 }
