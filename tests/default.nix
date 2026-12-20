@@ -70,13 +70,13 @@ let
         name: type:
         type == "regular"
         && lib.hasSuffix ".nix" name
-        && !(builtins.elem name [ "default.nix" "common.nix" ])
+        && !(builtins.elem name [
+          "default.nix"
+          "common.nix"
+        ])
       ) subDirContents;
     in
     if subDirContents ? "default.nix" then
-      # a suite default.nix is a function taking { pkgs, callTest } and
-      # returning an attrset of tests; a plain default.nix is a single
-      # composed test (e.g. finit/default.nix), passed through runTest
       if builtins.isFunction suite then
         lib.recurseIntoAttrs (suite {
           inherit pkgs callTest;
