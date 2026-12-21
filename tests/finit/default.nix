@@ -3,7 +3,6 @@ let
   parts = map import [
     ./tmpfiles.nix
     ./remain-after-exit.nix
-    ./lifecycle.nix
   ];
 
   runPart =
