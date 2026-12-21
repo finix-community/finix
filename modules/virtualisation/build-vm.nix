@@ -28,6 +28,15 @@ let
             fsType = "tmpfs";
             options = [ "mode=755" ];
           };
+          "/run/wrappers" = {
+            fsType = "tmpfs";
+            options = [
+              "nodev"
+              "mode=755"
+              "size=${config.security.wrapperDirSize}"
+              "X-mount.mkdir"
+            ];
+          };
         }
       );
 
