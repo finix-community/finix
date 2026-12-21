@@ -7,7 +7,6 @@ methods, replacing systemd-specific functionality.
 
 import datetime as dt
 import re
-import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -19,6 +18,11 @@ from test_driver.machine.qmp import QMPAPIError
 
 class FinitMachine(QemuMachine):
     """Machine with finit-specific methods instead of systemd."""
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self._hotplug_disks: dict[str, dict[str, Any]] = {}
+        self._qmp_uncertain = False
 
     def start(self, allow_reboot: bool = False) -> None:
         if not self.booted:
@@ -52,17 +56,12 @@ class FinitMachine(QemuMachine):
         event_filter: Callable[[dict[str, Any]], bool],
         timeout: Duration = dt.timedelta(minutes=10),
     ) -> dict[str, Any]:
-        """Wait with one overall deadline including unrelated QMP events"""
+        """Wait for the first matching QMP event; unrelated events are held, not dropped."""
         if self.qmp_client is None:
             raise RuntimeError("QMP is not ready; start the machine first")
-        deadline = time.monotonic() + as_timedelta(timeout).total_seconds()
-        while True:
-            remaining = deadline - time.monotonic()
-            if remaining <= 0:
-                raise TimeoutError("Timed out waiting for matching QMP event")
-            return self.qmp_client.wait_for_event(
-                dt.timedelta(seconds=remaining), event_filter=event_filter
-            )
+        return self.qmp_client.wait_for_event(
+            as_timedelta(timeout), event_filter=event_filter
+        )
 
     def hotplug_disk(self, image: str | Path, disk_id: str) -> str:
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,40}", disk_id):
@@ -71,7 +70,7 @@ class FinitMachine(QemuMachine):
             raise RuntimeError("Start the machine before adding disks")
         if disk_id in self._hotplug_disks:
             raise ValueError(f"Disk already managed: {disk_id}")
-        if getattr(self, "_qmp_uncertain", False):
+        if self._qmp_uncertain:
             raise RuntimeError("QMP state is uncertain; refusing a disk mutation")
         node = f"finix-{disk_id}"
         state = {
@@ -133,7 +132,7 @@ class FinitMachine(QemuMachine):
         if qmp_client is None:
             raise RuntimeError("QMP is not ready; start the machine first")
         state = self._hotplug_disks[disk_id]
-        if state["uncertain"] or getattr(self, "_qmp_uncertain", False):
+        if state["uncertain"] or self._qmp_uncertain:
             raise RuntimeError(
                 f"QMP state for disk {disk_id!r} is uncertain; refusing mutation"
             )

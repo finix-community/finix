@@ -191,7 +191,8 @@
         status = wait_status("lifecycle-no-retry", {"crashed", "stopped"})
         assert status["pid"] == 0, status
         assert status["exit"]["code"] == 42, status
-        assert int(machine.succeed("cat /run/finit-lifecycle/no-retry.count")) == 1
+        count = int(machine.succeed("cat /run/finit-lifecycle/no-retry.count"))
+        assert count == 1, f"restart-max=0 allowed unexpected starts: count={count}"
         machine.succeed("test -f /run/finit-lifecycle/no-retry.marker")
 
     with subtest("restart-max one permits one retry"):
