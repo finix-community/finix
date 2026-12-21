@@ -8,12 +8,12 @@ let
   cfg = config.services.gardendevd;
 
   package = pkgs.gardendevd.overrideAttrs (old: {
-    version = "0.2-unstable-2026-07-03";
+    version = "0.2-unstable-2026-10-15";
 
     src = old.src.override {
       tag = null;
-      rev = "ec73dc569382404bc6620c9857b7e09206bc282e";
-      hash = "sha256-8VOJFz5QtlyLbAf87rtNXSvnrfPoyQVAKwuD+YkfzdQ=";
+      rev = "c267f6a8cadd3af4d7b15a76c37dacdcdfea313b";
+      hash = "sha256-rsuq9Db+xFDkL3CwVGa/VZN9Pjxp1Et+85CjeNPDexs=";
     };
 
     mesonFlags = [
