@@ -65,6 +65,7 @@ let
       lib.optionalAttrs (udev != null) {
         enableSystemd = false;
         inherit udev;
+        libusb1 = pkgs.libusb1.override { inherit udev; };
       }
     )).overrideAttrs
       (o: {
@@ -81,6 +82,7 @@ let
       lib.optionalAttrs (udev != null) {
         enableSystemd = false;
         inherit udev;
+        libusb1 = pkgs.libusb1.override { inherit udev; };
       }
     )).overrideAttrs
       (o: {
