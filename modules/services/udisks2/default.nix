@@ -10,6 +10,10 @@ let
   format = pkgs.formats.ini {
     listToValue = lib.concatMapStringsSep "," (lib.generators.mkValueStringDefault { });
   };
+
+  udev = config.providers.devices.libudev.package;
+  libatasmart = pkgs.libatasmart.override { inherit udev; };
+  lvm2 = pkgs.lvm2.override { inherit udev; };
 in
 {
   options.services.udisks2 = {
@@ -23,7 +27,25 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.udisks2;
+      default = pkgs.udisks2.override (
+        lib.optionalAttrs (udev != null) {
+          polkit = config.services.polkit.package or pkgs.polkit;
+          # libgudev tests depend on umockdev loaded with LD_PRELOAD to fake some libc
+          # operations like open. This is libc dependent and would fail if libudev implementation
+          # didn't depend on libc for those operations
+          libgudev = (pkgs.libgudev.override { inherit udev; }).overrideAttrs { doCheck = false; };
+          libblockdev = pkgs.libblockdev.override {
+            inherit
+              udev
+              libatasmart
+              lvm2
+              ;
+            libndctl = pkgs.libndctl.override { inherit udev; };
+            cryptsetup = pkgs.cryptsetup.override { inherit lvm2; };
+          };
+          inherit libatasmart;
+        }
+      );
       defaultText = lib.literalExpression "pkgs.udisks2";
       description = ''
         The package to use for `udisks2`.
