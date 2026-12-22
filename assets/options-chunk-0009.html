@@ -1,3 +1,29 @@
+<div class="option" id="option-security.pam.defaultRules.session._name_.args">
+  <h3 class="option-name">
+    <a href="#option-security.pam.defaultRules.session._name_.args" class="option-anchor">security.pam.defaultRules.session.&lt;name&gt;.args</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Tokens that can be used to modify the specific behavior of the
+given PAM. Such arguments will be documented for each individual
+module. See <code>module-arguments</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
+details.</p>
+<p>Escaping rules for spaces and square brackets are automatically
+applied.</p>
+<p>These are rendered after the arguments generated from
+<code class="nixos-option">settings</code>. It's recommended to use the
+<code class="nixos-option">settings</code> option whenever possible so that arguments
+can be overridden.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-security.pam.defaultRules.session._name_.control">
   <h3 class="option-name">
     <a href="#option-security.pam.defaultRules.session._name_.control" class="option-anchor">security.pam.defaultRules.session.&lt;name&gt;.control</a>
@@ -1869,24 +1895,6 @@ for additional details.</p>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/avahi" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/avahi&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.avahi.settings">
-  <h3 class="option-name">
-    <a href="#option-services.avahi.settings" class="option-anchor">services.avahi.settings</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p><code>avahi</code> configuration. See <a href="https://man.archlinux.org/man/avahi-daemon.conf.5" class="manpage-reference">avahi-daemon.conf(5)</a>
-for additional details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>attribute set of section of an INI file (attrs of INI atom (null, bool, int, float or string) or a non-empty list of them)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">

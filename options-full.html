@@ -7870,7 +7870,7 @@
     <details class="toc-category">
       <summary title="providers.devices">
         <span>providers.devices</span>
-        <span class="toc-count">9</span>
+        <span class="toc-count">10</span>
       </summary>
       <ul>
         
@@ -7911,6 +7911,14 @@
         <li>
           <a href='#option-providers.devices.libudev.package' title="providers.devices.libudev.package">
             libudev.package
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a href='#option-providers.devices.libudev.package32' title="providers.devices.libudev.package32">
+            libudev.package32
             
             
           </a>
@@ -30129,7 +30137,27 @@ for backends with <a class="option-reference" href="options.html#option-provider
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>The package to use for <code>libudev</code>.</p>
+  <div class="option-description"><html><head></head><body><p>The package to use for <code>libudev</code>.
+<code>null</code> keeps the <code>libudev</code> nixpkgs links by default (systemd's).</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or package</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/devices" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/devices&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-providers.devices.libudev.package32">
+  <h3 class="option-name">
+    <a href="#option-providers.devices.libudev.package32" class="option-anchor">providers.devices.libudev.package32</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The 32-bit package to use for <code>libudev</code>, linked into 32-bit consumers
+such as the 32-bit ALSA plugins of pipewire.
+<code>null</code> keeps the <code>libudev</code> nixpkgs links by default (systemd's).</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>null or package</code></dd>
