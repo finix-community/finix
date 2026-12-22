@@ -77,18 +77,19 @@ let
           ];
       });
 
+  udev32 = config.providers.devices.libudev.package32;
   pipewire32' =
     (pkgs.pkgsi686Linux.pipewire.override (
-      lib.optionalAttrs (udev != null) {
+      lib.optionalAttrs (udev32 != null) {
         enableSystemd = false;
-        inherit udev;
-        libusb1 = pkgs.libusb1.override { inherit udev; };
+        udev = udev32;
+        libusb1 = pkgs.pkgsi686Linux.libusb1.override { udev = udev32; };
       }
     )).overrideAttrs
       (o: {
         patches =
           o.patches or [ ]
-          ++ lib.optionals (udev != null && !config.providers.devices.supportedFeatures.database) [
+          ++ lib.optionals (udev32 != null && !config.providers.devices.supportedFeatures.database) [
             ./pipewire.patch
           ];
       });

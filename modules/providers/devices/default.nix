@@ -104,6 +104,17 @@ in
         default = null;
         description = ''
           The package to use for `libudev`.
+          `null` keeps the `libudev` nixpkgs links by default (systemd's).
+        '';
+      };
+
+      package32 = lib.mkOption {
+        type = types.nullOr types.package;
+        default = null;
+        description = ''
+          The 32-bit package to use for `libudev`, linked into 32-bit consumers
+          such as the 32-bit ALSA plugins of pipewire.
+          `null` keeps the `libudev` nixpkgs links by default (systemd's).
         '';
       };
     };
