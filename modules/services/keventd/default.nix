@@ -120,7 +120,8 @@ in
     finit.tasks.keventd-settle = {
       description = "waiting for keventd to settle";
       command = "${config.finit.package}/libexec/finit/keventd -S";
-      runlevel = "S";
+      runlevel = "12345789";
+      remain-after-exit = true;
       conditions = "service/keventd/ready";
       log = { };
       cgroup.init = { };
