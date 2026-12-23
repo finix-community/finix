@@ -1698,13 +1698,13 @@ and the permissions will be set to TTYPERM.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/shadow" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/shadow&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-programs.sudo.enable">
+<div class="option" id="option-programs.snooze.enable">
   <h3 class="option-name">
-    <a href="#option-programs.sudo.enable" class="option-anchor">programs.sudo.enable</a>
+    <a href="#option-programs.snooze.enable" class="option-anchor">programs.snooze.enable</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Whether to enable <a href="https://www.sudo.ws/">sudo</a>.</p>
+  <div class="option-description"><html><head></head><body><p>Whether to enable <code>snooze</code>.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
@@ -1712,74 +1712,74 @@ and the permissions will be set to TTYPERM.</p>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/sudo" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/sudo&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-programs.sudo.package">
+<div class="option" id="option-programs.snooze.package">
   <h3 class="option-name">
-    <a href="#option-programs.sudo.package" class="option-anchor">programs.sudo.package</a>
+    <a href="#option-programs.snooze.package" class="option-anchor">programs.snooze.package</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>The package to use for <code>sudo</code>.</p>
+  <div class="option-description"><html><head></head><body><p>The package to use for <code>snooze</code>.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>package</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">sudo</span></code></pre></body></html>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">snooze</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/sudo" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/sudo&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-programs.sway.enable">
+<div class="option" id="option-programs.snooze.tasks">
   <h3 class="option-name">
-    <a href="#option-programs.sway.enable" class="option-anchor">programs.sway.enable</a>
+    <a href="#option-programs.snooze.tasks" class="option-anchor">programs.snooze.tasks</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Whether to enable <a href="https://swaywm.org">sway</a>.</p>
+  <div class="option-description"><html><head></head><body><p>A set of tasks to run on a schedule. Each task is a <code>finit</code> service which runs <code>snooze</code>,
+waits for the next matching time, runs the task and is then restarted. All patterns must
+match for a task to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for additional details.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>attribute set of (submodule)</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.enable">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.enable" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable this task.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">true</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/sway" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/sway&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-programs.sway.package">
+<div class="option" id="option-programs.snooze.tasks._name_.command">
   <h3 class="option-name">
-    <a href="#option-programs.sway.package" class="option-anchor">programs.sway.package</a>
+    <a href="#option-programs.snooze.tasks._name_.command" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.command</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>The package to use for <code>sway</code>.</p>
+  <div class="option-description"><html><head></head><body><p>The command to run at the scheduled time.</p>
 </body></html></div>
   <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>package</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">sway</span></code></pre></body></html>
-</body></html></dd>
+    <dt>Type</dt><dd class="option-value"><code>main program, path or command</code></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/sway" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/sway&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-programs.tuigreet.enable">
-  <h3 class="option-name">
-    <a href="#option-programs.tuigreet.enable" class="option-anchor">programs.tuigreet.enable</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Whether to enable <a href="https://github.com/tuigreet/tuigreet">tuigreet</a>.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/tuigreet" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/tuigreet&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
   </dl>
 </div>

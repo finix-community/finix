@@ -1,3 +1,404 @@
+<div class="option" id="option-programs.snooze.tasks._name_.description">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.description" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.description</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>A short description of this task, shown by <code>initctl</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">snooze:&nbsp;‹name›</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.jitter">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.jitter" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.jitter</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Once the scheduled time is reached, wait a random amount of up to this duration
+before running.</p>
+<p>Seconds by default, or use an <code>m</code>, <code>h</code> or <code>d</code> suffix for minutes, hours or days.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">30</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.randomDelay">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.randomDelay" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.randomDelay</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Start looking for the next matching time a random amount of up to this duration
+later. A value larger than the gap between two matching times skips runs, use
+<code class="nixos-option">jitter</code> to delay a run without skipping any.</p>
+<p>Seconds by default, or use an <code>m</code>, <code>h</code> or <code>d</code> suffix for minutes, hours or days.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">5m</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.schedule.day">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.schedule.day" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.schedule.day</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The days of the month (<code>1</code>-<code>31</code>) on which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for
+the pattern syntax.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">*</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">1,15</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.schedule.dayOfYear">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.schedule.dayOfYear" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.schedule.dayOfYear</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The days of the year (<code>1</code>-<code>366</code>) on which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for the
+pattern syntax.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">*</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.schedule.hour">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.schedule.hour" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.schedule.hour</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The hours (<code>0</code>-<code>23</code>) at which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for the pattern
+syntax.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">0</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">9-17</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.schedule.minute">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.schedule.minute" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.schedule.minute</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The minutes (<code>0</code>-<code>59</code>) at which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for the pattern
+syntax.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">0</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">/15</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.schedule.month">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.schedule.month" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.schedule.month</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The months (<code>1</code>-<code>12</code>) in which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for the pattern
+syntax.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">*</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">1,7</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.schedule.second">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.schedule.second" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.schedule.second</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The seconds (<code>0</code>-<code>59</code>) at which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for the pattern
+syntax.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">0</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.schedule.weekOfYear">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.schedule.weekOfYear" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.schedule.weekOfYear</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The ISO weeks of the year (<code>1</code>-<code>53</code>) in which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for
+the pattern syntax.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">*</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.schedule.weekday">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.schedule.weekday" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.schedule.weekday</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The days of the week (<code>0</code>-<code>7</code>, sunday is both <code>0</code> and <code>7</code>) on which to run. Unlike
+cron, this must match together with <code class="nixos-option">day</code>, not instead of it. See
+<a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for the pattern syntax.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">*</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">1-5</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.script">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.script" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.script</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Shell commands to run at the scheduled time. When set, this takes precedence over
+<code class="nixos-option">command</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>strings concatenated with "\n"</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.slack">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.slack" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.slack</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>How late a run may start and still count. Combined with <code class="nixos-option">timeFile</code> this
+decides how far back a missed run is caught up, e.g. a daily task with a slack of
+<code>1d</code> catches up on any run missed within the last day.</p>
+<p>Seconds by default, or use an <code>m</code>, <code>h</code> or <code>d</code> suffix for minutes, hours or days.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">60</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">1d</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.timeFile">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.timeFile" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.timeFile</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>A file whose modification time records the last run of this task. It is touched
+whenever the task finishes, whether it succeeded or failed, but not when the task
+is interrupted by a signal, e.g. on shutdown.</p>
+<p>On start, <code>snooze</code> looks for the first matching time since that modification time,
+so a run missed while the machine was off happens as soon as possible. A missing
+file counts as never having run.</p>
+<p>Set to <code>null</code> to only ever run at the next matching time.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">/var/cache/snooze/</span><span style="color:rgb(232,102,113);">${</span><span style="color:rgb(171,178,191);">user</span><span style="color:rgb(232,102,113);">}</span><span style="color:rgb(152,195,121);">/</span><span style="color:rgb(232,102,113);">${</span><span style="color:rgb(171,178,191);">name</span><span style="color:rgb(232,102,113);">}</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.timeWait">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.timeWait" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.timeWait</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The minimum time between two runs, measured from the modification time of
+<code class="nixos-option">timeFile</code>.</p>
+<p>Seconds by default, or use an <code>m</code>, <code>h</code> or <code>d</code> suffix for minutes, hours or days.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">1h</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.user">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.user" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.user</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The user this task runs as. When <code>null</code> the task runs as <code>root</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.sudo.enable">
+  <h3 class="option-name">
+    <a href="#option-programs.sudo.enable" class="option-anchor">programs.sudo.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable <a href="https://www.sudo.ws/">sudo</a>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/sudo" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/sudo&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.sudo.package">
+  <h3 class="option-name">
+    <a href="#option-programs.sudo.package" class="option-anchor">programs.sudo.package</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The package to use for <code>sudo</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>package</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">sudo</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/sudo" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/sudo&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.sway.enable">
+  <h3 class="option-name">
+    <a href="#option-programs.sway.enable" class="option-anchor">programs.sway.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable <a href="https://swaywm.org">sway</a>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/sway" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/sway&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.sway.package">
+  <h3 class="option-name">
+    <a href="#option-programs.sway.package" class="option-anchor">programs.sway.package</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>The package to use for <code>sway</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>package</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">pkgs</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">sway</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/sway" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/sway&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.tuigreet.enable">
+  <h3 class="option-name">
+    <a href="#option-programs.tuigreet.enable" class="option-anchor">programs.tuigreet.enable</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable <a href="https://github.com/tuigreet/tuigreet">tuigreet</a>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/tuigreet" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/tuigreet&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-programs.tuigreet.package">
   <h3 class="option-name">
     <a href="#option-programs.tuigreet.package" class="option-anchor">programs.tuigreet.package</a>
@@ -1113,12 +1514,12 @@ the same as with <code>lib.mkOrder</code>. Smaller values are inserted first.</p
   <div class="option-description"><html><head></head><body><p>The selected module which should implement functionality for the <code class="nixos-option">providers.scheduler</code> contract.</p>
 </body></html></div>
   <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>one of "fcron", "none", "cron", "anacron"</code></dd>
+    <dt>Type</dt><dd class="option-value"><code>one of "snooze", "fcron", "none", "cron", "anacron"</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">none</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/fcron/providers.scheduler.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/fcron/providers.scheduler.nix&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze/providers.scheduler.nix" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze/providers.scheduler.nix&gt;</a></code></dd>
   </dl>
 </div>
 <div class="option" id="option-providers.scheduler.supportedFeatures.persistent">
@@ -1379,450 +1780,6 @@ look for the modules that define the two named rules.</p>
 <div class="option" id="option-security.pam.defaultRules.account._name_.enable">
   <h3 class="option-name">
     <a href="#option-security.pam.defaultRules.account._name_.enable" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.enable</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Whether this rule is added to the PAM service config file.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">true</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.account._name_.args">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.account._name_.args" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.args</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Tokens that can be used to modify the specific behavior of the
-given PAM. Such arguments will be documented for each individual
-module. See <code>module-arguments</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
-details.</p>
-<p>Escaping rules for spaces and square brackets are automatically
-applied.</p>
-<p>These are rendered after the arguments generated from
-<code class="nixos-option">settings</code>. It's recommended to use the
-<code class="nixos-option">settings</code> option whenever possible so that arguments
-can be overridden.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.account._name_.control">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.account._name_.control" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.control</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Indicates the behavior of the PAM-API should the module fail to
-succeed in its authentication task. See <code>control</code> in
-<a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.account._name_.modulePath">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.account._name_.modulePath" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.modulePath</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Either the full filename of the PAM to be used by the application
-(it begins with a '/'), or a relative pathname from the default
-module location. See <code>module-path</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
-details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.account._name_.order">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.account._name_.order" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.order</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Order of this rule in the service file. Rules are arranged in
-ascending order of this value.</p>
-<p>Two enabled rules of the same type in one service must not
-share an <code>order</code>; evaluation fails with an error naming both
-rules.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The <code>order</code> values for the built-in rules are subject to change.
-If you assign a constant value to this option, a system update
-could silently reorder your rule. You could be locked out of your
-system, or your system could be left wide open. When using this
-option, set it to a relative offset from another rule's <code>order</code>
-value:</p>
-<html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">foo</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">order</span>&nbsp;<span style="color:rgb(171,178,191);">=</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">unix</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">order</span>&nbsp;<span style="color:rgb(171,178,191);">+</span>&nbsp;<span style="color:rgb(209,154,102);">10</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre></body></html>
-<p>A relative offset can still collide if another rule moves to
-the same value; the resulting error tells you which rules to
-separate.</p>
-</div>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>signed integer</code></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.account._name_.settings">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.account._name_.settings" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.settings</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Settings to add as <code>module-arguments</code>.</p>
-<p>Boolean values render just the key if true, and nothing if false.
-Null values are ignored.
-All other values are rendered as key-value pairs.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>attribute set of (null or boolean or string or signed integer or path in the Nix store)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.auth">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.auth" class="option-anchor">security.pam.defaultRules.auth</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>PAM <code>auth</code> rules shared by services that use the default rules.</p>
-<p>Attribute keys are the name of each rule.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>attribute set of (submodule)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.auth._name_.enable">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.auth._name_.enable" class="option-anchor">security.pam.defaultRules.auth.&lt;name&gt;.enable</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Whether this rule is added to the PAM service config file.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">true</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.auth._name_.args">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.auth._name_.args" class="option-anchor">security.pam.defaultRules.auth.&lt;name&gt;.args</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Tokens that can be used to modify the specific behavior of the
-given PAM. Such arguments will be documented for each individual
-module. See <code>module-arguments</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
-details.</p>
-<p>Escaping rules for spaces and square brackets are automatically
-applied.</p>
-<p>These are rendered after the arguments generated from
-<code class="nixos-option">settings</code>. It's recommended to use the
-<code class="nixos-option">settings</code> option whenever possible so that arguments
-can be overridden.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.auth._name_.control">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.auth._name_.control" class="option-anchor">security.pam.defaultRules.auth.&lt;name&gt;.control</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Indicates the behavior of the PAM-API should the module fail to
-succeed in its authentication task. See <code>control</code> in
-<a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.auth._name_.modulePath">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.auth._name_.modulePath" class="option-anchor">security.pam.defaultRules.auth.&lt;name&gt;.modulePath</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Either the full filename of the PAM to be used by the application
-(it begins with a '/'), or a relative pathname from the default
-module location. See <code>module-path</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
-details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.auth._name_.order">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.auth._name_.order" class="option-anchor">security.pam.defaultRules.auth.&lt;name&gt;.order</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Order of this rule in the service file. Rules are arranged in
-ascending order of this value.</p>
-<p>Two enabled rules of the same type in one service must not
-share an <code>order</code>; evaluation fails with an error naming both
-rules.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The <code>order</code> values for the built-in rules are subject to change.
-If you assign a constant value to this option, a system update
-could silently reorder your rule. You could be locked out of your
-system, or your system could be left wide open. When using this
-option, set it to a relative offset from another rule's <code>order</code>
-value:</p>
-<html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">foo</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">order</span>&nbsp;<span style="color:rgb(171,178,191);">=</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">unix</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">order</span>&nbsp;<span style="color:rgb(171,178,191);">+</span>&nbsp;<span style="color:rgb(209,154,102);">10</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre></body></html>
-<p>A relative offset can still collide if another rule moves to
-the same value; the resulting error tells you which rules to
-separate.</p>
-</div>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>signed integer</code></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.auth._name_.settings">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.auth._name_.settings" class="option-anchor">security.pam.defaultRules.auth.&lt;name&gt;.settings</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Settings to add as <code>module-arguments</code>.</p>
-<p>Boolean values render just the key if true, and nothing if false.
-Null values are ignored.
-All other values are rendered as key-value pairs.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>attribute set of (null or boolean or string or signed integer or path in the Nix store)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.password">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.password" class="option-anchor">security.pam.defaultRules.password</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>PAM <code>password</code> rules shared by services that use the default rules.</p>
-<p>Attribute keys are the name of each rule.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>attribute set of (submodule)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.password._name_.enable">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.password._name_.enable" class="option-anchor">security.pam.defaultRules.password.&lt;name&gt;.enable</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Whether this rule is added to the PAM service config file.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">true</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.password._name_.args">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.password._name_.args" class="option-anchor">security.pam.defaultRules.password.&lt;name&gt;.args</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Tokens that can be used to modify the specific behavior of the
-given PAM. Such arguments will be documented for each individual
-module. See <code>module-arguments</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
-details.</p>
-<p>Escaping rules for spaces and square brackets are automatically
-applied.</p>
-<p>These are rendered after the arguments generated from
-<code class="nixos-option">settings</code>. It's recommended to use the
-<code class="nixos-option">settings</code> option whenever possible so that arguments
-can be overridden.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.password._name_.control">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.password._name_.control" class="option-anchor">security.pam.defaultRules.password.&lt;name&gt;.control</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Indicates the behavior of the PAM-API should the module fail to
-succeed in its authentication task. See <code>control</code> in
-<a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.password._name_.modulePath">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.password._name_.modulePath" class="option-anchor">security.pam.defaultRules.password.&lt;name&gt;.modulePath</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Either the full filename of the PAM to be used by the application
-(it begins with a '/'), or a relative pathname from the default
-module location. See <code>module-path</code> in <a href="https://man.archlinux.org/man/pam.conf.5" class="manpage-reference">pam.conf(5)</a> for
-details.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.password._name_.order">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.password._name_.order" class="option-anchor">security.pam.defaultRules.password.&lt;name&gt;.order</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Order of this rule in the service file. Rules are arranged in
-ascending order of this value.</p>
-<p>Two enabled rules of the same type in one service must not
-share an <code>order</code>; evaluation fails with an error naming both
-rules.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The <code>order</code> values for the built-in rules are subject to change.
-If you assign a constant value to this option, a system update
-could silently reorder your rule. You could be locked out of your
-system, or your system could be left wide open. When using this
-option, set it to a relative offset from another rule's <code>order</code>
-value:</p>
-<html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">foo</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">order</span>&nbsp;<span style="color:rgb(171,178,191);">=</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">security</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">pam</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">services</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">login</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">rules</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">auth</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">unix</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">order</span>&nbsp;<span style="color:rgb(171,178,191);">+</span>&nbsp;<span style="color:rgb(209,154,102);">10</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><br></code></pre></body></html>
-<p>A relative offset can still collide if another rule moves to
-the same value; the resulting error tells you which rules to
-separate.</p>
-</div>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>signed integer</code></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.password._name_.settings">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.password._name_.settings" class="option-anchor">security.pam.defaultRules.password.&lt;name&gt;.settings</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Settings to add as <code>module-arguments</code>.</p>
-<p>Boolean values render just the key if true, and nothing if false.
-Null values are ignored.
-All other values are rendered as key-value pairs.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>attribute set of (null or boolean or string or signed integer or path in the Nix store)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.session">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.session" class="option-anchor">security.pam.defaultRules.session</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>PAM <code>session</code> rules shared by services that use the default rules.</p>
-<p>Attribute keys are the name of each rule.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>attribute set of (submodule)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.session._name_.enable">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.session._name_.enable" class="option-anchor">security.pam.defaultRules.session.&lt;name&gt;.enable</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
