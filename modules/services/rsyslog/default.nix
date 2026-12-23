@@ -51,7 +51,7 @@ in
     finit.services.syslogd = {
       description = "system logging daemon";
       runlevel = "S0123456789";
-      conditions = config.providers.devices.settled;
+      conditions = config.providers.devices.conditions.settled;
       command = "${pkgs.rsyslog-light}/bin/rsyslogd -n -d -f ${configFile}";
     };
 

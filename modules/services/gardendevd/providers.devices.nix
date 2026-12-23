@@ -25,7 +25,7 @@
           '')
         ];
       };
-      settled = "run/gardendevctl:2/success";
+      conditions.settled = "run/gardendevctl:2/success";
       libudev.package = lib.mkDefault pkgs.libudev-garden;
       libudev.package32 = lib.mkDefault pkgs.pkgsi686Linux.libudev-garden;
       supportedFeatures.database = true;

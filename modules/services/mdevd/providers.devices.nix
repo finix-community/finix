@@ -109,7 +109,7 @@ in
   config = lib.mkIf (config.providers.devices.backend == "mdevd") {
     providers.devices = {
       family = "mdev";
-      settled = "run/coldplug/success";
+      conditions.settled = "run/coldplug/success";
       mdev.rules = lib.mkMerge [
         # fallthrough rules at the top
         (lib.mkOrder 250 modaliasRule)

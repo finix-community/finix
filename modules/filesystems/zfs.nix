@@ -102,7 +102,7 @@
           finit.tasks = lib.genAttrs' config.boot.zfs.importPools (
             pool:
             lib.nameValuePair "zpool-import-${utils.escapePath pool}" {
-              conditions = config.providers.devices.settled;
+              conditions = config.providers.devices.conditions.settled;
               tty = "@console";
               script = ''
                 # 90s total timeout, polled every 0.1s (busybox sleep supports fractional)

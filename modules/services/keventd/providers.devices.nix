@@ -25,7 +25,7 @@
           '')
         ];
       };
-      settled = "run/keventd-settle/success";
+      conditions.settled = "run/keventd-settle/success";
       libudev.package = lib.mkDefault pkgs.libudev-zero;
       libudev.package32 = lib.mkDefault pkgs.pkgsi686Linux.libudev-zero;
     };

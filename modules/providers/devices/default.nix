@@ -29,13 +29,15 @@ in
         The selected module which should implement functionality for the {option}`providers.devices` contract.
       '';
     };
-    settled = lib.mkOption {
-      type = types.coercedTo types.str lib.singleton (types.listOf types.str);
-      default = [ ];
-      description = ''
-        Finit condition(s) that become true once the device manager has finished processing the initial devices.
-        Services that rely on device nodes existing wait on these.
-      '';
+    conditions = {
+      settled = lib.mkOption {
+        type = types.coercedTo types.str lib.singleton (types.listOf types.str);
+        default = [ ];
+        description = ''
+          Finit condition(s) that become true once the device manager has finished processing the initial devices.
+          Services that rely on device nodes existing wait on these.
+        '';
+      };
     };
 
     family = lib.mkOption {

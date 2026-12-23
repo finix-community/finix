@@ -32,5 +32,5 @@
       snd/.*  root:audio 0660
   '';
 
-  finit.services.syslogd.conditions = config.providers.devices.settled;
+  finit.services.syslogd.conditions = config.providers.devices.conditions.settled;
 ```

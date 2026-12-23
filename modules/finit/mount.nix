@@ -88,7 +88,7 @@ let
     else
       [ ];
 
-  deviceConditions = config.providers.devices.settled;
+  deviceConditions = config.providers.devices.conditions.settled;
 
   names = map (fs: utils.escapePath fs.mountPoint) mountable;
 
