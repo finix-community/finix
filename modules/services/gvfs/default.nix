@@ -7,6 +7,8 @@
 }:
 let
   cfg = config.services.gvfs;
+
+  udev = config.providers.devices.libudev.package;
 in
 {
   imports = [ modules.udisks2 ];
@@ -25,6 +27,10 @@ in
       default = pkgs.gvfs.override {
         # requires a device manager that can read udev rules
         udevSupport = config.providers.devices.family == "udev";
+        # tests fail on libudev implementation that doesn't depend on libc
+        libgudev = (pkgs.libgudev.override { inherit udev; }).overrideAttrs { doCheck = false; };
+        udisks = config.services.udisks2.package;
+        polkit = config.services.polkit.package or pkgs.polkit;
       };
       defaultText = lib.literalExpression "pkgs.gvfs";
       description = ''
