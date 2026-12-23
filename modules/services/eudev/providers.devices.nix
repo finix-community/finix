@@ -25,7 +25,10 @@
         ];
       };
       settled = "run/udevadm:5/success";
-      supportedFeatures.database = true;
+      supportedFeatures = {
+        database = true;
+        queue = true;
+      };
     };
   };
 }
