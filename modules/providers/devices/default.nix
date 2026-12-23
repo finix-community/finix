@@ -1,9 +1,11 @@
 {
   lib,
+  config,
   ...
 }:
 let
   inherit (lib) types;
+  cfg = config.providers.devices;
 in
 {
   imports = [
@@ -29,10 +31,43 @@ in
         The selected module which should implement functionality for the {option}`providers.devices` contract.
       '';
     };
+
     conditions = {
       settled = lib.mkOption {
         type = types.coercedTo types.str lib.singleton (types.listOf types.str);
         default = [ ];
+        description = ''
+          Finit condition(s) that become true once the device manager has finished processing the initial devices.
+          Services that rely on device nodes existing wait on these.
+        '';
+      };
+      drm = lib.mkOption {
+        type = types.coercedTo types.str lib.singleton (types.listOf types.str);
+        default = cfg.conditions.settled;
+        description = ''
+          Finit condition(s) that become true once the device manager has finished processing the initial devices.
+          Services that rely on device nodes existing wait on these.
+        '';
+      };
+      input = lib.mkOption {
+        type = types.coercedTo types.str lib.singleton (types.listOf types.str);
+        default = cfg.conditions.settled;
+        description = ''
+          Finit condition(s) that become true once the device manager has finished processing the initial devices.
+          Services that rely on device nodes existing wait on these.
+        '';
+      };
+      net = lib.mkOption {
+        type = types.coercedTo types.str lib.singleton (types.listOf types.str);
+        default = cfg.conditions.settled;
+        description = ''
+          Finit condition(s) that become true once the device manager has finished processing the initial devices.
+          Services that rely on device nodes existing wait on these.
+        '';
+      };
+      sound = lib.mkOption {
+        type = types.coercedTo types.str lib.singleton (types.listOf types.str);
+        default = cfg.conditions.settled;
         description = ''
           Finit condition(s) that become true once the device manager has finished processing the initial devices.
           Services that rely on device nodes existing wait on these.
