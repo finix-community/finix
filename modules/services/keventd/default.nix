@@ -117,7 +117,7 @@ in
       ];
     };
 
-    finit.run.keventd-settle = {
+    finit.tasks.keventd-settle = {
       description = "waiting for keventd to settle";
       command = "${config.finit.package}/libexec/finit/keventd -S";
       runlevel = "S";
@@ -131,12 +131,7 @@ in
 
     # build out the default initramfs image
     boot.initrd = {
-      finit.services.keventd = {
-        command = "${config.finit.package}/libexec/finit/keventd -n -c";
-        notify = "pid";
-      };
-
-      finit.run.keventd-settle = {
+      finit.tasks.keventd-settle = {
         description = "waiting for keventd to settle";
         command = "${config.finit.package}/libexec/finit/keventd -S";
         conditions = "service/keventd/ready";
