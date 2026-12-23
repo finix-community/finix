@@ -28,7 +28,7 @@ in
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.udisks2.override (
-        lib.optionalAttrs (udev != null) {
+        lib.optionalAttrs (udev != null && config.providers.devices.supportedFeatures.queue) {
           polkit = config.services.polkit.package or pkgs.polkit;
           # libgudev tests depend on umockdev loaded with LD_PRELOAD to fake some libc
           # operations like open. This is libc dependent and would fail if libudev implementation

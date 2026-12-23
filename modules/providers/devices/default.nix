@@ -59,6 +59,13 @@ in
           Whether the `libudev` implementation exposes device properties assigned by rules.
         '';
       };
+      queue = lib.mkOption {
+        type = types.bool;
+        default = false;
+        description = ''
+          Whether the `libudev` implementation provides the `udev_queue` API.
+        '';
+      };
     };
 
     udev.packages = lib.mkOption {
