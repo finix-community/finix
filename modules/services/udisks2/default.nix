@@ -29,7 +29,7 @@ in
       type = lib.types.package;
       default = pkgs.udisks2.override (
         {
-          polkit = config.services.polkit.package;
+          polkit = config.services.polkit.package or pkgs.polkit;
         }
         // lib.optionalAttrs (udev != null && config.providers.devices.supportedFeatures.queue) {
           # libgudev tests depend on umockdev loaded with LD_PRELOAD to fake some libc
