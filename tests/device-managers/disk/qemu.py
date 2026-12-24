@@ -36,12 +36,27 @@ def wait_for_partition(machine, device, number=1, timeout=dt.timedelta(seconds=3
     return partition
 
 
-def disk_serials(machine):
-    output = machine.succeed(
-        "for serial_path in /sys/block/*/serial; do "
-        '[ -r "$serial_path" ] || continue; '
-        'printf \'%s %s\\n\' "$(basename "$(dirname "$serial_path")")" '
-        '"$(cat "$serial_path")"; '
-        "done"
+def hotplug_disk(machine, image, disk_id):
+    node = f"finix-{disk_id}"
+    machine.qmp_client.send(
+        "blockdev-add",
+        {
+            "driver": "raw",
+            "node-name": node,
+            "file": {"driver": "file", "filename": str(image)},
+        },
     )
-    return dict(line.split(" ", 1) for line in output.splitlines())
+    machine.qmp_client.send(
+        "device_add",
+        {"driver": "virtio-blk-pci", "drive": node, "id": disk_id, "serial": disk_id},
+    )
+
+
+def unplug_disk(machine, disk_id, timeout=dt.timedelta(seconds=30)):
+    machine.qmp_client.send("device_del", {"id": disk_id})
+    machine.wait_for_qmp_event(
+        lambda event: event.get("event") == "DEVICE_DELETED"
+        and event.get("data", {}).get("device") == disk_id,
+        timeout=timeout,
+    )
+    machine.qmp_client.send("blockdev-del", {"node-name": f"finix-{disk_id}"})

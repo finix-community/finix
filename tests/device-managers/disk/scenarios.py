@@ -51,7 +51,7 @@ def hotplug_filesystems(
         image = machine.shared_dir / f"{metadata['serial']}.img"
         shutil.copyfile(metadata["image"], image)
 
-        machine.hotplug_disk(image, metadata["serial"])
+        hotplug_disk(machine, image, metadata["serial"])
         disk = wait_for_serial(machine, metadata["serial"], timeout=timeout)
         filesystem = _filesystem_device(machine, disk, metadata, timeout)
         record = {
@@ -81,7 +81,7 @@ def hotplug_filesystems(
                 else None
             ),
         }
-        machine.unplug_disk(metadata["serial"])
+        unplug_disk(machine, metadata["serial"])
         machine.wait_until_succeeds(
             f"test ! -e {disk} && test ! -L {disk}", timeout=timeout
         )
@@ -99,7 +99,7 @@ def hotplug_filesystems(
                 else None
             ),
         }
-        machine.hotplug_disk(image, metadata["serial"])
+        hotplug_disk(machine, image, metadata["serial"])
         disk = wait_for_serial(machine, metadata["serial"], timeout=timeout)
         filesystem = _filesystem_device(machine, disk, metadata, timeout)
         record = {
@@ -128,7 +128,7 @@ def hotplug_filesystems(
                 else None
             ),
         }
-        machine.unplug_disk(metadata["serial"])
+        unplug_disk(machine, metadata["serial"])
         machine.wait_until_succeeds(
             f"test ! -e {disk} && test ! -L {disk}", timeout=timeout
         )

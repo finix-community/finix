@@ -67,13 +67,7 @@ let
       suiteFile = subDir + "/default.nix";
       suite = import suiteFile;
       nixFiles = lib.filterAttrs (
-        name: type:
-        type == "regular"
-        && lib.hasSuffix ".nix" name
-        && !(builtins.elem name [
-          "default.nix"
-          "common.nix"
-        ])
+        name: type: type == "regular" && lib.hasSuffix ".nix" name
       ) subDirContents;
     in
     if subDirContents ? "default.nix" then
