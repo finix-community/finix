@@ -1066,6 +1066,14 @@ Services that rely on device nodes existing wait on these.</p>
     <span class="copy-feedback">Link copied!</span>
   </h3>
   <div class="option-description"><html><head></head><body><p>Whether the <code>libudev</code> implementation provides the <code>udev_queue</code> API.</p>
+<p>Packages such as <code>lvm2</code> and <code>libndctl</code> call <code>udev_queue_*</code> functions
+to check whether the device manager is running and has finished
+processing events. They fail to build against implementations that
+lack these symbols, such as <code>libudev-zero</code>.</p>
+<p>Parts of the <code>udev_queue</code> API are deprecated upstream, but the
+functions these packages use are not.</p>
+<p>Modules use this to decide whether such packages can be built against
+<a class="option-reference" href="options.html#option-providers.devices.libudev.package"><code class="nixos-option">providers.devices.libudev.package</code></a>.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
