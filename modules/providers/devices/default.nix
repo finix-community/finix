@@ -65,6 +65,17 @@ in
         default = false;
         description = ''
           Whether the `libudev` implementation provides the `udev_queue` API.
+
+          Packages such as `lvm2` and `libndctl` call `udev_queue_*` functions
+          to check whether the device manager is running and has finished
+          processing events. They fail to build against implementations that
+          lack these symbols, such as `libudev-zero`.
+
+          Parts of the `udev_queue` API are deprecated upstream, but the
+          functions these packages use are not.
+
+          Modules use this to decide whether such packages can be built against
+          {option}`providers.devices.libudev.package`.
         '';
       };
     };
