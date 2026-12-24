@@ -1,3 +1,21 @@
+<div class="option" id="option-services.postgresql.extraArgs">
+  <h3 class="option-name">
+    <a href="#option-services.postgresql.extraArgs" class="option-anchor">services.postgresql.extraArgs</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Additional arguments to pass to <code>postgresql</code>. See <a href="https://man.archlinux.org/man/postgres.1" class="manpage-reference">postgres(1)</a>
+for additional details.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>list of string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">[</span>&nbsp;<span style="color:rgb(132,139,152);">]</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/postgresql" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/postgresql&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-services.postgresql.identity">
   <h3 class="option-name">
     <a href="#option-services.postgresql.identity" class="option-anchor">services.postgresql.identity</a>
@@ -1753,23 +1771,6 @@ for additional details.</p>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">127.0.0.1</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/services/uptime-kuma" target="_blank" rel="noopener noreferrer">&lt;finix/modules/services/uptime-kuma&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-services.uptime-kuma.settings.PORT">
-  <h3 class="option-name">
-    <a href="#option-services.uptime-kuma.settings.PORT" class="option-anchor">services.uptime-kuma.settings.PORT</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Port to listen to.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">3001</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">

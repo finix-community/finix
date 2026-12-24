@@ -1059,6 +1059,23 @@ Services that rely on device nodes existing wait on these.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/devices" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/devices&gt;</a></code></dd>
   </dl>
 </div>
+<div class="option" id="option-providers.devices.supportedFeatures.queue">
+  <h3 class="option-name">
+    <a href="#option-providers.devices.supportedFeatures.queue" class="option-anchor">providers.devices.supportedFeatures.queue</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether the <code>libudev</code> implementation provides the <code>udev_queue</code> API.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">false</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/providers/devices" target="_blank" rel="noopener noreferrer">&lt;finix/modules/providers/devices&gt;</a></code></dd>
+  </dl>
+</div>
 <div class="option" id="option-providers.devices.udev.packages">
   <h3 class="option-name">
     <a href="#option-providers.devices.udev.packages" class="option-anchor">providers.devices.udev.packages</a>
@@ -1771,23 +1788,6 @@ look for the modules that define the two named rules.</p>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>attribute set of (submodule)</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/security/pam" target="_blank" rel="noopener noreferrer">&lt;finix/modules/security/pam&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-security.pam.defaultRules.account._name_.enable">
-  <h3 class="option-name">
-    <a href="#option-security.pam.defaultRules.account._name_.enable" class="option-anchor">security.pam.defaultRules.account.&lt;name&gt;.enable</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Whether this rule is added to the PAM service config file.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">true</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
