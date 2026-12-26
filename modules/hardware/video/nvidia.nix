@@ -324,7 +324,7 @@ in
       (combineIcdPkgs pkgs.pkgsi686Linux)
     ];
 
-    hardware.firmware = lib.optional cfg.gsp.enable cfg.package.firmware;
+    hardware.firmware = lib.mkDefault (lib.optional cfg.gsp.enable cfg.package.firmware);
 
     providers.resumeAndSuspend.hooks =
       lib.optionalAttrs (cfg.power.suspend.enable && cfg.power.suspend.notifier == "userspace")
