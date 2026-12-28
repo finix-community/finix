@@ -54,8 +54,8 @@ in
       description = "group under which Caddy runs.";
 
     dataDir = mkOption {
-      type = lib.types.str;
-      default = "caddy";
+      type = lib.types.path;
+      default = "/var/lib/caddy";
       description = "Caddy data directory";
     };
 
@@ -96,6 +96,10 @@ in
       user = cfg.user;
       group = cfg.group;
       log = { };
+    }
+    // lib.optionalAttrs (cfg.dataDir == "/var/lib/caddy") {
+      state-dir = "caddy";
+      state-dir-mode = "0750";
     };
 
     users.users = lib.optionalAttrs (cfg.user == "caddy") {
