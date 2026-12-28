@@ -102,6 +102,14 @@ in
         Adapter used by caddy to parse `services.caddy.settings`.
       '';
     };
+
+    allowPriviledgedPorts = mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Whether to allow the `caddy` service to bind to priviledged ports.
+      '';
+    };
   };
 
   config = mkIf cfg.enable {
@@ -129,11 +137,13 @@ in
         "net/route/default"
        ];
 
-      capabilities = [ "^cap_net_bind_service" ];
       notify = "systemd";
       user = cfg.user;
       group = cfg.group;
       log = { };
+    }
+    // lib.optionalAttrs (cfg.allowPriviledgedPorts == true) {
+      capabilities = [ "^cap_net_bind_service" ];
     }
     // lib.optionalAttrs (cfg.dataDir == "/var/lib/caddy") {
       state-dir = "caddy";
