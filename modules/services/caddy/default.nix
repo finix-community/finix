@@ -48,6 +48,11 @@ in
       description = "User under which Caddy runs.";
     };
 
+    group = mkOption {
+      type = lib.types.str;
+      default = "caddy";
+      description = "group under which Caddy runs.";
+
     dataDir = mkOption {
       type = lib.types.str;
       default = "caddy";
@@ -62,17 +67,10 @@ in
   };
 
   config = mkIf cfg.enable {
-    users.users.${cfg.user} = {
-      isSystemUser = true;
-      group = "caddy";
-    };
-
     environment = {
       etc."caddy/Caddyfile".source = caddyFile;
       systemPackages = [ cfg.package ];
     };
-
-    users.groups.caddy = { };
 
     finit.services.caddy = {
       description = "Caddy web server";
@@ -96,8 +94,20 @@ in
       capabilities = [ "^cap_net_bind_service" ];
       notify = "systemd";
       user = cfg.user;
-      group = "caddy";
+      group = cfg.group;
       log = { };
+    };
+
+    users.users = lib.optionalAttrs (cfg.user == "caddy") {
+      caddy = {
+        inherit (cfg) group;
+        home = cfg.dataDir;
+        uid = config.ids.uids.caddy;
+      };
+    };
+
+    users.groups = lib.optionalAttrs (cfg.group == "caddy") {
+      caddy.gid = config.ids.gids.sonarr;
     };
   };
 }
