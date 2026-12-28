@@ -7,21 +7,21 @@
 let
   cfg = config.services.caddy;
   inherit (lib)
-  mkIf
-  mkOption
-  ;
+    mkIf
+    mkOption
+    ;
 
   caddyFile =
-      let
-        Caddyfile = pkgs.writeTextDir "Caddyfile" cfg.settings;
+    let
+      Caddyfile = pkgs.writeTextDir "Caddyfile" cfg.settings;
 
-        Caddyfile-formatted = pkgs.runCommand "Caddyfile-formatted" { } ''
-          mkdir -p $out
-          cp --no-preserve=mode ${Caddyfile}/Caddyfile $out/Caddyfile
-          ${lib.getExe cfg.package} fmt --overwrite $out/Caddyfile
-        '';
-      in
-      "${Caddyfile-formatted}/Caddyfile";
+      Caddyfile-formatted = pkgs.runCommand "Caddyfile-formatted" { } ''
+        mkdir -p $out
+        cp --no-preserve=mode ${Caddyfile}/Caddyfile $out/Caddyfile
+        ${lib.getExe cfg.package} fmt --overwrite $out/Caddyfile
+      '';
+    in
+    "${Caddyfile-formatted}/Caddyfile";
 in
 {
   options.services.caddy = {
@@ -135,12 +135,12 @@ in
         "service/syslogd/ready"
         "task/tmpfiles-setup/success"
         "net/route/default"
-       ];
+      ];
 
       notify = "systemd";
-      user = cfg.user;
-      group = cfg.group;
       log = { };
+
+      inherit (cfg) user group;
     }
     // lib.optionalAttrs (cfg.allowPriviledgedPorts == true) {
       capabilities = [ "^cap_net_bind_service" ];
