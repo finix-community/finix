@@ -42,27 +42,54 @@ in
       '';
     };
 
+    dataDir = mkOption {
+      type = lib.types.path;
+      default = "/var/lib/caddy";
+      description = ''
+        The directory used to store all `caddy` data.
+
+        ::: {.note}
+        If left as the default value this directory will automatically be created on
+        service activation, otherwise you are responsible for ensuring the directory exists
+        with appropriate ownership and permissions before the `caddy` service starts.
+        :::
+      '';
+    };
+
     user = mkOption {
       type = lib.types.str;
-      default = "caddy";
-      description = "User under which Caddy runs.";
+      default = ''
+        User account under which `caddy` runs.
+
+        ::: {.note}
+        If left as the default value this user will automatically be created
+        on system activation, otherwise you are responsible for
+        ensuring the user exists before the `caddy` service starts.
+        :::
+      '';
     };
 
     group = mkOption {
       type = lib.types.str;
       default = "caddy";
-      description = "group under which Caddy runs.";
+      description = ''
+        Group account under which `caddy` runs.
 
-    dataDir = mkOption {
-      type = lib.types.path;
-      default = "/var/lib/caddy";
-      description = "Caddy data directory";
+        ::: {.note}
+        If left as the default value this group will automatically be created
+        on system activation, otherwise you are responsible for
+        ensuring the user exists before the `caddy` service starts.
+        :::
+      '';
     };
 
     settings = mkOption {
-      type = lib.types.lines;
-      default = "";
-      description = "Global Caddyfile configuration.";
+      type = lib.types.str;
+      default = { };
+      description = ''
+        `caddy` configuration. See [upstream documentation](https://caddyserver.com/docs/)
+        for additional details.
+      '';
     };
   };
 
