@@ -91,6 +91,17 @@ in
         for additional details.
       '';
     };
+
+    adapter = mkOption {
+      type = lib.types.enum [
+        "caddy"
+        "json"
+      ];
+      default = "caddy";
+      description = ''
+        Adapter used by caddy to parse `services.caddy.settings`.
+      '';
+    };
   };
 
   config = mkIf cfg.enable {
@@ -103,12 +114,12 @@ in
       description = "Caddy web server";
       command = ''
         ${lib.getExe cfg.package} run \
-          --adapter caddyfile \
+          --adapter ${cfg.adapter} \
           --config /etc/caddy/Caddyfile \
       '';
       reload = ''
         ${lib.getExe cfg.package} reload \
-          --adapter caddyfile \
+          --adapter ${cfg.adapter} \
           --config /etc/caddy/Caddyfile \
       '';
 
