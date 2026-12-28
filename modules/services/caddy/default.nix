@@ -11,9 +11,9 @@ let
   mkOption
   ;
 
-  configFile =
+  caddyFile =
       let
-        Caddyfile = pkgs.writeTextDir "Caddyfile" cfg.config;
+        Caddyfile = pkgs.writeTextDir "Caddyfile" cfg.settings;
 
         Caddyfile-formatted = pkgs.runCommand "Caddyfile-formatted" { } ''
           mkdir -p $out
@@ -54,7 +54,7 @@ in
       description = "Caddy data directory";
     };
 
-    config = mkOption {
+    settings = mkOption {
       type = lib.types.lines;
       default = "";
       description = "Global Caddyfile configuration.";
@@ -68,7 +68,7 @@ in
     };
 
     environment = {
-      etc."caddy/Caddyfile".source = configFile;
+      etc."caddy/Caddyfile".source = caddyFile;
       systemPackages = [ cfg.package ];
     };
 
