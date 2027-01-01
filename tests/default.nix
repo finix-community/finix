@@ -62,18 +62,26 @@ let
   subDirTests = lib.mapAttrs (
     dirName: _:
     let
-      subDirContents = builtins.readDir (./. + "/${dirName}");
+      subDir = ./. + "/${dirName}";
+      subDirContents = builtins.readDir subDir;
+      suiteFile = subDir + "/default.nix";
+      suite = import suiteFile;
       nixFiles = lib.filterAttrs (
         name: type: type == "regular" && lib.hasSuffix ".nix" name
       ) subDirContents;
     in
     if subDirContents ? "default.nix" then
-      runTest (./. + "/${dirName}")
+      if builtins.isFunction suite then
+        lib.recurseIntoAttrs (suite {
+          inherit pkgs callTest;
+        })
+      else
+        runTest (./. + "/${dirName}")
     else
       lib.recurseIntoAttrs (
         lib.mapAttrs' (filename: _: {
           name = lib.removeSuffix ".nix" filename;
-          value = runTest (./. + "/${dirName}/${filename}");
+          value = runTest (subDir + "/${filename}");
         }) nixFiles
       )
   ) subDirs;
