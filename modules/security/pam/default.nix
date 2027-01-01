@@ -145,6 +145,13 @@ let
       options = lib.genAttrs ruleTypes (mkRulesTypeOption scope);
     };
 
+  # Every group a service can merge into its rules. Each one always exists
+  # and is empty unless some module contributes rules to it.
+  groupDescriptions = {
+    default = "The baseline rules every service is expected to build on: `pam_unix`, `pam_env` and a final `pam_deny`.";
+    fingerprint = "Fingerprint authentication.";
+  };
+
   pamOpts =
     { name, config, ... }:
     {
@@ -279,36 +286,56 @@ in
       default = { };
     };
 
-    defaultRules = lib.mkOption {
-      type = mkRulesType "shared by services that use the default rules";
+    groups = lib.mkOption {
+      type = lib.types.submodule {
+        options = lib.mapAttrs (
+          group: description:
+          lib.mkOption {
+            type = lib.types.submodule {
+              options.rules = lib.mkOption {
+                type = mkRulesType "in the `${group}` group";
+                default = { };
+                description = ''
+                  PAM rules in the `${group}` group.
+                '';
+              };
+            };
+            default = { };
+            inherit description;
+          }
+        ) groupDescriptions;
+      };
       default = { };
       description = ''
-        PAM rules for the authentication methods available on this machine.
-        Modules contribute rules here based on the services they enable.
+        Named groups of PAM rules that services combine into their own
+        {option}`security.pam.services.<name>.rules`. Every group always
+        exists; it is empty until a module contributes rules to it, so a
+        service can list a group whether or not anything populates it.
 
-        Services take these rules by assigning them to their own
-        {option}`security.pam.services.<name>.rules`, either in full or
-        as a subset:
+        Groups do not include each other. A service picks the groups it
+        wants and merges them, in full or as a subset:
 
         ```nix
         {
-          security.pam.services.login.rules = lib.mkMerge [
-            config.security.pam.defaultRules
-            { auth.fprintd.enable = lib.mkForce false; }
-          ];
+          security.pam.services.login.rules = lib.mkMerge (
+            with config.security.pam.groups; [ default.rules fingerprint.rules ]
+          );
           security.pam.services.passwd.rules.auth = {
-            inherit (config.security.pam.defaultRules.auth) unix deny;
+            inherit (config.security.pam.groups.default.rules.auth) unix deny;
           };
         }
         ```
-        Contributing modules should express `order` relative to another
-        default rule, e.g. `config.security.pam.defaultRules.auth.unix.order - 10`.
 
-        All contributors share one `order` space per rule type. If two
-        contributed rules of the same type have the same `order`, every
-        service that copies both of them fails to evaluate. The error names
-        the first such service it builds, not the contributing modules, so
-        look for the modules that define the two named rules.
+        Contributing modules should express `order` relative to a rule in
+        the `default` group, e.g.
+        `config.security.pam.groups.default.rules.auth.unix.order - 10`, so that
+        groups can be combined.
+
+        `order` only has to be unique among the rules a service combines.
+        If two rules of the same type in the groups a service merges have
+        the same `order`, that service fails to evaluate. The error names
+        the service, not the contributing modules, so look for the modules
+        that define the two named rules.
       '';
     };
 
@@ -382,7 +409,7 @@ in
           security.pam.services.${name} has no PAM rules, so /etc/pam.d/${name}
           would be empty and every request to this service would fail.
           Set `security.pam.services.${name}.rules` (e.g. to
-          `config.security.pam.defaultRules`) or `security.pam.services.${name}.text`,
+          `config.security.pam.groups.default.rules`) or `security.pam.services.${name}.text`,
           or disable the service with `security.pam.services.${name}.enable = false`.
         '';
       }
@@ -434,7 +461,7 @@ in
       ];
     };
 
-    security.pam.defaultRules = {
+    security.pam.groups.default.rules = {
       account.unix = {
         order = 10900;
         control = "required";
