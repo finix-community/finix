@@ -1,0 +1,31 @@
+# Garbage collection for the hestia binary cache (see Mic92/hestia)
+name: Cache GC
+
+concurrency:
+  group: hestia-gc
+  cancel-in-progress: false
+
+on:
+  schedule:
+    # Daily, should be off-peak (UTC)
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Report what would be collected
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  gc:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: Mic92/hestia/gc@v3
+        with:
+          dry-run: ${{ inputs.dry-run }}
