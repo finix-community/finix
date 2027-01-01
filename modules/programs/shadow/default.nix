@@ -15,13 +15,13 @@ let
 
   session_rundir =
     if config.services.sessiond.enable then
-      "session optional ${config.services.sessiond.package}/lib/security/pam_sessiond.so"
+      "${config.services.sessiond.package}/lib/security/pam_sessiond.so"
     else if config.services.elogind.enable then
-      "session optional ${pkgs.elogind}/lib/security/pam_elogind.so"
+      "${pkgs.elogind}/lib/security/pam_elogind.so"
     else if config.services.seatd.enable then
-      "session optional ${pkgs.pam_rundir}/lib/security/pam_rundir.so"
+      "${pkgs.pam_rundir}/lib/security/pam_rundir.so"
     else
-      false;
+      null;
 in
 {
   options.programs.shadow = {
@@ -166,71 +166,94 @@ in
       "md5"
     ] (method: method == encryptMethod);
 
-    security.pam.services.login = {
-      text = ''
-        # Account management.
-        account required pam_unix.so # unix (order 10900)
+    security.pam.services.login.rules =
+      let
+        inherit (config.security.pam) defaultRules;
+      in
+      lib.mkMerge [
+        defaultRules
+        {
+          auth = {
+            unix-early = {
+              order = defaultRules.auth.unix.order - 1000;
+              control = "optional";
+              modulePath = "pam_unix.so";
+              settings = {
+                likeauth = true;
+                nullok = true;
+              };
+            };
+            unix.settings.nullok = true;
+          };
 
-        # Authentication management.
-        auth optional pam_unix.so likeauth nullok # unix-early (order 11500)
-        auth sufficient pam_unix.so likeauth nullok try_first_pass # unix (order 12800)
-        auth required pam_deny.so # deny (order 13600)
+          session = {
+            loginuid = {
+              order = defaultRules.session.unix.order + 100;
+              control = "required";
+              modulePath = "pam_loginuid.so";
+            };
+            limits = {
+              order = defaultRules.session.unix.order + 200;
+              control = "required";
+              modulePath = "pam_limits.so";
+              settings.conf = "/etc/security/limits.conf";
+            };
+            lastlog = {
+              order = defaultRules.session.unix.order + 500;
+              control = "required";
+              modulePath = "${pkgs.util-linux.lastlog}/lib/security/pam_lastlog2.so";
+              settings.silent = true;
+            };
+            rundir = lib.mkIf (session_rundir != null) {
+              order = defaultRules.session.unix.order + 1800;
+              control = "optional";
+              modulePath = session_rundir;
+            };
+          };
+        }
+      ];
 
-        # Password management.
-        password sufficient pam_unix.so nullok ${encryptMethod} # unix (order 10200)
+    security.pam.services.su.rules =
+      let
+        inherit (config.security.pam) defaultRules;
+      in
+      lib.mkMerge [
+        defaultRules
+        {
+          auth = {
+            rootok = {
+              order = defaultRules.auth.unix.order - 1300;
+              control = "sufficient";
+              modulePath = "pam_rootok.so";
+            };
+            faillock = {
+              order = defaultRules.auth.unix.order - 1100;
+              control = "required";
+              modulePath = "pam_faillock.so";
+            };
+          };
 
-        # Session management.
-        session required pam_env.so conffile=/etc/security/pam_env.conf readenv=0 # env (order 10100)
-        session required pam_unix.so # unix (order 10200)
-        session required pam_loginuid.so # loginuid (order 10300)
-        session required pam_limits.so conf=/etc/security/limits.conf
-        session required ${pkgs.util-linux.lastlog}/lib/security/pam_lastlog2.so silent # lastlog (order 10700)
+          session = {
+            limits = {
+              order = defaultRules.session.unix.order + 100;
+              control = "required";
+              modulePath = "pam_limits.so";
+            };
+            xauth = {
+              enable = config.programs.xorg.enable or false;
+              order = defaultRules.session.unix.order + 1900;
+              control = "optional";
+              modulePath = "pam_xauth.so";
+              settings = {
+                systemuser = 99;
+                xauthpath = "${pkgs.xauth}/bin/xauth";
+              };
+            };
+          };
+        }
+      ];
 
-        ${lib.optionalString (session_rundir != false) session_rundir}
-      '';
-    };
-
-    security.pam.services.su = {
-      text = ''
-        # Account management.
-        account required pam_unix.so # unix (order 10900)
-
-        # Authentication management.
-        auth sufficient pam_rootok.so # rootok (order 10200)
-        auth required pam_faillock.so # faillock (order 10400)
-        auth sufficient pam_unix.so likeauth try_first_pass # unix (order 11500)
-        auth required pam_deny.so # deny (order 12300)
-
-        # Password management.
-        password sufficient pam_unix.so nullok ${encryptMethod} # unix (order 10200)
-
-        # Session management.
-        session required pam_env.so conffile=/etc/security/pam_env.conf readenv=0 # env (order 10100)
-        session required pam_unix.so # unix (order 10200)
-        session required pam_limits.so
-      ''
-      + lib.optionalString config.programs.xorg.enable or false ''
-        session optional pam_xauth.so systemuser=99 xauthpath=${pkgs.xauth}/bin/xauth # xauth (order 12100)
-      '';
-    };
-
-    security.pam.services.passwd = {
-      text = ''
-        # Account management.
-        account required pam_unix.so # unix (order 10900)
-
-        # Authentication management.
-        auth sufficient pam_unix.so likeauth try_first_pass # unix (order 11500)
-        auth required pam_deny.so # deny (order 12300)
-
-        # Password management.
-        password sufficient pam_unix.so nullok ${encryptMethod} # unix (order 10200)
-
-        # Session management.
-        session required pam_env.so conffile=/etc/security/pam_env.conf readenv=0 # env (order 10100)
-        session required pam_unix.so # unix (order 10200)
-      '';
-    };
+    security.pam.services.passwd.rules = config.security.pam.defaultRules;
 
     security.wrappers =
       let
