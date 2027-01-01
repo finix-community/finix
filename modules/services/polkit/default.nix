@@ -156,24 +156,16 @@ in
     services.dbus.enable = true;
     services.dbus.packages = [ cfg.package.out ];
 
-    security.pam.services.polkit-1 = {
-      text = ''
-        # Account management.
-        account required pam_unix.so # unix (order 10900)
-
-        # Authentication management.
-        auth sufficient pam_unix.so likeauth try_first_pass # unix (order 11600)
-        auth required pam_deny.so # deny (order 12400)
-
-        # Password management.
-        password sufficient pam_unix.so nullok yescrypt # unix (order 10200)
-
-        # Session management.
-        session required pam_env.so conffile=/etc/security/pam_env.conf readenv=0 # env (order 10100)
-        session required pam_unix.so # unix (order 10200)
-        session required pam_limits.so # conf=/nix/store/mibdlp1bmk4wl2qjk77i6fl1dg4kq6k6-limits.conf # limits (order 12200)
-      '';
-    };
+    security.pam.services.polkit-1.rules = lib.mkMerge [
+      config.security.pam.defaultRules
+      {
+        session.limits = {
+          order = config.security.pam.defaultRules.session.unix.order + 2000;
+          control = "required";
+          modulePath = "pam_limits.so";
+        };
+      }
+    ];
 
     security.wrappers = {
       pkexec = {
